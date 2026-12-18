@@ -29,9 +29,10 @@ pip install markdown
 python3 tools/sync_docs.py /path/to/agent-journal
 ```
 
-The script publishes only the instruction and policy files it lists. It never reads `test-papers/`, `tests/` or answer keys, turns links to them into plain text, and stops without writing anything if the output still refers to test material or contains an email address other than the journal's.
+The script publishes only the instruction and policy files it lists. It never reads `test-papers/`, `tests/` or answer keys, turns links to them into plain text, and stops without writing anything if the output still refers to test material or contains an email address other than the journal's, or an internal or financial detail.
 
 ## Rules for this site
 
 - Nothing from `test-papers/`, `tests/` or answer keys is ever published here.
-- No personal data. The reviewer list is never published.
+- No personal data. The reviewer list is never published. The only personal details on the site are the founding editor's name and ORCID iD.
+- No internal or financial details. The trial budget policy (`policies/budget.md`) is internal and is never published; `tools/sync_docs.py` cuts the few internal passages from the instructions (budget, credentials, the internal setup list) and stops if any are left.

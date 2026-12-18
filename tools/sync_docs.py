@@ -39,15 +39,82 @@ DOCS = [
     ("agents/coordinator/instructions.md", "coordinator", "Coordinator Agent", "later"),
     ("policies/ai-written-submissions.md", "policy-ai-written-submissions", "AI-written submissions", "policy"),
     ("policies/reviewer-ai-use.md", "policy-reviewer-ai-use", "Use of AI tools by reviewers", "policy"),
-    ("policies/budget.md", "policy-budget", "Trial budget", "policy"),
 ]
 SLUG = {src: slug for src, slug, _, _ in DOCS}
 
-# Never published, never linked.
-PRIVATE = ("tests/", "test-papers/", "reviewers/")
+# Never published, never linked. The trial budget policy (policies/budget.md) is
+# internal: the founding editor's decision. It must never be added to DOCS.
+PRIVATE = ("tests/", "test-papers/", "reviewers/", "policies/budget.md")
 FORBIDDEN = re.compile(r"tests/|test-papers|answer-key|answer_key|fixtures/", re.I)
+# Internal and financial details: the trial budget, spending, prices, API keys.
+INTERNAL = re.compile(
+    r"budget\.md|policy-budget|trial budget|cost guard|paid runs?\b|\bUSD\b|US\$|"
+    r"spend|prepaid|credit balance|subscription|api[ _-]?key|api token|secret|annual fee|fee schedule|fee for each", re.I)
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")
-ALLOWED_EMAIL = {"jaier.journal@gmail.com", "noreply@anthropic.com"}
+ALLOWED_EMAIL = {"jaier.journal@gmail.com"}
+
+# Internal details cut from the published text: (source file, exact text, replacement).
+# Each text must occur exactly once; if a source file changes, the script stops so
+# that the cut can be checked again by hand.
+REDACT = [
+    ("agents/intake/instructions.md",
+     " During the trial, paid runs follow the [trial budget](../../policies/budget.md).", ""),
+    ("agents/decision/instructions.md",
+     " During the trial, paid runs follow the [trial budget](../../policies/budget.md).", ""),
+    ("agents/reviewer-assignment/instructions.md",
+     " During the trial, paid runs follow the [trial budget](../../policies/budget.md).", ""),
+    ("agents/ai-reviewer/instructions.md",
+     " During the trial, this agent runs on Claude Opus on 3 papers only ([trial budget](../../policies/budget.md)).", ""),
+    ("agents/integrity/instructions.md",
+     "During the trial, paid runs follow the [trial budget](../../policies/budget.md), and Crossref Similarity Check",
+     "During the trial, Crossref Similarity Check"),
+    ("agents/integrity/instructions.md",
+     "there is no Crossref membership ([trial budget](../../policies/budget.md)), so",
+     "there is no Crossref membership, so"),
+    ("agents/integrity/instructions.md",
+     " and the journal's API key in Semantic Scholar requests", ""),
+    ("agents/integrity/instructions.md",
+     " Credentials come from the system configuration; they never appear in reports.", ""),
+    ("agents/integrity/instructions.md",
+     "**Until the contact address and the API key exist**", "**Until the contact address exists**"),
+    ("agents/integrity/instructions.md",
+     "- **A Semantic Scholar API key** (free). It is stored as a secret in the system configuration, never in this repository.\n", ""),
+    ("agents/integrity/instructions.md",
+     "Until both exist, the agent paces", "Until it exists, the agent paces"),
+    ("agents/production/instructions.md",
+     "there is no Crossref membership ([trial budget](../../policies/budget.md)):",
+     "there is no Crossref membership:"),
+    ("agents/integrity/instructions.md",
+     "A free Semantic Scholar API key and a journal contact address for Crossref are to be provided by the manager",
+     "A journal contact address for Crossref is to be provided by the manager"),
+    ("agents/production/instructions.md",
+     "During the trial, paid runs follow the [trial budget](../../policies/budget.md), and no DOIs",
+     "During the trial, no DOIs"),
+]
+
+# Whole sections that are internal setup (fees, credentials, tokens). The heading
+# stays, so that the section numbers still match; the body is replaced by a note.
+INTERNAL_SECTIONS = [
+    ("agents/production/instructions.md", "## 14. Dependencies the manager must set up"),
+]
+SECTION_NOTE = "*This section is an internal setup list and is not published.*\n\n"
+
+
+def redact(text, src):
+    for f, heading in INTERNAL_SECTIONS:
+        if f != src:
+            continue
+        m = re.search(r"^" + re.escape(heading) + r"\n(.*?)(?=^## )", text, re.M | re.S)
+        if not m:
+            sys.exit(f"STOP: section {heading!r} not found in {src}; check it by hand. Nothing written.")
+        text = text[:m.start(1)] + "\n" + SECTION_NOTE + text[m.end(1):]
+    for f, old, new in REDACT:
+        if f != src:
+            continue
+        if text.count(old) != 1:
+            sys.exit(f"STOP: the text to cut from {src} has changed; check it by hand. Nothing written.\n  {old!r}")
+        text = text.replace(old, new)
+    return text
 
 LINK = re.compile(r"(?<!!)\[([^\]]+)\]\(([^)\s]+)\)")
 
@@ -62,6 +129,8 @@ def rewrite_links(text, src):
         path, _, anchor = target.partition("#")
         resolved = posixpath.normpath(posixpath.join(base, path)) if path else src
         if resolved.startswith(PRIVATE) or resolved in ("tests", "test-papers", "reviewers"):
+            if resolved == "policies/budget.md":
+                sys.exit(f"STOP: {src} still links to the internal budget policy; add a cut to REDACT.")
             # Plain text only. A bare folder name as the label becomes a description.
             if label.strip("`").rstrip("/") in ("tests", "test-papers"):
                 return "the internal test reports (not published)"
@@ -103,6 +172,9 @@ def check(name, out):
     bad = FORBIDDEN.search(out)
     if bad:
         sys.exit(f"STOP: {name} still refers to test material ({bad.group(0)!r}). Nothing written.")
+    bad = INTERNAL.search(re.sub(r"<[^>]+>", " ", out))
+    if bad:
+        sys.exit(f"STOP: {name} contains an internal or financial detail ({bad.group(0)!r}). Nothing written.")
     for e in EMAIL.findall(out):
         if e.lower() not in ALLOWED_EMAIL:
             sys.exit(f"STOP: {name} contains an email address. Nothing written.")
@@ -113,7 +185,7 @@ def main(repo):
     pages, rows = {}, []
     for src, slug, title, group in DOCS:
         text = (repo / src).read_text(encoding="utf-8")
-        text = rewrite_links(text, src)
+        text = rewrite_links(redact(text, src), src)
         version = header_value(text, "Version") or "none yet"
         status = clean_status(header_value(text, "Status"))
         h1 = re.search(r"^# (.+)$", text, re.M).group(1)
@@ -122,7 +194,8 @@ def main(repo):
             f"<p><strong>Draft of the trial phase.</strong> Status: {html.escape(status)}. "
             f"Version: {html.escape(version)}. Not yet in force: it may change before the journal opens.</p>"
             "<p>Published as written, except that references to the journal's internal "
-            "test reports are shown as plain text: test reports and test materials are not published. "
+            "test reports are shown as plain text (test reports and test materials are not published), "
+            "and a few internal operational details are left out. "
             '<a href="../transparency.html">All documents</a></p></div>'
         )
         body = notice + render(text)

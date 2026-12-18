@@ -31,7 +31,7 @@
   </div>
 </header>
 <main id="main">
-<div class="notice"><p><strong>Draft of the trial phase.</strong> Status: Draft, tested once. Version: 0.7. Not yet in force: it may change before the journal opens.</p><p>Published as written, except that references to the journal's internal test reports are shown as plain text: test reports and test materials are not published. <a href="../transparency.html">All documents</a></p></div><h1 id="production-agent-instructions">Production Agent: Instructions</h1>
+<div class="notice"><p><strong>Draft of the trial phase.</strong> Status: Draft, tested once. Version: 0.7. Not yet in force: it may change before the journal opens.</p><p>Published as written, except that references to the journal's internal test reports are shown as plain text (test reports and test materials are not published), and a few internal operational details are left out. <a href="../transparency.html">All documents</a></p></div><h1 id="production-agent-instructions">Production Agent: Instructions</h1>
 <div class="table-wrap"><table>
 <tbody>
 <tr>
@@ -328,7 +328,7 @@
 </ul>
 <h2 id="9-doi-registration-with-crossref">9. DOI registration with Crossref</h2>
 <blockquote>
-<p><strong>During the trial phase</strong> there is no Crossref membership (<a href="policy-budget.html">trial budget</a>): publish to GitHub Pages, register no DOIs for articles, reviews or notices, and log each skipped DOI step as <code>skipped_trial</code>. Correction and retraction notices link to the article, and the article to its notices, <strong>by URL on the GitHub Pages site</strong> (the manager's decision).</p>
+<p><strong>During the trial phase</strong> there is no Crossref membership: publish to GitHub Pages, register no DOIs for articles, reviews or notices, and log each skipped DOI step as <code>skipped_trial</code>. Correction and retraction notices link to the article, and the article to its notices, <strong>by URL on the GitHub Pages site</strong> (the manager's decision).</p>
 </blockquote>
 <p>The DOI is <strong>assigned</strong> before the proof, so that it appears in it, and <strong>registered</strong> when the article is published.</p>
 <ol>
@@ -440,61 +440,7 @@
 <li>You do not retract anything without the manager's decision, and you do not publish a correction that changes a result or a conclusion unless every reviewer has confirmed it (section 11.3).</li>
 </ul>
 <h2 id="14-dependencies-the-manager-must-set-up">14. Dependencies the manager must set up</h2>
-<p>These must be in place <strong>before the pilot run</strong>: the pilot runs 10 papers through to publication.</p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>#</th>
-<th>Dependency</th>
-<th>Why</th>
-<th>Notes</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td><strong>Crossref membership</strong></td>
-<td>Gives the journal a DOI prefix and the credentials to register DOIs for articles, reviews and correction and retraction notices. Also gives access to <strong>Similarity Check</strong>, which the Integrity Agent depends on.</td>
-<td>Apply as an organisation, directly or through a Crossref Sponsor. There is an annual fee plus a fee for each DOI registered; check Crossref's current fee schedule. Membership comes with obligations: keep the metadata up to date, and keep every DOI resolving.</td>
-</tr>
-<tr>
-<td>2</td>
-<td><strong>ISSN</strong> for the online journal</td>
-<td>Identifies the journal in Crossref metadata, and needed for indexing</td>
-<td>Apply to the ISSN centre for your country once the journal website exists</td>
-</tr>
-<tr>
-<td>3</td>
-<td><strong>Zenodo community and API token</strong></td>
-<td>Archiving code and data with DOIs (section 6). Not used during the trial.</td>
-<td>Store the token as a secret in the system configuration, never in this repository</td>
-</tr>
-<tr>
-<td>4</td>
-<td><strong>OJS configuration</strong></td>
-<td>Publishing and DOI deposits</td>
-<td>Crossref plugin with the prefix and credentials; DOI suffix pattern <code>L2</code>; formats for PDF and HTML. <strong>OJS does not show review reports on article pages by default.</strong> Showing them side by side needs a plugin or theme work, which is a build task.</td>
-</tr>
-<tr>
-<td>5</td>
-<td><strong>Journal template and style guide</strong></td>
-<td>Copyediting and formatting (section 5)</td>
-<td>Also needed by the Intake Agent</td>
-</tr>
-<tr>
-<td>6</td>
-<td><strong>Licence agreement text</strong></td>
-<td>The authors' agreement to CC BY 4.0 (section 4.1)</td>
-<td></td>
-</tr>
-<tr>
-<td>7</td>
-<td><strong>Long-term preservation</strong> of published articles (recommended)</td>
-<td>Needed for indexing in directories such as DOAJ</td>
-<td>For example the PKP Preservation Network, available to OJS journals</td>
-</tr>
-</tbody>
-</table></div>
+<p><em>This section is an internal setup list and is not published.</em></p>
 <h2 id="15-open-questions-for-this-draft">15. Open questions for this draft</h2>
 <ul>
 <li><em>None at present.</em></li>
@@ -505,7 +451,7 @@
 <p><strong>0.7</strong> (2026-12-17): Changes from Production test 1 (proposed fixes P1–P16). The manager's decisions: (P1) each further attempt at the required changes is due within 14 days (new draft value <code>D8</code>, section 4.3). (P7) A numeric typing error found before publication is corrected by the authors at the proof, once the Reproduction Agent confirms the value; no escalation (sections 4.2, 7.3). (P8) The reproduced code version is the one cited and deposited; the authors may link a later version as "latest"; no Zenodo deposits during the trial (section 6). (P9) Bibliographic lines are allowed around the approved retraction wording. (P10) After a retraction the served PDF is replaced by the marked one, with no unmarked copy. (P11) Requests to remove a retracted article are declined with the COPE reason and forwarded to the manager; the evidence report is published with the retraction notice, with personal data removed (section 11.2). (P12) Minor corrections are notified to the corresponding author, and wording not supplied by the authors needs their approval (section 11.1). (P14) Review DOI rounds count from 1 (<code>L3</code>); the Crossref contributor for AI reviews and reproduction reports is the journal as an organisation (section 9.1). (P16) During the trial, notices link by URL on the GitHub Pages site (section 9). Applied as proposed, also the manager's decision: copyediting, the archive DOI and the proof wait until the required changes are complete (P2, section 4.3); the Integrity recheck is asked once the final files pass section 4.2, and the proof never shows the summary of the accepted version (P3, section 4.4); a singular/plural grammar fix is a copyedit (P4, section 5.2); numbers are never respelled without the authors' agreement at the proof (P5, sections 5.1 and 5.3; of the two options proposed, the first); the authors' changes are found by an automatic comparison with the accepted version, not by the section 5.3 check (P6, sections 4.2 and 5.3); reports come dated from the hand-off and are never published undated (P13, sections 3 and 8, with Decision Agent v0.12); the record template carries the current version, new step names and <code>skipped_trial</code> values (P15, section 12).</p>
 </li>
 <li>
-<p><strong>0.6</strong> (2026-12-16): Recorded the draft model for launch (the manager's decision): Claude Sonnet family, with the exact model ID still a placeholder. During the trial, paid runs follow the <a href="policy-budget.html">trial budget</a>, and no DOIs are registered, since there is no Crossref membership (section 9).</p>
+<p><strong>0.6</strong> (2026-12-16): Recorded the draft model for launch (the manager's decision): Claude Sonnet family, with the exact model ID still a placeholder. During the trial, no DOIs are registered, since there is no Crossref membership (section 9).</p>
 </li>
 <li>
 <p><strong>0.5</strong> (2026-12-16): Papers that the Decision Agent labels "reproduction limited" (commercial software the Reproduction Agent does not have) are published with that label shown on the article page (section 8) (the manager's decision, recorded in Decision Agent v0.6).</p>

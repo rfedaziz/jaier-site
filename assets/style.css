@@ -148,7 +148,6 @@ th { font-family: var(--sans); font-size: .82rem; text-transform: uppercase; let
 .toc ul { margin: 0; padding-left: 1.1rem; }
 .toc li { margin: .15rem 0; }
 
-.placeholder { background: var(--amber-bg); color: var(--amber-ink); padding: 0 .3em; border-radius: 3px; }
 
 /* Footer */
 .site-footer { border-top: 1px solid var(--rule); background: var(--green-50); font-family: var(--sans); font-size: .85rem; color: var(--muted); }
