@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peer review | JAIER</title>
+<meta name="description" content="JAIER's open peer review process: two human reviewers, an independent AI review, the reproduction check, and decision rules anyone can apply.">
+<link rel="icon" href="jaier-logo-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="status-bar"><strong>Trial phase.</strong> Not yet accepting submissions.</div>
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="index.html">
+      <img src="jaier-logo-icon.svg" alt="" width="44" height="44">
+      <span class="name"><b>JAIER</b>Journal of AI Evaluation and Reproducibility</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="aims-and-scope.html">Aims and scope</a></li>
+      <li><a href="editorial-office.html">Editorial office</a></li>
+      <li><a href="peer-review.html" aria-current="page">Peer review</a></li>
+      <li><a href="policies.html">Policies</a></li>
+      <li><a href="transparency.html">Transparency</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<h1>Peer review process</h1>
+<p class="lead">Two human reviewers decide the outcome. Their reviews, an independent AI review and the reproduction report are published with every accepted article.</p>
+
+<div class="notice"><p><strong>Draft, trial phase.</strong> The process below is how the journal will work at launch. Numbers marked <span class="badge">draft</span> are being tested and may change.</p></div>
+
+<div class="toc"><p>On this page</p><ul>
+  <li><a href="#steps">The steps</a></li>
+  <li><a href="#open">Open peer review: what is published</a></li>
+  <li><a href="#decision-rules">The decision rules in plain words</a></li>
+  <li><a href="#timelines">Timelines</a></li>
+</ul></div>
+
+<h2 id="steps">The steps</h2>
+<ol class="flow">
+  <li><strong>Intake check.</strong> Scope, template, language, and that the code and data are attached. Fixable problems are returned to the authors with the full list at once. A paper clearly outside the scope is desk-rejected.</li>
+  <li><strong>Integrity check.</strong> Text overlap, verification of every reference, and duplicate submission. Authors are always given a chance to explain a finding before it can count against them.</li>
+  <li><strong>Reproduction.</strong> The code is rerun in an isolated environment with no network access, and the main results are compared with the paper.</li>
+  <li><strong>Human review.</strong> Two reviewers, chosen by expertise and checked for conflicts of interest, review the paper independently. Review is <strong>double-blind</strong>: reviewers do not learn who the authors are, and authors do not learn who the reviewers are. Reviewers do not see the AI review, the reference check, or each other's review until they have submitted their own.</li>
+  <li><strong>AI review.</strong> At the same time, the AI Reviewer writes an independent methodological review. It is sent to the authors with every decision, but it is <strong>not a vote</strong>.</li>
+  <li><strong>Decision.</strong> The Decision Agent applies the rules below and sends the authors a letter with the decision, the rule applied, all the human reviews (anonymous), the AI review and the reproduction report.</li>
+  <li><strong>Revision.</strong> After a minor or major revision decision, the authors resubmit with a point-by-point response to the human reviewers. The revision is checked again and goes back to the same reviewers.</li>
+  <li><strong>Production.</strong> An accepted paper is copyedited without changing its scientific content, approved by the authors in proof, and published with its reports.</li>
+</ol>
+
+<h2 id="open">Open peer review: what is published</h2>
+<p>Every accepted article is published <strong>side by side</strong> with its full review history, all under CC BY 4.0:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Published with the article</th><th>Details</th></tr></thead>
+<tbody>
+<tr><td><strong>Human reviews</strong></td><td>Every review from every round. Anonymous by default; a reviewer's name appears only if they chose to sign. Each review gets its own DOI.</td></tr>
+<tr><td><strong>AI reviews</strong></td><td>One for each version reviewed, labelled as AI-generated, with the model name, version and date. Each gets its own DOI.</td></tr>
+<tr><td><strong>Reproduction reports</strong></td><td>One for each version reproduced, with the result. Each gets its own DOI. Papers whose code needs commercial software the journal does not have carry the label "reproduction limited".</td></tr>
+<tr><td><strong>Integrity summary</strong></td><td>The similarity result, the share of references verified, and the result of the duplicate-submission check, for the final version.</td></tr>
+<tr><td><strong>Authors' response</strong></td><td>The authors may publish a response to the AI review next to it, of at most 500 words <span class="badge">draft</span>.</td></tr>
+</tbody>
+</table></div>
+<p>Every report is dated and states which version of the manuscript it refers to. Reports are published as they were written; the only change allowed is removing anything that would identify an anonymous reviewer.</p>
+<p><strong>Rejected papers:</strong> their reviews are sent privately to the authors and are <strong>not published</strong>. For AI reviews of rejected papers, only aggregated statistics are published (for example, score distributions), compiled so that no paper or author can be identified.</p>
+<p>During the trial phase, no DOIs are registered.</p>
+
+<h2 id="decision-rules">The decision rules in plain words</h2>
+<p>The Decision Agent does not form its own view of the paper. It applies fixed rules, the same for every paper, and its letter names the rule it applied. The full rules are in the <a href="docs/decision.html">Decision Agent instructions</a>.</p>
+
+<h3>1. Only the human reviews decide</h3>
+<p>The four possible recommendations are ranked from strictest to most lenient:</p>
+<p style="text-align:center"><strong>reject &lt; major revision &lt; minor revision &lt; accept</strong></p>
+<ul>
+  <li><strong>Both reviewers agree:</strong> that is the decision.</li>
+  <li><strong>They are one step apart:</strong> the stricter recommendation applies. <em>Example: accept and minor revision give minor revision.</em></li>
+  <li><strong>They are more than one step apart:</strong> a third reviewer is invited, and the <strong>middle</strong> of the three recommendations applies. <em>Example: reject and accept, with a third reviewer recommending minor revision, give minor revision.</em> The authors are told only that a third reviewer was requested.</li>
+  <li><strong>Four or more reviews:</strong> the stricter of the two middle recommendations applies.</li>
+</ul>
+<p>The AI review never changes the outcome, even when it disagrees with the human reviewers. Neither does anything about who the authors are.</p>
+
+<h3>2. Reproduction sets a ceiling</h3>
+<ul>
+  <li>If the main results <strong>reproduce</strong>, or there is nothing to reproduce (a systematic review), the reviewers' outcome stands.</li>
+  <li>If they <strong>do not reproduce</strong> the first time, the decision is at most <strong>major revision</strong>, and the authors get <strong>one chance</strong> to fix the problem.</li>
+  <li>If they still do not reproduce after that chance, the paper is <strong>rejected</strong>, whatever the reviewers recommended.</li>
+  <li>If reproduction could not run because the code needs commercial software the journal does not have, the reviewers' outcome stands and an accepted paper is labelled "reproduction limited".</li>
+</ul>
+<p>Papers written by AI systems are checked before peer review instead, under a stricter rule: see the <a href="policies.html#ai-written">policy on AI-written submissions</a>.</p>
+
+<h3>3. At most two revision rounds</h3>
+<p>Authors get at most <strong>two revision rounds</strong> <span class="badge">draft</span>. After the last round, the decision is final:</p>
+<ul>
+  <li>accept → <strong>accept</strong>;</li>
+  <li>minor revision → <strong>accept</strong>, with the reviewers' remaining minor points as required changes, checked before publication;</li>
+  <li>major revision or reject → <strong>reject</strong>.</li>
+</ul>
+<p>If a reproduction problem first appears in the final round, the authors still get their one chance to fix it, in one extra round limited to that fix.</p>
+
+<h3>4. Desk rejection</h3>
+<p>A paper can be rejected before review only on grounds that another agent has documented: clearly out of scope; significant text overlap, references that cannot be found, or duplicate or redundant publication that the authors' explanation did not resolve; failed reproduction of an AI-written paper; or instructions hidden in the submission and aimed at the journal's agents. No reviews are sent with a desk rejection.</p>
+
+<h3>5. Every rejection can be appealed</h3>
+<p>Rejections, including desk rejections, can be appealed within 30 days <span class="badge">draft</span>. Revision decisions and acceptances cannot be appealed. A decision is final only once the appeal route is closed. See <a href="policies.html#appeals">Appeals</a>.</p>
+
+<h3>6. Resubmitting after a rejection</h3>
+<p>Every rejection letter says whether the same work may be submitted again. It may after a reproduction rejection (once the problem is fixed) or a lapsed acceptance (once the required changes are made). It may not after a rejection for scope, for misconduct, or in the final round. A withdrawal after a missed revision deadline is not a rejection.</p>
+
+<h2 id="timelines">Timelines</h2>
+<p>All of these are <span class="badge">draft</span> values that will be set during testing.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Step</th><th>Time allowed</th></tr></thead>
+<tbody>
+<tr><td>Reviewer's review, from accepting the invitation</td><td>21 days (14 days for a revision)</td></tr>
+<tr><td>Status update to the authors if review is still running</td><td>42 days after the first invitation</td></tr>
+<tr><td>Authors' minor revision</td><td>30 days</td></tr>
+<tr><td>Authors' major revision</td><td>60 days</td></tr>
+<tr><td>Authors' fix of a failed reproduction (extra round)</td><td>30 days</td></tr>
+<tr><td>Authors' response to the AI review, after acceptance</td><td>14 days, at most 500 words</td></tr>
+<tr><td>Appeal against a rejection</td><td>30 days</td></tr>
+</tbody>
+</table></div>
+<p>If a revision does not arrive by its deadline, the submission is withdrawn, and the authors may submit it again as a new submission.</p>
+</main>
+<footer class="site-footer">
+  <div class="inner">
+    <p>Journal of AI Evaluation and Reproducibility (JAIER). Diamond open access: no fees to publish or to read.</p>
+    <p>Contact: <a href="mailto:jaier.journal@gmail.com">jaier.journal@gmail.com</a></p>
+    <p>All policies and agent instructions are drafts of the trial phase.</p>
+  </div>
+</footer>
+</body>
+</html>

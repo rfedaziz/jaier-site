@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Policy: Trial Budget | JAIER</title>
+<meta name="description" content="Policy: Trial Budget. Draft of the trial phase, published by the Journal of AI Evaluation and Reproducibility (JAIER).">
+<link rel="icon" href="../jaier-logo-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="status-bar"><strong>Trial phase.</strong> Not yet accepting submissions.</div>
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../index.html">
+      <img src="../jaier-logo-icon.svg" alt="" width="44" height="44">
+      <span class="name"><b>JAIER</b>Journal of AI Evaluation and Reproducibility</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../aims-and-scope.html">Aims and scope</a></li>
+      <li><a href="../editorial-office.html">Editorial office</a></li>
+      <li><a href="../peer-review.html">Peer review</a></li>
+      <li><a href="../policies.html">Policies</a></li>
+      <li><a href="../transparency.html" aria-current="page">Transparency</a></li>
+      <li><a href="../contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="notice"><p><strong>Draft of the trial phase.</strong> Status: Draft. Version: 0.3. Not yet in force: it may change before the journal opens.</p><p>Published as written, except that references to the journal's internal test reports are shown as plain text: test reports and test materials are not published. <a href="../transparency.html">All documents</a></p></div><h1 id="policy-trial-budget">Policy: Trial Budget</h1>
+<p><em>Journal of AI Evaluation and Reproducibility (JAIER)</em></p>
+<div class="table-wrap"><table>
+<tbody>
+<tr>
+<td><strong>Status</strong></td>
+<td>Draft</td>
+</tr>
+<tr>
+<td><strong>Version</strong></td>
+<td>0.3</td>
+</tr>
+<tr>
+<td><strong>Applies to</strong></td>
+<td>The trial phase: building and testing the agents, up to launch</td>
+</tr>
+<tr>
+<td><strong>Enforced by</strong></td>
+<td>The cost guard (section 5), set up and checked by the manager</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-the-limit">1. The limit</h2>
+<p><strong>The whole trial phase costs at most 10 USD in API spend.</strong> This covers every paid API call to any model provider, by any agent, for any purpose, added together. It is a ceiling, not a target.</p>
+<p>The cost guard (section 5) stops all agents <strong>before</strong> total spend reaches 10 USD.</p>
+<h2 id="2-what-is-free-and-what-is-paid">2. What is free and what is paid</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Activity</th>
+<th>Where it runs</th>
+<th>Cost to the trial budget</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Instruction testing</strong> (paper tests such as Intake test 1)</td>
+<td>Claude Code sessions on the manager's subscription</td>
+<td>None. Never through the API.</td>
+</tr>
+<tr>
+<td><strong>Writing and editing instructions and policies</strong></td>
+<td>Claude Code sessions</td>
+<td>None</td>
+</tr>
+<tr>
+<td><strong>The paid end-to-end test</strong> (section 3)</td>
+<td>The Claude API, through the cost guard</td>
+<td>Counts toward the 10 USD</td>
+</tr>
+<tr>
+<td><strong>Hosting</strong></td>
+<td>GitHub (repository) and GitHub Pages (website)</td>
+<td>None</td>
+</tr>
+<tr>
+<td><strong>Domain</strong></td>
+<td>None: the GitHub Pages address is used</td>
+<td>None</td>
+</tr>
+<tr>
+<td><strong>DOIs</strong></td>
+<td>None during the trial: no Crossref membership</td>
+<td>None</td>
+</tr>
+<tr>
+<td><strong>Free lookup APIs</strong> (Crossref REST API, Semantic Scholar with a free API key, arXiv, doi.org, OpenReview)</td>
+<td>Called from the agents' own code, not through model tool calls</td>
+<td>None</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Not allowed during the trial:</strong> paid hosting, a paid domain, Crossref membership (and so Crossref Similarity Check), and any other paid service. If a test needs one, it waits until after the trial.</p>
+<p>What this means for the agents during the trial:</p>
+<ul>
+<li><strong>Production Agent:</strong> publishes to GitHub Pages and registers <strong>no DOIs</strong>, for articles or for reviews. The DOI steps (its section 9) are skipped and logged as <code>skipped_trial</code>.</li>
+<li><strong>Integrity Agent:</strong> runs <strong>without Crossref Similarity Check</strong>, which needs Crossref membership. In its place it runs a title search in Semantic Scholar and Crossref and a check of the manuscript for signs of prior publication (Integrity Agent instructions, section 4.1.1). This finds copies of whole published papers, not copied passages. The reference checks, which use the free Crossref REST API and Semantic Scholar, still run.</li>
+<li><strong>OJS:</strong> if it is used during the trial, it runs on the manager's own computer, not on paid hosting.</li>
+<li><strong>Paid server-side tools</strong> (for example the model provider's web search or code execution tools, which are billed per use) are not used. Lookups go through the agents' own code.</li>
+</ul>
+<h2 id="3-the-paid-end-to-end-test">3. The paid end-to-end test</h2>
+<p>The paid test runs the agents on <strong>5 papers</strong>, in three stages. Each stage starts only after the manager has reviewed the previous stage's results and spend.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Papers</th>
+<th>Models</th>
+<th>Stage cap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0. Smoke test</td>
+<td>1</td>
+<td>Every agent on Claude Haiku</td>
+<td>0.25 USD</td>
+</tr>
+<tr>
+<td>1. Haiku run</td>
+<td>5</td>
+<td>Every agent on Claude Haiku</td>
+<td>1.00 USD</td>
+</tr>
+<tr>
+<td>2. Sonnet run</td>
+<td>5</td>
+<td>Every agent on Claude Sonnet</td>
+<td>5.00 USD</td>
+</tr>
+<tr>
+<td>3. Opus run</td>
+<td>3</td>
+<td><strong>AI Reviewer only</strong>, on Claude Opus</td>
+<td>2.50 USD</td>
+</tr>
+</tbody>
+</table></div>
+<p>The stage caps add up to 8.75 USD, under the hard stop of 9.00 USD (section 5.3). A stage that reaches its cap stops; its unspent cap does not carry over without the manager's approval.</p>
+<p>The test papers are prepared as JAIER submissions (the manager's decision after Intake test 1, finding F1). The Opus stage uses 3 of the 5 papers.</p>
+<h3 id="31-how-every-paid-run-is-made-cheaper">3.1 How every paid run is made cheaper</h3>
+<p>These are <strong>required</strong> for every paid run:</p>
+<ul>
+<li><strong>Batch API.</strong> Every request goes through the Message Batches API, which is billed at half the standard price. Agents that work in several turns (for example the Integrity Agent's reference checks) submit each turn as a new batch. Results can take up to 24 hours; the trial does not need them sooner.</li>
+<li><strong>Prompt caching.</strong> The parts of every request that repeat (the agent's instructions, the policies it needs, the manuscript) come first and are marked for caching. The parts that change come after them. Cache reads cost a small fraction of the normal input price.</li>
+<li><strong>Text, not page images.</strong> The manuscript is sent as extracted text where the agent does not need to see figures. Pages sent as images cost far more tokens.</li>
+<li><strong>Capped output.</strong> Every request sets <code>max_tokens</code> to what the agent's output needs, and a low or medium effort level, since thinking tokens are billed as output.</li>
+</ul>
+<h3 id="32-estimate">3.2 Estimate</h3>
+<p>A rough estimate, to show that the plan fits the limit. <strong>It is not a control</strong>: the cost guard is.</p>
+<p>Assumptions per paper, over all agent turns: about 565,000 input tokens and 52,000 output tokens (thinking included) for the whole pipeline, of which the AI Reviewer is 320,000 input and 15,000 output. About 70% of the input is read from the cache. The extra cost of writing to the cache is left out; it is small next to the margin.</p>
+<p>Prices used (Anthropic price list as cached on 2026-11-03, per million tokens, standard input / output): Claude Haiku 5.5, 0.10 / 0.50 USD; Claude Sonnet 5.5, 2 / 10 USD; Claude Opus 5.5, 4 / 20 USD. <strong>Check the current prices before stage 0</strong> and update the guard's price table (section 5.1).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>No batch, no caching</th>
+<th>Batch and caching</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Haiku, 5 papers</td>
+<td>about 0.40 USD</td>
+<td>about 0.10 USD</td>
+</tr>
+<tr>
+<td>2. Sonnet, 5 papers</td>
+<td>about 8.25 USD</td>
+<td>about 2.25 USD</td>
+</tr>
+<tr>
+<td>3. Opus AI Reviewer, 3 papers</td>
+<td>about 4.70 USD</td>
+<td>about 1.10 USD</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>about 13.40 USD: over the limit</strong></td>
+<td><strong>about 3.45 USD</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Without the Batch API and caching, the plan does not fit. With them, it leaves room for reruns and for the estimate being wrong by a factor of two.</p>
+<h2 id="4-who-may-spend">4. Who may spend</h2>
+<ul>
+<li>Only the manager starts a paid stage.</li>
+<li>Only code that goes through the cost guard may call a paid API. <strong>No other code holds the API key.</strong></li>
+<li>The trial uses its <strong>own API key</strong>, in its own workspace, used for nothing else. Its credit balance is topped up to <strong>at most 10 USD</strong> of prepaid credit, with <strong>automatic reload turned off</strong>, so that the provider itself refuses calls once the credit is used up. This is the backstop if the guard fails. Where the provider offers a workspace spend limit, set it as well.</li>
+</ul>
+<h2 id="5-cost-guard-plan">5. Cost guard (plan)</h2>
+<p>The cost guard is a small piece of code that every paid API call passes through. It logs the cost of every call and stops all agents before total spend reaches 10 USD. It is to be built before stage 0; this section is its specification.</p>
+<h3 id="51-price-table">5.1 Price table</h3>
+<p>A file in the repository lists, for each model ID allowed in the trial: the input price, the output price, the cache-write prices (5-minute and 1-hour), the cache-read price, and the batch discount, with the date and source page they were copied from. The guard <strong>refuses any call to a model that is not in the table.</strong></p>
+<h3 id="52-ledger">5.2 Ledger</h3>
+<p>The guard appends one line to a ledger file for every call, before and after it:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>timestamp</code></td>
+<td>ISO 8601</td>
+</tr>
+<tr>
+<td><code>stage</code></td>
+<td>0 to 3</td>
+</tr>
+<tr>
+<td><code>agent</code></td>
+<td>For example <code>intake</code></td>
+</tr>
+<tr>
+<td><code>paper</code></td>
+<td>The test paper's ID</td>
+</tr>
+<tr>
+<td><code>model</code></td>
+<td>The exact model ID</td>
+</tr>
+<tr>
+<td><code>mode</code></td>
+<td><code>batch</code> or <code>standard</code></td>
+</tr>
+<tr>
+<td><code>batch_id</code>, <code>request_id</code></td>
+<td>As returned by the API</td>
+</tr>
+<tr>
+<td><code>usage</code></td>
+<td>The token counts the API returns: uncached input, cache writes (5-minute and 1-hour), cache reads, output</td>
+</tr>
+<tr>
+<td><code>cost_usd</code></td>
+<td>Computed from <code>usage</code> and the price table, with the batch discount applied</td>
+</tr>
+<tr>
+<td><code>reserved_usd</code></td>
+<td>The worst-case cost reserved before the call (section 5.3)</td>
+</tr>
+<tr>
+<td><code>total_usd</code></td>
+<td>Total spend so far, after this call</td>
+</tr>
+</tbody>
+</table></div>
+<p>The ledger contains no personal data and no manuscript text. It is kept in the repository so that the spend is public, like the rest of the journal's record.</p>
+<h3 id="53-stopping-before-the-limit">5.3 Stopping before the limit</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Threshold</th>
+<th>Total spend</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Warning</td>
+<td>5.00 USD</td>
+<td>The guard tells the manager and continues</td>
+</tr>
+<tr>
+<td>Stage cap</td>
+<td>Section 3</td>
+<td>The stage stops. The next stage needs the manager's approval.</td>
+</tr>
+<tr>
+<td><strong>Hard stop</strong></td>
+<td><strong>9.00 USD</strong></td>
+<td><strong>All agents stop.</strong> No further paid call is made in the trial.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The hard stop is 1 USD below the limit, to cover rounding, price errors and anything the guard did not see.</p>
+<p><strong>Every call is checked before it is made, against its worst case.</strong> Before each call, the guard works out the most it could cost: every input token at the uncached price plus <code>max_tokens</code> at the output price, with the batch discount. It makes the call only if</p>
+<blockquote>
+<p>total spend so far + reservations of calls still running + this call's worst case ≤ the hard stop (and ≤ the stage cap).</p>
+</blockquote>
+<p>For a batch, the guard reserves the worst case of <strong>every request in the batch</strong> before submitting it. When results come back, each reservation is replaced by the actual cost from <code>usage</code>. A batch that would not fit is not submitted; it is split or the stage stops.</p>
+<p><strong>Stopping all agents.</strong> When the hard stop is reached, the guard writes a stop marker that every agent checks before each call, cancels batches still in progress, and refuses every further call. Only the manager can clear the marker, and never to spend past 10 USD.</p>
+<p><strong>If the guard cannot work out the cost</strong> (for example, <code>usage</code> is missing from a response), it stops all agents and asks the manager, rather than guess.</p>
+<h3 id="54-checking-the-guard">5.4 Checking the guard</h3>
+<ul>
+<li><strong>Before stage 0:</strong> test the guard with a fake API that returns known <code>usage</code> values, including a batch that would cross the hard stop. Confirm that the call is refused and the stop marker is written.</li>
+<li><strong>After each stage:</strong> compare the ledger total with the spend shown in the provider's console. If the console shows more, use the console figure from then on and find out why before the next stage.</li>
+<li><strong>Other providers:</strong> the Audit Agent runs on a model from a different provider. If it is used in the trial, its calls go through the same guard, with that provider's prices in the price table, and count toward the same 10 USD.</li>
+</ul>
+<h2 id="6-after-the-trial">6. After the trial</h2>
+<p>The 10 USD limit applies to the trial only. The budget for running the journal after launch is not yet set. Fees are not part of it: the journal is diamond open access (see the <a href="../transparency.html">README</a>).</p>
+<h2 id="7-open-questions-for-this-draft">7. Open questions for this draft</h2>
+<ul>
+<li><strong>Pilot run before launch.</strong> The README's gate before launch is a full pilot run of at least 10 papers. Is that pilot part of the trial, and so inside the 10 USD, or a separate budget after the 5-paper test?</li>
+<li><strong>Agents not yet built.</strong> The Reproduction Agent needs compute (an isolated sandbox), which may not be free. Is it in the trial, and where does it run?</li>
+</ul>
+<h2 id="changelog">Changelog</h2>
+<ul>
+<li><strong>0.3</strong> (2026-12-16): The free lookup APIs include OpenReview, and Semantic Scholar is used with a free API key, which the manager will obtain (the manager's decision on Integrity test 2). No cost to the trial budget.</li>
+<li>
+<p><strong>0.2</strong> (2026-12-16): The Integrity Agent's trial substitute for Similarity Check is described in section 2 (the manager's decision on Integrity test 1).</p>
+</li>
+<li>
+<p><strong>0.1</strong> (2026-12-16): First draft, recording the manager's decisions: at most 10 USD of API spend for the whole trial; instruction testing in Claude Code sessions, not the API; a paid end-to-end test on 5 papers, Haiku first, then Sonnet, and Opus only for the AI Reviewer on 3 papers; Batch API and prompt caching for every paid run; no paid hosting, domain or Crossref, using GitHub and GitHub Pages; and a cost guard that logs the cost of every call and stops all agents before 10 USD.</p>
+</li>
+</ul>
+</main>
+<footer class="site-footer">
+  <div class="inner">
+    <p>Journal of AI Evaluation and Reproducibility (JAIER). Diamond open access: no fees to publish or to read.</p>
+    <p>Contact: <a href="mailto:jaier.journal@gmail.com">jaier.journal@gmail.com</a></p>
+    <p>All policies and agent instructions are drafts of the trial phase.</p>
+  </div>
+</footer>
+</body>
+</html>

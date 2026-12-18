@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit Agent: Instructions | JAIER</title>
+<meta name="description" content="Audit Agent: Instructions. Draft of the trial phase, published by the Journal of AI Evaluation and Reproducibility (JAIER).">
+<link rel="icon" href="../jaier-logo-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="status-bar"><strong>Trial phase.</strong> Not yet accepting submissions.</div>
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../index.html">
+      <img src="../jaier-logo-icon.svg" alt="" width="44" height="44">
+      <span class="name"><b>JAIER</b>Journal of AI Evaluation and Reproducibility</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../aims-and-scope.html">Aims and scope</a></li>
+      <li><a href="../editorial-office.html">Editorial office</a></li>
+      <li><a href="../peer-review.html">Peer review</a></li>
+      <li><a href="../policies.html">Policies</a></li>
+      <li><a href="../transparency.html" aria-current="page">Transparency</a></li>
+      <li><a href="../contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="notice"><p><strong>Draft of the trial phase.</strong> Status: Not drafted. Version: none yet. Not yet in force: it may change before the journal opens.</p><p>Published as written, except that references to the journal's internal test reports are shown as plain text: test reports and test materials are not published. <a href="../transparency.html">All documents</a></p></div><h1 id="audit-agent-instructions">Audit Agent: Instructions</h1>
+<div class="table-wrap"><table>
+<tbody>
+<tr>
+<td><strong>Status</strong></td>
+<td>Not drafted</td>
+</tr>
+<tr>
+<td><strong>Department</strong></td>
+<td>Oversight</td>
+</tr>
+<tr>
+<td><strong>Build phase</strong></td>
+<td>Later</td>
+</tr>
+<tr>
+<td><strong>Model (draft, at launch)</strong></td>
+<td>A model from a provider other than Anthropic, so that it differs from the AI Reviewer's model and from every other agent's. Provider and exact model ID: <code>[TBD]</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="role-from-the-project-plan">Role (from the project plan)</h2>
+<p>Reviews the log of every agent action and sends the manager a weekly report. Must run on a different model from the AI Reviewer Agent. May be merged with the Coordinator Agent.</p>
+<p><strong>Decided:</strong> it compiles the aggregated statistics on AI reviews of rejected papers that the journal publishes. The reviews themselves stay private. See the AI Reviewer instructions, section 8.3.</p>
+<p><strong>Decided:</strong> it receives the Integrity Agent's hold notices: a hold caused by a temporary outage after 48 hours (draft value), and a configuration problem at once, which also goes to the manager (Integrity Agent instructions, section 5.2).</p>
+<p><strong>Decided (draft):</strong> it runs on a model from a different provider from the other agents (see the header). The provider must not use the journal's logs for training.</p>
+<h2 id="changelog">Changelog</h2>
+<ul>
+<li><em>No versions yet.</em> Manager's decision recorded on 2026-12-16: the draft model choice above.</li>
+</ul>
+</main>
+<footer class="site-footer">
+  <div class="inner">
+    <p>Journal of AI Evaluation and Reproducibility (JAIER). Diamond open access: no fees to publish or to read.</p>
+    <p>Contact: <a href="mailto:jaier.journal@gmail.com">jaier.journal@gmail.com</a></p>
+    <p>All policies and agent instructions are drafts of the trial phase.</p>
+  </div>
+</footer>
+</body>
+</html>

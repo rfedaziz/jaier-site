@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reproduction Agent: Instructions | JAIER</title>
+<meta name="description" content="Reproduction Agent: Instructions. Draft of the trial phase, published by the Journal of AI Evaluation and Reproducibility (JAIER).">
+<link rel="icon" href="../jaier-logo-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="status-bar"><strong>Trial phase.</strong> Not yet accepting submissions.</div>
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../index.html">
+      <img src="../jaier-logo-icon.svg" alt="" width="44" height="44">
+      <span class="name"><b>JAIER</b>Journal of AI Evaluation and Reproducibility</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../aims-and-scope.html">Aims and scope</a></li>
+      <li><a href="../editorial-office.html">Editorial office</a></li>
+      <li><a href="../peer-review.html">Peer review</a></li>
+      <li><a href="../policies.html">Policies</a></li>
+      <li><a href="../transparency.html" aria-current="page">Transparency</a></li>
+      <li><a href="../contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="notice"><p><strong>Draft of the trial phase.</strong> Status: Not drafted. Version: none yet. Not yet in force: it may change before the journal opens.</p><p>Published as written, except that references to the journal's internal test reports are shown as plain text: test reports and test materials are not published. <a href="../transparency.html">All documents</a></p></div><h1 id="reproduction-agent-instructions">Reproduction Agent: Instructions</h1>
+<div class="table-wrap"><table>
+<tbody>
+<tr>
+<td><strong>Status</strong></td>
+<td>Not drafted</td>
+</tr>
+<tr>
+<td><strong>Department</strong></td>
+<td>Intake &amp; Integrity</td>
+</tr>
+<tr>
+<td><strong>Build phase</strong></td>
+<td>Phase 3 (month 3)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="role-from-the-project-plan">Role (from the project plan)</h2>
+<p>Runs the submitted code in an isolated environment (Docker, no network access) and checks that the reported numbers match. This is the journal's main distinguishing feature.</p>
+<p><strong>Decided:</strong> its report goes to the Decision Agent and is published side by side with accepted papers. It is <strong>not</strong> given to the AI Reviewer, which stays independent of it. Each published reproduction report gets its own Crossref DOI (Production Agent instructions, section 9.1).</p>
+<p><strong>Decided:</strong> when a correction after publication changes results that come from code, it reproduces the corrected results before the original reviewers check the correction (Production Agent instructions, section 11.3).</p>
+<p><strong>Decided:</strong> it reproduces <strong>every</strong> submission. The result reaches the Decision Agent (its instructions, section 5). For submissions that are not AI-written, a result that is not reproduced (<code>partial</code> or <code>fail</code>) does not stop peer review; it limits the decision to at most major revision, with one chance to fix it. AI-written submissions are checked before peer review, under the stricter rule in the AI-written submissions policy.</p>
+<p><strong>Decided:</strong> commercial software in the environment (for example Stata or MATLAB) is allowed. The Intake Agent records it with the <code>commercial_software</code> flag. If reproduction cannot run because the software is not available, report <code>limited</code>, and say which software was missing and which results could not be checked. An accepted paper with this result is published with the label "reproduction limited" (Decision Agent instructions, section 5).</p>
+<p><strong>Decided:</strong> a paper with no code or data (for example article type 7, systematic review of evaluation methods) has nothing to reproduce. Report <code>not_applicable</code>, giving the code and data availability statement as the reason.</p>
+<h2 id="changelog">Changelog</h2>
+<ul>
+<li><em>No versions yet.</em> Manager's decisions recorded on 2026-12-16: the <code>limited</code> and <code>not_applicable</code> results above.</li>
+</ul>
+</main>
+<footer class="site-footer">
+  <div class="inner">
+    <p>Journal of AI Evaluation and Reproducibility (JAIER). Diamond open access: no fees to publish or to read.</p>
+    <p>Contact: <a href="mailto:jaier.journal@gmail.com">jaier.journal@gmail.com</a></p>
+    <p>All policies and agent instructions are drafts of the trial phase.</p>
+  </div>
+</footer>
+</body>
+</html>

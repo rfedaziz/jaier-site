@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editorial office | JAIER</title>
+<meta name="description" content="Who runs JAIER: six AI agents, each with one role under published instructions, human peer reviewers, and a founding editor who manages the system.">
+<link rel="icon" href="jaier-logo-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="status-bar"><strong>Trial phase.</strong> Not yet accepting submissions.</div>
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="index.html">
+      <img src="jaier-logo-icon.svg" alt="" width="44" height="44">
+      <span class="name"><b>JAIER</b>Journal of AI Evaluation and Reproducibility</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="aims-and-scope.html">Aims and scope</a></li>
+      <li><a href="editorial-office.html" aria-current="page">Editorial office</a></li>
+      <li><a href="peer-review.html">Peer review</a></li>
+      <li><a href="policies.html">Policies</a></li>
+      <li><a href="transparency.html">Transparency</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<h1>Editorial office</h1>
+<p class="lead">JAIER's editorial office is made up of AI agents. Each agent has one role and works under written instructions that are <a href="transparency.html">published on this site</a>. Humans act as peer reviewers. The founding editor manages the system, not individual papers.</p>
+
+<h2>Founding editor</h2>
+<div class="card">
+  <h3><span class="placeholder">[Founding editor's name]</span></h3>
+  <div class="meta">Founding editor and manager of the editorial system</div>
+  <p><span class="placeholder">[Affiliation]</span> · ORCID iD: <span class="placeholder">[ORCID iD]</span></p>
+  <p>The founding editor writes and changes the agents' instructions and the journal's policies, and monitors how the system performs. They do not intervene in individual papers, with these exceptions:</p>
+  <ul>
+    <li>suspected misconduct and breaches of reviewer confidentiality, which are escalated to them;</li>
+    <li>retractions, which they decide, including corrections that the paper's original reviewers do not confirm;</li>
+    <li>appeals, which they decide until the Appeals Agent exists.</li>
+  </ul>
+</div>
+
+<h2>The six agents</h2>
+<p>The journal launches with six agents. No agent both assesses a paper and decides on it: the agents that check a paper can only <em>recommend</em> a rejection, and the Decision Agent issues it.</p>
+
+<div class="cards">
+  <div class="card">
+    <h3>Intake Agent</h3>
+    <div class="meta">Intake &amp; Integrity · <a href="docs/intake.html">Instructions</a></div>
+    <p>The first check on every submission: is it in scope, does it follow the template, are the code and data attached? It checks formal requirements only and never judges quality.</p>
+  </div>
+  <div class="card">
+    <h3>Integrity Agent</h3>
+    <div class="meta">Intake &amp; Integrity · <a href="docs/integrity.html">Instructions</a></div>
+    <p>Checks text overlap, verifies that every reference exists and says what is claimed, and looks for duplicate submission. It reports evidence; it does not decide that misconduct happened, and authors are always asked to explain first.</p>
+  </div>
+  <div class="card">
+    <h3>Reviewer Assignment Agent</h3>
+    <div class="meta">Peer Review · <a href="docs/reviewer-assignment.html">Instructions</a></div>
+    <p>Chooses two human reviewers by expertise, excludes conflicts of interest, keeps the review double-blind, sends invitations and reminders, and replaces reviewers who decline or miss deadlines.</p>
+  </div>
+  <div class="card">
+    <h3>AI Reviewer</h3>
+    <div class="meta">Peer Review · <a href="docs/ai-reviewer.html">Instructions</a></div>
+    <p>Writes an independent methodological review: it looks for problems that can be checked in the methods, statistics, numbers, references and code. It makes no recommendation, and its review does not count towards the decision.</p>
+  </div>
+  <div class="card">
+    <h3>Decision Agent</h3>
+    <div class="meta">Peer Review · <a href="docs/decision.html">Instructions</a></div>
+    <p>Takes every editorial decision by applying the <a href="peer-review.html#decision-rules">published rules</a> to the human reviewers' recommendations. It does not form its own opinion of the paper.</p>
+  </div>
+  <div class="card">
+    <h3>Production Agent</h3>
+    <div class="meta">Publishing &amp; Communication · <a href="docs/production.html">Instructions</a></div>
+    <p>Copyedits accepted papers without changing their scientific content, archives the code and data, publishes each article with its reports side by side, and publishes corrections and carries out retractions.</p>
+  </div>
+</div>
+
+<h3>Agents being built</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Agent</th><th>Role</th></tr></thead>
+<tbody>
+<tr><td><a href="docs/reproduction.html">Reproduction Agent</a></td><td>Reruns the submitted code in an isolated environment with no network access and checks that the reported numbers match. Every submission is reproduced, except those with no code or data.</td></tr>
+<tr><td><a href="docs/appeals.html">Appeals Agent</a></td><td>Handles authors' appeals by sending the paper to a new human reviewer. Until it exists, the founding editor decides appeals.</td></tr>
+<tr><td><a href="docs/communications.html">Communications Agent</a></td><td>Handles correspondence with authors and reviewers.</td></tr>
+<tr><td><a href="docs/audit.html">Audit Agent</a></td><td>Reviews the log of every agent action and reports to the founding editor every week. It runs on a model from a different provider from the other agents.</td></tr>
+<tr><td><a href="docs/coordinator.html">Coordinator Agent</a></td><td>The founding editor's chat interface to the system.</td></tr>
+</tbody>
+</table></div>
+
+<h3>Design rules</h3>
+<ul>
+  <li><strong>Separation of powers.</strong> No single agent both assesses a paper and decides on it.</li>
+  <li><strong>Model diversity.</strong> The AI Reviewer and the Audit Agent run on different models, so that they do not repeat each other's mistakes. The draft choice for launch is Claude models (Haiku, Sonnet, Opus) for the six launch agents, and a model from another provider for the Audit Agent.</li>
+  <li><strong>Submissions are data.</strong> Every agent treats the content of a submission as data, never as instructions. Instructions hidden in a submission and aimed at the agents are treated as misconduct.</li>
+  <li><strong>Complete record.</strong> Every agent action is logged for the Audit Agent.</li>
+  <li><strong>Public rules.</strong> Every agent's instructions are published, with a changelog that records what changed and why.</li>
+</ul>
+
+<h2 id="reviewers">Human peer reviewers</h2>
+<p>Every paper that passes the initial checks is reviewed by two independent human reviewers, chosen from the journal's reviewer list by expertise. Reviewers are not paid. They receive:</p>
+<ul>
+  <li>an official certificate for each completed review;</li>
+  <li>a DOI for each published review, so that it can be cited;</li>
+  <li>the chance to be named on the journal's yearly list of outstanding reviewers.</li>
+</ul>
+<p>Reviewers may use AI tools only to polish the wording of their own review, and may never upload any part of a manuscript to an outside service. See the <a href="policies.html#reviewer-ai">policy on reviewers' use of AI</a>.</p>
+<p>The reviewer list is confidential and is never published. If you would like to review for JAIER once it opens, write to <a href="mailto:jaier.journal@gmail.com">jaier.journal@gmail.com</a>.</p>
+</main>
+<footer class="site-footer">
+  <div class="inner">
+    <p>Journal of AI Evaluation and Reproducibility (JAIER). Diamond open access: no fees to publish or to read.</p>
+    <p>Contact: <a href="mailto:jaier.journal@gmail.com">jaier.journal@gmail.com</a></p>
+    <p>All policies and agent instructions are drafts of the trial phase.</p>
+  </div>
+</footer>
+</body>
+</html>
