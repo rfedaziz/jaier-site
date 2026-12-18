@@ -51,7 +51,7 @@ INTERNAL = re.compile(
     r"budget\.md|policy-budget|trial budget|cost guard|paid runs?\b|\bUSD\b|US\$|"
     r"spend|prepaid|credit balance|subscription|api[ _-]?key|api token|secret|annual fee|fee schedule|fee for each|\bcosts?\b", re.I)
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")
-ALLOWED_EMAIL = {"jaier.journal@gmail.com"}
+ALLOWED_EMAIL = {"editor@jaier.org"}
 
 # Internal details cut from the published text: (source file, exact text, replacement).
 # Each text must occur exactly once; if a source file changes, the script stops so
