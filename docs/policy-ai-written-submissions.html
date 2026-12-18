@@ -31,7 +31,7 @@
   </div>
 </header>
 <main id="main">
-<div class="notice"><p><strong>Draft of the trial phase.</strong> Status: Draft. Version: 0.4. Not yet in force: it may change before the journal opens.</p><p>Published as written, except that references to the journal's internal test reports are shown as plain text (test reports and test materials are not published), and a few internal operational details are left out. <a href="../transparency.html">All documents</a></p></div><h1 id="policy-ai-written-submissions">Policy: AI-Written Submissions</h1>
+<div class="notice"><p><strong>Draft of the trial phase.</strong> Status: Draft. Version: 0.5. Not yet in force: it may change before the journal opens.</p><p>Published as written, except that references to the journal's internal test reports are shown as plain text (test reports and test materials are not published), and a few internal operational details are left out. <a href="../transparency.html">All documents</a></p></div><h1 id="policy-ai-written-submissions">Policy: AI-Written Submissions</h1>
 <p><em>Journal of AI Evaluation and Reproducibility (JAIER)</em></p>
 <div class="table-wrap"><table>
 <tbody>
@@ -41,7 +41,7 @@
 </tr>
 <tr>
 <td><strong>Version</strong></td>
-<td>0.4</td>
+<td>0.5</td>
 </tr>
 <tr>
 <td><strong>Applies to</strong></td>
@@ -98,8 +98,11 @@
 <li><strong>Tolerance:</strong> the authors state the expected variation and how they measured it (for example, the standard deviation over N seeds). A reproduced result passes if it falls within that range. If the authors state no tolerance, the default applies: <em>[TBD]</em>.</li>
 <li><strong>Results that depend on closed models</strong> are reproduced in two steps:
   1. All reported metrics are recomputed from the logs provided. They must match exactly.
-  2. Where cost allows, a sample of tasks is rerun live. This sample is used to check that the logs are consistent with the live models; it is not a pass/fail condition on its own, because closed models change over time.</li>
-<li><strong>Compute budget:</strong> reproduction runs within a fixed budget of <em>[TBD]</em> GPU hours and <em>[TBD]</em> in API costs per submission. If full reproduction would exceed it, the authors must provide a reduced configuration that still reproduces the main results.</li>
+  2. The tasks are rerun live, under the computing limit below: in full if they fit within it, otherwise on a stated subset. The reproduction report says which. The live rerun checks that the logs are consistent with the live models; it is not a pass/fail condition on its own, because closed models change over time.</li>
+<li><strong>Computing limit:</strong> reproduction runs within a fixed limit of computing time per submission, stated in GPU hours and CPU hours. The exact computing limits will be published before the journal opens for submissions.</li>
+<li>Experiments that fit within the limit are rerun <strong>in full</strong>.</li>
+<li>Larger experiments are rerun on a <strong>stated subset</strong>: the authors provide a reduced configuration (for example fewer tasks, seeds or training steps) that still reproduces the main results.</li>
+<li>The reproduction report says which experiments were rerun in full and which on a subset, and what the subset was.</li>
 </ul>
 <h3 id="outcomes">Outcomes</h3>
 <div class="table-wrap"><table>
@@ -150,12 +153,15 @@
 <h2 id="7-open-questions-for-this-draft">7. Open questions for this draft</h2>
 <ul>
 <li><strong>Effective date.</strong> Reproduction runs on the Reproduction Agent, which is built in Phase 3 (month 3). Until then this policy cannot be fully enforced. Options: (a) accept no AI-written submissions until the Reproduction Agent exists; (b) accept them, but hold them after review until reproduction is available; (c) launch only after month 3, in which case the problem does not arise, since the plan already places launch after the pilot.</li>
-<li>Values for the default tolerance and the compute budget.</li>
+<li>The value of the default tolerance, and the computing limits in GPU hours and CPU hours (to be published before the journal opens for submissions).</li>
 <li>Should the full logs of an autonomous research agent's run be required, rather than only encouraged?</li>
 <li><strong>AI-written submissions that cannot be reproduced in the usual way.</strong> This policy depends on reproduction, which is not possible for (a) a type 7 systematic review, which has no code, and (b) work that needs commercial software the Reproduction Agent does not have (<code>limited</code>). Options include: (a) not accepting AI-written submissions in these cases; (b) accepting them with a substitute check, such as a full reference verification by the Integrity Agent for type 7 and logs of the commercial-software runs for <code>limited</code>; (c) treating them like other submissions. Until decided, such submissions are held before review.</li>
 </ul>
 <h2 id="changelog">Changelog</h2>
 <ul>
+<li>
+<p><strong>0.5</strong> (2026-12-18): The computing limit for reproduction is a condition for authors, stated only as computing time (GPU hours and CPU hours), with no reference to money; it replaces the earlier "compute budget". Live reruns and larger experiments now follow a stated rule: experiments that fit within the limit are rerun in full, larger ones on a stated subset, and the reproduction report says which; this also applies to the live rerun of results that depend on closed models. The exact limits will be published before the journal opens for submissions. The manager's decision, made while preparing the public website.</p>
+</li>
 <li>
 <p><strong>0.4</strong> (2026-12-16): Submissions with no code or data (such as the new article type 7) are not reproduced (<code>not_applicable</code>), and commercial software is allowed, with the result <code>limited</code> and the label "reproduction limited" when reproduction cannot run (the manager's decisions on Intake test 1). How these apply to AI-written submissions is added as an open question; until it is decided, such submissions are held before review.</p>
 </li>

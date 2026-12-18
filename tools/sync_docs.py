@@ -49,7 +49,7 @@ FORBIDDEN = re.compile(r"tests/|test-papers|answer-key|answer_key|fixtures/", re
 # Internal and financial details: the trial budget, spending, prices, API keys.
 INTERNAL = re.compile(
     r"budget\.md|policy-budget|trial budget|cost guard|paid runs?\b|\bUSD\b|US\$|"
-    r"spend|prepaid|credit balance|subscription|api[ _-]?key|api token|secret|annual fee|fee schedule|fee for each", re.I)
+    r"spend|prepaid|credit balance|subscription|api[ _-]?key|api token|secret|annual fee|fee schedule|fee for each|\bcosts?\b", re.I)
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")
 ALLOWED_EMAIL = {"jaier.journal@gmail.com"}
 
