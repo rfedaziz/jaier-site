@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Policy: AI-Written Submissions | JAIER</title>
+<meta name="description" content="Policy: AI-Written Submissions. Draft of the trial phase, published by the Journal of AI Evaluation and Reproducibility (JAIER).">
+<link rel="icon" href="../jaier-logo-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="status-bar"><strong>Trial phase.</strong> Not yet accepting submissions.</div>
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../index.html">
+      <img src="../jaier-logo-icon.svg" alt="" width="44" height="44">
+      <span class="name"><b>JAIER</b>Journal of AI Evaluation and Reproducibility</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../aims-and-scope.html">Aims and scope</a></li>
+      <li><a href="../editorial-office.html">Editorial office</a></li>
+      <li><a href="../peer-review.html">Peer review</a></li>
+      <li><a href="../policies.html">Policies</a></li>
+      <li><a href="../transparency.html" aria-current="page">Transparency</a></li>
+      <li><a href="../contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="notice"><p><strong>Draft of the trial phase.</strong> Status: Draft. Version: 0.5. Not yet in force: it may change before the journal opens.</p><p>Published as written, except that references to the journal's internal test reports are shown as plain text (test reports and test materials are not published), and a few internal operational details are left out. <a href="../transparency.html">All documents</a></p></div><h1 id="policy-ai-written-submissions">Policy: AI-Written Submissions</h1>
+<p><em>Journal of AI Evaluation and Reproducibility (JAIER)</em></p>
+<div class="table-wrap"><table>
+<tbody>
+<tr>
+<td><strong>Status</strong></td>
+<td>Draft</td>
+</tr>
+<tr>
+<td><strong>Version</strong></td>
+<td>0.5</td>
+</tr>
+<tr>
+<td><strong>Applies to</strong></td>
+<td>All submissions</td>
+</tr>
+<tr>
+<td><strong>Enforced by</strong></td>
+<td>Intake Agent (disclosure present, code and data attached), Reproduction Agent (reproduction), Decision Agent (consequences)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-summary">1. Summary</h2>
+<p>The journal accepts papers written fully or partly by AI systems, if three conditions are met:</p>
+<ol>
+<li><strong>Disclosure:</strong> the authors state which AI systems were used and what they did.</li>
+<li><strong>Open code and data:</strong> everything needed to reproduce the results is provided.</li>
+<li><strong>Passing reproduction:</strong> the journal's Reproduction Agent reruns the work and the main results hold.</li>
+</ol>
+<p>If these conditions are met, an AI-written paper is reviewed under exactly the same standards as any other paper. The journal judges the work, not who or what wrote it.</p>
+<h2 id="2-definitions">2. Definitions</h2>
+<ul>
+<li><strong>AI-written submission:</strong> a submission in which an AI system did more than editing for language. This covers drafting text, designing experiments, writing the code, running the analysis, or producing the results or conclusions. It includes papers produced end to end by an autonomous research agent.</li>
+<li><strong>Language editing:</strong> grammar, spelling, wording and translation of text that humans wrote. Language editing must be disclosed, but does not by itself make a submission AI-written.</li>
+</ul>
+<h2 id="3-condition-1-disclosure">3. Condition 1: Disclosure</h2>
+<p><strong>Every</strong> submission includes an AI-use disclosure statement, including those that state "No AI systems were used." The Intake Agent checks that the statement is present.</p>
+<p>For an AI-written submission, the statement must list:</p>
+<ul>
+<li>[ ] <strong>Each AI system used</strong>: name, version (or model identifier), and access date</li>
+<li>[ ] <strong>What each system did</strong>: for example, drafted sections 2 to 4; wrote the evaluation harness; proposed the experimental design; carried out the whole study autonomously</li>
+<li>[ ] <strong>Human involvement</strong>: what the humans checked, changed or decided, or a statement that there was no human involvement beyond submission</li>
+<li>[ ] <strong>The process</strong>, for systems that ran autonomously: the agent framework, its configuration, and the instructions (prompts) that started the work. The full logs of the run are strongly encouraged.</li>
+</ul>
+<h3 id="accountability">Accountability</h3>
+<p>AI systems cannot be listed as authors. Every submission must name at least one human corresponding author, who:</p>
+<ul>
+<li>takes responsibility for the whole content of the paper, including the parts that AI wrote</li>
+<li>answers reviewer and editorial queries</li>
+<li>is responsible for any corrections or retraction</li>
+</ul>
+<p>This is consistent with current guidance from COPE (the Committee on Publication Ethics).</p>
+<h2 id="4-condition-2-open-code-and-data">4. Condition 2: Open code and data</h2>
+<p>The code and data requirements that apply to every submission apply here without exception; see the <a href="intake.html">Intake Agent instructions</a>, section 3.4. For AI-written submissions the following must also be included:</p>
+<ul>
+<li><strong>The code that produced every reported number</strong>, including any analysis code that an AI system wrote</li>
+<li><strong>Complete logs, for results that depend on closed models.</strong> If results depend on models accessed through a paid or proprietary API, the complete logged outputs must be provided: agent trajectories, model responses, and scores per task. The models behind such APIs change or are withdrawn, so these logs may be the only way left to check the results.</li>
+</ul>
+<p>Exceptions for data that cannot be shared do <strong>not</strong> apply to AI-written submissions. If the work cannot be opened, it cannot be checked, and this policy depends on checking.</p>
+<h2 id="5-condition-3-passing-reproduction">5. Condition 3: Passing reproduction</h2>
+<p>The Reproduction Agent runs the submitted code in an isolated environment with no network access. A submission <strong>passes</strong> when the main results reproduce within tolerance.</p>
+<p><strong>Every</strong> submission is reproduced, not only AI-written ones, except a submission with no code or data (for example article type 7, systematic review of evaluation methods), which gets the result <code>not_applicable</code>. Commercial software (for example Stata or MATLAB) is allowed in the environment; if reproduction cannot run because it is not available, the result is <code>limited</code> and, if accepted, the paper is published with the label "reproduction limited". For submissions that are not AI-written, a failed reproduction does not stop peer review; it limits the decision to at most major revision, with one chance to fix it (see the <a href="decision.html">Decision Agent instructions</a>, section 5.1). AI-written submissions follow the stricter rule in this section, where reproduction is checked <strong>before</strong> peer review.</p>
+<ul>
+<li><strong>Main results</strong> are the numbers that the abstract and conclusions rely on. The authors identify them in the README; if they do not, the Reproduction Agent takes them from the abstract.</li>
+<li><strong>Tolerance:</strong> the authors state the expected variation and how they measured it (for example, the standard deviation over N seeds). A reproduced result passes if it falls within that range. If the authors state no tolerance, the default applies: <em>[TBD]</em>.</li>
+<li><strong>Results that depend on closed models</strong> are reproduced in two steps:
+  1. All reported metrics are recomputed from the logs provided. They must match exactly.
+  2. The tasks are rerun live, under the computing limit below: in full if they fit within it, otherwise on a stated subset. The reproduction report says which. The live rerun checks that the logs are consistent with the live models; it is not a pass/fail condition on its own, because closed models change over time.</li>
+<li><strong>Computing limit:</strong> reproduction runs within a fixed limit of computing time per submission, stated in GPU hours and CPU hours. The exact computing limits will be published before the journal opens for submissions.</li>
+<li>Experiments that fit within the limit are rerun <strong>in full</strong>.</li>
+<li>Larger experiments are rerun on a <strong>stated subset</strong>: the authors provide a reduced configuration (for example fewer tasks, seeds or training steps) that still reproduces the main results.</li>
+<li>The reproduction report says which experiments were rerun in full and which on a subset, and what the subset was.</li>
+</ul>
+<h3 id="outcomes">Outcomes</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Meaning</th>
+<th>Consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pass</strong></td>
+<td>The main results reproduce</td>
+<td>Continues to peer review. The reproduction report is published with the paper.</td>
+</tr>
+<tr>
+<td><strong>Partial</strong></td>
+<td>Some main results reproduce and others do not</td>
+<td>Returned to the authors once to fix and resubmit. If it is still partial, the paper is rejected.</td>
+</tr>
+<tr>
+<td><strong>Fail</strong></td>
+<td>The main results do not reproduce, or the code does not run</td>
+<td>Rejected, with the reproduction report sent to the authors.</td>
+</tr>
+<tr>
+<td><strong>Limited</strong></td>
+<td>Reproduction could not run because commercial software was not available</td>
+<td>Not yet decided for AI-written submissions (section 7). The submission is held until the manager decides.</td>
+</tr>
+<tr>
+<td><strong>Not applicable</strong></td>
+<td>No code or data to reproduce</td>
+<td>Not yet decided for AI-written submissions (section 7). The submission is held until the manager decides.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Reproduction checks that the reported numbers come from the submitted code and data. It does <strong>not</strong> check whether the research is sound; that remains the job of peer review.</p>
+<h2 id="6-undisclosed-ai-use-and-misconduct">6. Undisclosed AI use and misconduct</h2>
+<ul>
+<li><strong>AI-text detectors are not used as evidence.</strong> They are unreliable and penalise authors who are not native English speakers. Undisclosed AI use is established by concrete evidence: fabricated references, results that cannot be reproduced, an admission, or traces of the generation process left in the text.</li>
+<li><strong>Before a decision:</strong> the submission is returned so that the authors can correct the disclosure. If it is clear that the omission was deliberate, the submission is rejected.</li>
+<li><strong>After publication:</strong> a correction is issued. If the undisclosed AI use affects the validity of the results, the paper is retracted.</li>
+<li><strong>Instructions hidden in a submission</strong> that are aimed at the journal's AI agents (for example, white text telling the reviewer to accept the paper) count as misconduct, whoever or whatever wrote the submission. The submission is rejected and the case is logged for the Audit Agent.</li>
+<li><strong>Escalation.</strong> Suspected misconduct cases are escalated to the journal's manager, who decides on any investigation and on contacting the authors' institutions. The Decision Agent still decides on the submission itself.</li>
+</ul>
+<h2 id="7-open-questions-for-this-draft">7. Open questions for this draft</h2>
+<ul>
+<li><strong>Effective date.</strong> Reproduction runs on the Reproduction Agent, which is built in Phase 3 (month 3). Until then this policy cannot be fully enforced. Options: (a) accept no AI-written submissions until the Reproduction Agent exists; (b) accept them, but hold them after review until reproduction is available; (c) launch only after month 3, in which case the problem does not arise, since the plan already places launch after the pilot.</li>
+<li>The value of the default tolerance, and the computing limits in GPU hours and CPU hours (to be published before the journal opens for submissions).</li>
+<li>Should the full logs of an autonomous research agent's run be required, rather than only encouraged?</li>
+<li><strong>AI-written submissions that cannot be reproduced in the usual way.</strong> This policy depends on reproduction, which is not possible for (a) a type 7 systematic review, which has no code, and (b) work that needs commercial software the Reproduction Agent does not have (<code>limited</code>). Options include: (a) not accepting AI-written submissions in these cases; (b) accepting them with a substitute check, such as a full reference verification by the Integrity Agent for type 7 and logs of the commercial-software runs for <code>limited</code>; (c) treating them like other submissions. Until decided, such submissions are held before review.</li>
+</ul>
+<h2 id="changelog">Changelog</h2>
+<ul>
+<li>
+<p><strong>0.5</strong> (2026-12-18): The computing limit for reproduction is a condition for authors, stated only as computing time (GPU hours and CPU hours), with no reference to money; it replaces the earlier "compute budget". Live reruns and larger experiments now follow a stated rule: experiments that fit within the limit are rerun in full, larger ones on a stated subset, and the reproduction report says which; this also applies to the live rerun of results that depend on closed models. The exact limits will be published before the journal opens for submissions. The manager's decision, made while preparing the public website.</p>
+</li>
+<li>
+<p><strong>0.4</strong> (2026-12-16): Submissions with no code or data (such as the new article type 7) are not reproduced (<code>not_applicable</code>), and commercial software is allowed, with the result <code>limited</code> and the label "reproduction limited" when reproduction cannot run (the manager's decisions on Intake test 1). How these apply to AI-written submissions is added as an open question; until it is decided, such submissions are held before review.</p>
+</li>
+<li>
+<p><strong>0.3</strong> (2026-12-15): Added the journal name, the Journal of AI Evaluation and Reproducibility (JAIER).</p>
+</li>
+<li><strong>0.2</strong> (2026-12-15): Every submission is now reproduced. Submissions that are not AI-written follow the Decision Agent's rule (at most major revision, with one chance to fix); AI-written submissions keep the stricter check before review set out in this section. Removed the corresponding open question.</li>
+<li><strong>0.1</strong> (2026-12-15): First draft.</li>
+</ul>
+</main>
+<footer class="site-footer">
+  <div class="inner">
+    <p>Journal of AI Evaluation and Reproducibility (JAIER). Diamond open access: no fees to publish or to read.</p>
+    <p>Contact: <a href="mailto:jaier.journal@gmail.com">jaier.journal@gmail.com</a></p>
+    <p>All policies and agent instructions are drafts of the trial phase.</p>
+  </div>
+</footer>
+</body>
+</html>
