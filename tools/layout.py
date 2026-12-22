@@ -3,6 +3,7 @@ The pages are plain HTML; this is used only when regenerating them by hand."""
 NAV = [
     ("index.html", "Home", "home"),
     ("aims-and-scope.html", "Aims and scope", "aims"),
+    ("author-guidelines.html", "For authors", "authors"),
     ("editorial-office.html", "Editorial office", "office"),
     ("peer-review.html", "Peer review", "review"),
     ("policies.html", "Policies", "policies"),
