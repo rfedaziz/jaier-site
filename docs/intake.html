@@ -32,7 +32,7 @@
   </div>
 </header>
 <main id="main">
-<div class="notice"><p><strong>Draft of the trial phase.</strong> Status: Draft, paper-tested once. Version: 0.6. Not yet in force: it may change before the journal opens.</p><p>Published as written, except that references to the journal's internal test reports are shown as plain text (test reports and test materials are not published), and a few internal operational details are left out. <a href="../transparency.html">All documents</a></p></div><h1 id="intake-agent-instructions">Intake Agent: Instructions</h1>
+<div class="notice"><p><strong>Draft of the trial phase.</strong> Status: Draft, paper-tested once. Version: 0.7. Not yet in force: it may change before the journal opens.</p><p>Published as written, except that references to the journal's internal test reports are shown as plain text (test reports and test materials are not published), and a few internal operational details are left out. <a href="../transparency.html">All documents</a></p></div><h1 id="intake-agent-instructions">Intake Agent: Instructions</h1>
 <div class="table-wrap"><table>
 <tbody>
 <tr>
@@ -41,7 +41,7 @@
 </tr>
 <tr>
 <td><strong>Version</strong></td>
-<td>0.6</td>
+<td>0.7</td>
 </tr>
 <tr>
 <td><strong>Department</strong></td>
@@ -181,8 +181,9 @@
 <p><strong>Anonymisation.</strong> Reviews are blind, so the manuscript must not identify its authors: check that the author names, affiliations, acknowledgements and funding details, and self-identifying phrases such as "in our previous work [12]" are absent. Identity information belongs only in the OJS metadata. If the manuscript identifies the authors, return it for fixes.</p>
 <p>A public preprint of the paper is allowed (see the Integrity Agent instructions, section 4.3.4), but the manuscript sent for review must still be anonymised: preprint identifiers and stamps (such as an arXiv ID in the margin) must be removed, and links that name the authors, their lab or their organisation must be replaced with anonymised copies.</p>
 <p><strong>The templates.</strong> The journal provides a <a href="../author-guidelines.html#templates">LaTeX template</a> and a <a href="../author-guidelines.html#templates">Word template</a>, with <a href="../author-guidelines.html#templates">instructions for authors</a>. They contain the elements above. If this list changes, change the templates with it.</p>
-<p><strong>Layout is not a failure</strong> (draft rule, for the manager to confirm). Using a template is recommended, not required. A manuscript that contains every required element must not fail for its layout alone: for example its fonts, columns, line numbers, citation style, or the order or wording of its headings. If a manuscript does not use a template, you may recommend it in the message to the author when you return the manuscript for another reason.</p>
-<p><strong>Leftover template text.</strong> An element that holds only the template's guidance or example text counts as empty: mark the check <code>fail</code>.</p>
+<p><strong>Layout is not a failure.</strong> Using a template is recommended, not required. A manuscript that contains every required element must not fail for its layout alone: for example its fonts, columns, line numbers, citation style, or the order or wording of its headings. If a manuscript does not use a template, you may recommend it in the message to the author when you return the manuscript for another reason.</p>
+<p><strong>Leftover template text.</strong> An element that holds only the template's guidance or example text counts as empty: mark the check <code>fail</code>. If the author wrote the element and only left some guidance beside it, the check is <code>pass</code>: ask them in the message to delete the leftover text.</p>
+<p><strong>Competing interests.</strong> The statement in the manuscript must not identify the authors; the full details are in the submission form. A manuscript statement that is less detailed than the form for this reason is not a disagreement between the two.</p>
 <h3 id="34-code-and-data">3.4 Code and data</h3>
 <p>Every submission must include its code and data. You check <strong>presence and accessibility only</strong>.</p>
 <p><strong>Papers without code or data.</strong> If the paper reports no experiments and its code and data availability statement says that no code or data was used (typically type 7, or a type 4 critique without experiments), mark the checks in this section <code>not_applicable</code> and give the reason. The statement itself is still required (section 3.3). If the statement says no code or data was used but the paper reports results that came from running code or analysing data, mark the code and data checks <code>fail</code> and ask for the code and data.</p>
@@ -244,7 +245,7 @@
 <pre><code class="language-json">{
   &quot;submission_id&quot;: &quot;&quot;,
   &quot;agent&quot;: &quot;intake&quot;,
-  &quot;instructions_version&quot;: &quot;0.6&quot;,
+  &quot;instructions_version&quot;: &quot;0.7&quot;,
   &quot;model&quot;: &quot;&lt;model name and version&gt;&quot;,
   &quot;timestamp&quot;: &quot;&lt;ISO 8601&gt;&quot;,
   &quot;outcome&quot;: &quot;pass | return_for_fixes | recommend_desk_reject&quot;,
@@ -277,7 +278,6 @@
 <p>The full report is kept in the journal's audit log for the Audit Agent.</p>
 <h2 id="6-open-questions-for-this-draft">6. Open questions for this draft</h2>
 <ul>
-<li>Is the draft rule on layout confirmed (section 3.3): using the template is recommended, and a manuscript with every required element never fails for its layout alone?</li>
 <li>Is the line for applications of AI to other fields (section 3.1) drawn where the journal wants it? For example, a benchmark for medical AI is in scope, but a study that uses AI to make medical predictions is not.</li>
 <li>Type 7 papers have no code to reproduce. How should an AI-written type 7 paper be verified? See the AI-written submissions policy, section 7.</li>
 <li>How should code and data be anonymised: a required anonymised-mirror service, or attached archives only?</li>
@@ -287,6 +287,7 @@
 </ul>
 <h2 id="changelog">Changelog</h2>
 <ul>
+<li><strong>0.7</strong> (2026-12-22): The manager's decisions on the manuscript templates (section 3.3): a manuscript with every required element does not fail for its layout alone (no longer a draft rule; removed from the open questions); an element that holds only template text counts as empty, but one the author wrote passes even if some guidance was left beside it; competing interests are worded anonymously in the manuscript, with the full details in the form.</li>
 <li><strong>0.6</strong> (2026-12-22): The manuscript templates now exist, so section 3.3 links to them in place of the draft note. Using a template is recommended, and a manuscript with every required element does not fail for its layout alone (requested by the manager as a draft rule, still to be confirmed; added to the open questions). The template question in section 1 is reworded to match. Also added: an element that holds only the template's guidance or example text counts as empty, because an unfilled template would otherwise pass the "present and not empty" check.</li>
 <li>
 <p><strong>0.5</strong> (2026-12-16): Recorded the draft model for launch (the manager's decision): Claude Haiku family, with the exact model ID still a placeholder.</p>
