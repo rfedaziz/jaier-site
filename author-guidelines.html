@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Author guidelines | JAIER</title>
+<meta name="description" content="How to prepare a manuscript for JAIER: templates in Word and LaTeX, required parts, AI-use disclosure, code and data, and anonymisation. Draft of the trial phase.">
+<link rel="icon" href="jaier-logo-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="status-bar"><strong>Trial phase.</strong> Not yet accepting submissions.</div>
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="index.html">
+      <img src="jaier-logo-icon.svg" alt="" width="44" height="44">
+      <span class="name"><b>JAIER</b>Journal of AI Evaluation and Reproducibility</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="aims-and-scope.html">Aims and scope</a></li>
+      <li><a href="author-guidelines.html" aria-current="page">For authors</a></li>
+      <li><a href="editorial-office.html">Editorial office</a></li>
+      <li><a href="peer-review.html">Peer review</a></li>
+      <li><a href="policies.html">Policies</a></li>
+      <li><a href="transparency.html">Transparency</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<h1>Author guidelines</h1>
+<p class="lead">What a JAIER manuscript must contain, the templates to write it in, and what happens to it.</p>
+<div class="notice"><p><strong>JAIER is not yet accepting submissions.</strong> These guidelines and the templates are drafts of the trial phase and may change before the journal opens. Please do not send manuscripts by email.</p></div>
+
+<div class="toc"><p>On this page</p><ul>
+  <li><a href="#before">Before you write</a></li>
+  <li><a href="#templates">Manuscript templates</a></li>
+  <li><a href="#contents">What the manuscript must contain</a></li>
+  <li><a href="#ai-use">AI-use disclosure</a></li>
+  <li><a href="#code-data">Code and data</a></li>
+  <li><a href="#anonymous">Anonymise the manuscript</a></li>
+  <li><a href="#confidentiality">What happens to your manuscript</a></li>
+  <li><a href="#submitting">How to submit</a></li>
+</ul></div>
+
+<h2 id="before">Before you write</h2>
+<ul>
+  <li><strong>Check the scope.</strong> The main contribution must be the evaluation or reproduction of AI systems, in one of the <a href="aims-and-scope.html#article-types">seven article types</a>.</li>
+  <li><strong>Write in English.</strong></li>
+  <li><strong>There are no fees</strong>, to submit, to publish or to read.</li>
+  <li><strong>Preprints are allowed</strong>, before or during review.</li>
+</ul>
+
+<h2 id="templates">Manuscript templates</h2>
+<p>Both templates have the same content in the same order, with short guidance under each heading.</p>
+<ul>
+  <li><a href="templates/jaier-template.docx" download>Word template</a> (.docx)</li>
+  <li><a href="templates/jaier-latex-template.zip" download>LaTeX template</a> (.zip), for pdfLaTeX and BibTeX. In Overleaf, choose <strong>New project</strong>, then <strong>Upload project</strong>, and upload the zip file.</li>
+  <li><a href="templates/jaier-template.pdf">Preview of the LaTeX template</a> (PDF)</li>
+</ul>
+<p>Using a template is recommended, not required. A manuscript that contains every required part is not returned for its layout alone.</p>
+<p>Before you submit, delete all the guidance and replace every example. A section that holds only template text counts as empty, and the manuscript is returned for you to complete it.</p>
+
+<h2 id="contents">What the manuscript must contain</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Part</th><th>Requirement</th></tr></thead>
+<tbody>
+<tr><td>Title</td><td>Says what was evaluated or reproduced</td></tr>
+<tr><td>Abstract</td><td>At most 300 words</td></tr>
+<tr><td>Keywords</td><td>3 to 8</td></tr>
+<tr><td>Article type</td><td>One of the seven. Type 6 (extended conference paper) also cites the conference version and states what is new, in the manuscript or the cover letter.</td></tr>
+<tr><td>Introduction</td><td>The question, why it matters, and what the paper contributes</td></tr>
+<tr><td>Methods</td><td>Or an equivalent, such as "Benchmark design". Type 7 (systematic review) also states its search method and its inclusion and exclusion criteria.</td></tr>
+<tr><td>Results</td><td>Or an equivalent</td></tr>
+<tr><td>Limitations</td><td>Required in every paper</td></tr>
+<tr><td>Code and data availability</td><td>Where they are, and under which licences. If there are none, say so.</td></tr>
+<tr><td>AI-use disclosure</td><td>Required in every paper, including when no AI was used</td></tr>
+<tr><td>Competing interests</td><td>Worded so that it does not identify the authors. Full details go in the submission form.</td></tr>
+<tr><td>References</td><td>Give the DOI or arXiv ID where one exists. The journal checks every reference. The templates use numbered citations.</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="ai-use">AI-use disclosure</h2>
+<p>Use the statement that fits:</p>
+<ul>
+  <li><strong>No AI:</strong> "No AI systems were used."</li>
+  <li><strong>Language editing only:</strong> name the system, its version and the access date, and say that it was used for language editing only.</li>
+  <li><strong>Anything more</strong> (drafting text, designing experiments, writing code, running the analysis, or producing results or conclusions): state each system with its version and access date, what it did, and what the humans checked, changed or decided. For systems that ran autonomously, also give the agent framework, its configuration and the prompts that started the work.</li>
+</ul>
+<p>Papers in the last group are reviewed under the same standards, with extra conditions on open code and reproduction. See the <a href="policies.html#ai-written">policy on AI-written submissions</a>. AI systems cannot be authors.</p>
+
+<h2 id="code-data">Code and data</h2>
+<ul>
+  <li><strong>Code:</strong> attached, or at a public link fixed to a commit, tag or archived version.</li>
+  <li><strong>Data:</strong> attached, in a persistent archive, or downloaded by a script in the code. "Available on request" is not accepted.</li>
+  <li><strong>README:</strong> how to run the code, and which command produces which table or figure.</li>
+  <li><strong>Software environment:</strong> a dependency file or a Dockerfile. Commercial software is allowed: name it and its version.</li>
+  <li><strong>Licences</strong> for the code and for the data, including any third-party material.</li>
+  <li><strong>Closed models:</strong> if results depend on a model behind a proprietary API, include the complete logged outputs.</li>
+</ul>
+<p>If data cannot be shared, for example because it is sensitive, state the reason when you submit. This exception does not apply to AI-written submissions. Papers that use no code or data only need to say so.</p>
+
+<h2 id="anonymous">Anonymise the manuscript</h2>
+<p>Review is double-blind. A manuscript that identifies its authors is returned to be fixed. Check:</p>
+<ul>
+  <li><strong>Text:</strong> no names, affiliations, acknowledgements, funding or grant numbers. These go in the submission form.</li>
+  <li><strong>Links:</strong> use an anonymised copy of the repository, or attach an archive. Look inside the files too: the README, the licence and the commit history.</li>
+  <li><strong>Your own earlier work:</strong> cite it as if someone else had written it.</li>
+  <li><strong>Preprint stamps:</strong> remove arXiv numbers and similar marks from the pages.</li>
+  <li><strong>File properties:</strong> remove your name from the properties of the manuscript, figures, code and data.</li>
+</ul>
+
+<h2 id="confidentiality">What happens to your manuscript</h2>
+<p>This is how the journal plans to work when it opens.</p>
+<ul>
+  <li><strong>AI agents read it.</strong> The editorial office is run by AI agents, so manuscripts are processed by AI models from outside providers. The <a href="editorial-office.html">editorial office</a> page names the draft choice of models.</li>
+  <li><strong>Reference and duplicate checks.</strong> The agents look up your reference entries and your paper's <strong>title</strong> in outside services such as Semantic Scholar and Crossref. They do not send these services your abstract or text, or your name together with the title. Such services may keep and use the queries they receive.</li>
+  <li><strong>Conflict-of-interest checks.</strong> The names and researcher IDs of authors and reviewers may be looked up in Crossref and Semantic Scholar, never together with the paper's title or abstract.</li>
+  <li><strong>Text-overlap check.</strong> At launch, the full text goes to Crossref Similarity Check.</li>
+  <li><strong>Reviewers</strong> must keep it confidential and may not upload it to AI tools.</li>
+  <li><strong>If it is accepted</strong>, it is published with its reviews and reports. If it is rejected, its reviews are not published. See <a href="peer-review.html#open">what is published</a>.</li>
+</ul>
+
+<h2 id="submitting">How to submit</h2>
+<p>The submission system is not open yet. When it opens, this page will link to it. You will need the anonymised manuscript, a cover letter, the code and data, and the authors' details and declarations for the submission form.</p>
+<p>Questions about these guidelines: <a href="mailto:editor@jaier.org">editor@jaier.org</a></p>
+</main>
+<footer class="site-footer">
+  <div class="inner">
+    <p>Journal of AI Evaluation and Reproducibility (JAIER). Diamond open access: no fees to publish or to read.</p>
+    <p>Contact: <a href="mailto:editor@jaier.org">editor@jaier.org</a></p>
+    <p>All policies and agent instructions are drafts of the trial phase.</p>
+  </div>
+</footer>
+</body>
+</html>

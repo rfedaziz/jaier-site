@@ -10,11 +10,15 @@ by hand only when the agent instructions or policies change, then commit the res
 Only the files listed in DOCS are published. Nothing from test-papers/, tests/ or
 answer keys is ever read; links to them are turned into plain text, and the script
 stops without writing anything if the output still refers to them.
+
+The manuscript templates in templates/ are copied from agent-journal as well, so that
+the files authors download are always the ones the agents check against.
 """
 import html
 import posixpath
 import re
 import sys
+import zipfile
 from pathlib import Path
 
 import markdown
@@ -78,7 +82,9 @@ REDACT = [
     ("agents/integrity/instructions.md",
      "**Until the contact address and the API key exist**", "**Until the contact address exists**"),
     ("agents/integrity/instructions.md",
-     "- **A Semantic Scholar API key** (free). It is stored as a secret in the system configuration, never in this repository.\n", ""),
+     "- **A Semantic Scholar API key** (free). **Requested on 2026-12-22; pending.** It is stored as a secret in the system configuration, never in this repository.\n", ""),
+    ("agents/integrity/instructions.md",
+     ", and that the API key was requested on 2026-12-22 and is pending (section 9)", ""),
     ("agents/integrity/instructions.md",
      "Until both exist, the agent paces", "Until it exists, the agent paces"),
     ("agents/production/instructions.md",
@@ -137,6 +143,8 @@ def rewrite_links(text, src):
             if resolved.startswith("reviewers"):
                 return "the internal reviewer-list format (not published)"
             return label
+        if resolved == "templates" or resolved.startswith("templates/"):
+            return f"[{label}](../author-guidelines.html#templates)"
         if resolved in SLUG:
             return f"[{label}]({SLUG[resolved]}.html{'#' + anchor if anchor else ''})"
         if resolved in ("README.md", "agents/README.md"):
@@ -178,6 +186,21 @@ def check(name, out):
     for e in EMAIL.findall(out):
         if e.lower() not in ALLOWED_EMAIL:
             sys.exit(f"STOP: {name} contains an email address. Nothing written.")
+
+
+def copy_templates(repo):
+    """Copy the author-facing template files; the LaTeX sources go into one zip."""
+    src, out = repo / "templates", SITE / "templates"
+    out.mkdir(exist_ok=True)
+    (out / "jaier-template.docx").write_bytes((src / "word/jaier-template.docx").read_bytes())
+    (out / "jaier-template.pdf").write_bytes((src / "latex/jaier-template.pdf").read_bytes())
+    with zipfile.ZipFile(out / "jaier-latex-template.zip", "w", zipfile.ZIP_DEFLATED) as z:
+        for name in ("jaier.cls", "jaier-template.tex", "references.bib"):
+            text = (src / "latex" / name).read_text(encoding="utf-8")
+            text = text.replace("templates/README.md", "https://jaier.org/author-guidelines.html")
+            check(f"templates/latex/{name}", text)
+            # A fixed date keeps the zip identical when its contents are.
+            z.writestr(zipfile.ZipInfo(name, (2026, 1, 1, 0, 0, 0)), text, zipfile.ZIP_DEFLATED)
 
 
 def main(repo):
@@ -230,6 +253,10 @@ def main(repo):
 
 <h2>Policies</h2>
 {table("policy")}
+
+<h2 id="services">Data sources and credits</h2>
+<p>To check references and look for earlier versions of a paper, the agents use data from <a href="https://www.semanticscholar.org/">Semantic Scholar</a> (Ai2), <a href="https://www.crossref.org/">Crossref</a>, <a href="https://doi.org/">doi.org</a>, <a href="https://arxiv.org/">arXiv</a> and <a href="https://openreview.net/">OpenReview</a>. We thank them for making this data available. JAIER is not affiliated with these services, and they do not endorse it.</p>
+<p>What is sent to them is limited: see <a href="author-guidelines.html#confidentiality">what happens to your manuscript</a>.</p>
 """
     out = page("Transparency", body, key="transparency", wide=True,
                desc="The full instructions of JAIER's AI agents and the journal's policies: drafts of the trial phase.")
@@ -239,6 +266,7 @@ def main(repo):
     (SITE / "docs").mkdir(exist_ok=True)
     for path, out in pages.items():
         path.write_text(out, encoding="utf-8")
+    copy_templates(repo)
     print(f"Wrote {len(pages)} pages.")
 
 

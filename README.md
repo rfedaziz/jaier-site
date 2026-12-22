@@ -10,6 +10,7 @@ Plain static HTML and one CSS file. GitHub Pages serves the files as they are: t
 |---|---|
 | `index.html` | Home |
 | `aims-and-scope.html` | Aims and scope, the seven article types |
+| `author-guidelines.html`, `templates/` | Author guidelines and the manuscript templates (copied from `agent-journal` by `tools/sync_docs.py`) |
 | `editorial-office.html` | The agents, the founding editor, the reviewers |
 | `peer-review.html` | Peer review process and decision rules |
 | `policies.html` | AI-written submissions, ethics, corrections, appeals, licensing, fees, archiving |
