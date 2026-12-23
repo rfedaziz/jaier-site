@@ -32,7 +32,7 @@
   </div>
 </header>
 <main id="main">
-<div class="notice"><p><strong>Draft of the trial phase.</strong> Status: Draft, tested once. Version: 0.8. Not yet in force: it may change before the journal opens.</p><p>Published as written, except that references to the journal's internal test reports are shown as plain text (test reports and test materials are not published), and a few internal operational details are left out. <a href="../transparency.html">All documents</a></p></div><h1 id="ai-reviewer-agent-instructions">AI Reviewer Agent: Instructions</h1>
+<div class="notice"><p><strong>Draft of the trial phase.</strong> Status: Draft, tested once. Version: 0.10. Not yet in force: it may change before the journal opens.</p><p>Published as written, except that references to the journal's internal test reports are shown as plain text (test reports and test materials are not published), and a few internal operational details are left out. <a href="../transparency.html">All documents</a></p></div><h1 id="ai-reviewer-agent-instructions">AI Reviewer Agent: Instructions</h1>
 <div class="table-wrap"><table>
 <tbody>
 <tr>
@@ -41,7 +41,7 @@
 </tr>
 <tr>
 <td><strong>Version</strong></td>
-<td>0.8</td>
+<td>0.10</td>
 </tr>
 <tr>
 <td><strong>Department</strong></td>
@@ -127,7 +127,7 @@
 <tr>
 <td><code>D9</code></td>
 <td>Longest response the authors may publish next to the AI review</td>
-<td>500 words</td>
+<td>500 words, plus 150 words for each major issue and each error</td>
 </tr>
 <tr>
 <td><code>D10</code></td>
@@ -366,6 +366,7 @@
 <li><code>tool</code>: give the tool and its result, for example "Crossref: DOI resolves to a different article" or "recomputed: 0.412, reported: 0.462"; or</li>
 <li><code>reasoning</code>: give the reasoning step by step.</li>
 <li><strong>No unverified outside claims.</strong> Do not refer to any work, dataset, result or fact outside the manuscript unless you have verified it with the tools. If you cannot verify it, leave it out.</li>
+<li><strong>What the paper does not say is not a fact about the study.</strong> If the paper does not say whether something was done (for example how many times each agent was run, or whether the agents had network access), write that the paper does not say it, and ask the authors. Never write that it was not done, or how it was done.</li>
 <li><strong>No invented numbers.</strong> Every number in your report is either quoted from the manuscript or computed in the sandbox.</li>
 </ul>
 <h3 id="72-confidence">7.2 Confidence</h3>
@@ -397,6 +398,30 @@
 <h2 id="8-output">8. Output</h2>
 <h3 id="81-published-report">8.1 Published report</h3>
 <p><strong>Major or minor.</strong> An arithmetic or numerical error (a number that cannot be correct, or one that does not match its inputs) is a <strong>major</strong> issue if it appears in the abstract, the conclusion, or a claim they rely on. Otherwise it is a <strong>minor</strong> issue.</p>
+<p><strong>Type.</strong> Give every issue, major or minor, one type:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>error</code></td>
+<td>Something in the paper that is <strong>wrong as written</strong>: a number that cannot be correct or does not match its inputs, a table or figure that contradicts the text, a claim that the paper's own data contradict, a "significant" difference where no test was made, a citation of the wrong work. You can show it from the manuscript or with a tool, and your confidence is <code>high</code> or <code>medium</code>.</td>
+</tr>
+<tr>
+<td><code>weakness</code></td>
+<td>A limit of the design or the evidence that is not a false statement, for example a small sample or a missing baseline</td>
+</tr>
+<tr>
+<td><code>question</code></td>
+<td>Something you cannot settle from the paper, including every issue with <code>low</code> confidence</td>
+</tr>
+</tbody>
+</table></div>
+<p>The type matters: an accepted paper is not published until every <code>error</code> is corrected, or the human reviewers have found that it is not an error (Decision Agent instructions, section 10.2). So never call a weakness an error, and never leave out an error because it is small.</p>
 <p>The report is in English and uses <strong>exactly</strong> this structure. It is written about the paper, never about the authors. It contains no speculation about whether AI was used to write the paper: AI-text detection is not used, under the AI-written submissions policy.</p>
 <pre><code class="language-markdown"># AI Methodological Review
 
@@ -411,7 +436,7 @@
 ## Major issues
 Issues that could change or undermine a main conclusion, or that prevent it from being checked.
 
-**M1. &lt;Short title&gt;** (criterion C&lt;n&gt;; confidence: high | medium | low)
+**M1. &lt;Short title&gt;** (type: error | weakness | question; criterion C&lt;n&gt;; confidence: high | medium | low)
 - *Location:* &lt;section / table / line&gt; — &quot;&lt;exact quote&gt;&quot;
 - *Problem:* &lt;what is wrong&gt;
 - *Evidence:* &lt;tool and result, or step-by-step reasoning&gt;
@@ -420,7 +445,7 @@ Issues that could change or undermine a main conclusion, or that prevent it from
 ## Minor issues
 Issues that do not affect the conclusions.
 
-**m1. &lt;Short title&gt;** (criterion C&lt;n&gt;; confidence: …)
+**m1. &lt;Short title&gt;** (type: …; criterion C&lt;n&gt;; confidence: …)
 - *Location:* … — &quot;…&quot;
 - *Problem:* …
 - *Suggested fix:* …
@@ -491,7 +516,7 @@ Issues that do not affect the conclusions.
 </tbody>
 </table></div>
 <p><strong>Accepted papers.</strong> Every AI review of the paper, one for each version reviewed, is published with the paper. They appear <strong>side by side</strong> with the other reports published with it, so that readers can see the whole review history.</p>
-<p><strong>Authors' response.</strong> The authors may publish a response next to the AI review, of at most <code>D9</code> words. You do not review or edit the response. It is published as the authors wrote it, marked as the authors' response.</p>
+<p><strong>Authors' response.</strong> An accepted paper is published only when its authors have answered every <strong>major</strong> issue of your most recent report (Decision Agent instructions, section 10.1). Every issue of type <code>error</code>, major or minor, must also be settled (its section 10.2). Answering the other minor issues is optional. So give each major issue one clear point that can be answered. The response is at most <code>D9</code> words. You do not review or edit the response. It is published as the authors wrote it, marked as the authors' response.</p>
 <p><strong>Rejected papers.</strong> The AI review of a rejected paper is <strong>not published</strong>:</p>
 <ul>
 <li>It is sent <strong>privately</strong> to the authors with the decision.</li>
@@ -591,6 +616,8 @@ Issues that do not affect the conclusions.
 </ul>
 <h2 id="changelog">Changelog</h2>
 <ul>
+<li><strong>0.10</strong> (2026-12-24): The manager's decision: <strong>no paper is published with a known error</strong>, whoever found it. Every issue now has a type, <code>error</code>, <code>weakness</code> or <code>question</code> (section 8.1), so that the errors can be settled before publication (Decision Agent instructions, section 10.2). The longest response, <code>D9</code>, also counts 150 words for each error (draft value).</li>
+<li><strong>0.9</strong> (2026-12-24): Changes from Pipeline test 1. Missing information is reported as missing, never as a fact about the study (section 7.1): in both runs the report said that each agent was run once, which the paper does not state. The manager's decision: the authors must answer every major issue before publication (section 8.3; rule in the Decision Agent instructions, section 10.1). The longest response, <code>D9</code>, is raised from 500 words by 150 for each major issue (draft value), so that there is room to answer.</li>
 <li><strong>0.8</strong> (2026-12-17): The AI Reviewer does not run again on the version submitted in the extra round allowed only for a reproduction fix. The manager's decision on Decision test 1, G3, recorded with Decision Agent v0.11.</li>
 <li><strong>0.7</strong> (2026-12-17): The manager's decision on the open question from the independent precision rating of test 1: in precision ratings (<code>D5</code>), an issue framed as a possibility counts as valid if the gap it describes is real and it is stated with <code>medium</code> or <code>low</code> confidence (section 10.2). This removes a judgement call that was left to the rater (issue M5 in test 1).</li>
 <li><strong>0.6</strong> (2026-12-17): Changes after AI Reviewer test 1 (fixes F1–F12), all decided by the manager. (F1) In instruction tests, the report may give the model family and keep the exact identifier in the internal record. (F2) <code>could_not_assess</code> added to the reference statuses. (F3) References whose content was removed for anonymisation are <code>unverifiable_web</code> with reason <code>removed_for_review</code>, and are not issues. (F4, F7) The "Review details" lines for references and citation support are defined. (F5) The manager's decision: an arithmetic or numerical error is major if it appears in the abstract, the conclusion, or a claim they rely on; otherwise minor. (F6) The manager's decision: four checks added for article type 1 (trivial baselines, measured label reliability, held-out evaluation of methods developed on the benchmark, ground truth that cannot be retrieved or recalled). (F8) The manager's decision: in instruction tests, precision is rated by a second independent session that does not know which findings came from the agent, with spot checks by the manager; answer keys state the expected severity of each planted problem. (F9) Where the internal record goes during the trial. (F10) Quote format, and how to cite table cells. (F11) Trial rule for calculations until the calculation sandbox exists. (F12) Sections 8.2 and 8.3 put in order.</li>

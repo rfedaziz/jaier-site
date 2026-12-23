@@ -32,7 +32,7 @@
   </div>
 </header>
 <main id="main">
-<div class="notice"><p><strong>Draft of the trial phase.</strong> Status: Draft, tested twice. Version: 0.11. Not yet in force: it may change before the journal opens.</p><p>Published as written, except that references to the journal's internal test reports are shown as plain text (test reports and test materials are not published), and a few internal operational details are left out. <a href="../transparency.html">All documents</a></p></div><h1 id="integrity-agent-instructions">Integrity Agent: Instructions</h1>
+<div class="notice"><p><strong>Draft of the trial phase.</strong> Status: Draft, tested twice. Version: 0.12. Not yet in force: it may change before the journal opens.</p><p>Published as written, except that references to the journal's internal test reports are shown as plain text (test reports and test materials are not published), and a few internal operational details are left out. <a href="../transparency.html">All documents</a></p></div><h1 id="integrity-agent-instructions">Integrity Agent: Instructions</h1>
 <div class="table-wrap"><table>
 <tbody>
 <tr>
@@ -41,7 +41,7 @@
 </tr>
 <tr>
 <td><strong>Version</strong></td>
-<td>0.11</td>
+<td>0.12</td>
 </tr>
 <tr>
 <td><strong>Department</strong></td>
@@ -297,6 +297,7 @@
 <p><strong>Retractions:</strong> for each verified reference <strong>registered with Crossref</strong>, check Crossref's retraction and correction notices, which include the Retraction Watch database. Record for each verified entry whether the retraction check was <code>done</code>, <code>could_not_assess</code> (Crossref was unreachable), or <code>not_applicable</code>. Use <code>not_applicable</code> for records not registered with Crossref: arXiv papers, DataCite records such as Zenodo, and web pages. <strong>For arXiv records, check instead whether the cited version has been withdrawn</strong> (the arXiv API shows this in the comment and abstract fields), and record a withdrawn version as you would a retraction. A retraction check that could not be done is a note in the report; it does <strong>not</strong> put the submission on hold. Citing a retracted paper is not misconduct. Papers sometimes cite retracted work on purpose, for example to critique it. But the reviewers must know about it, especially if the paper relies on the retracted results.</p>
 <p><strong>Corrections:</strong> a correction notice on a cited work is a <strong>note</strong> for the reviewers, listed with the reference (section 6.2). It is not a status and not a problem with the paper.</p>
 <p><strong>Checking with code.</strong> If you compare references with code, confirm by hand, record by record, every entry that the code marks <code>not_found</code> or <code>doi_mismatch</code> before it counts toward an outcome. Record the reason for each confirmation or correction. In test 2, a first automatic pass marked three real references as <code>doi_mismatch</code> (a retitled arXiv paper, an organisation as author, and typographic punctuation).</p>
+<p><strong>Differences found by code.</strong> The lookup results may list <code>differences_found_by_code</code> for a reference: an author's name spelled differently from the matched record, or a different year. Look at each one. If it is a real error in the citation, the status is <code>verified_with_discrepancies</code>, with the error recorded. If it is not (for example another way of writing the same name), say so in <code>notes</code>. Never leave one out. The code compares only the first authors of each record, so still read the rest yourself.</p>
 <p><strong>What the reference check does not cover:</strong> whether a cited work actually supports the claim it is cited for. The AI Reviewer checks that.</p>
 <p><strong>The AI Reviewer checks references independently.</strong> It runs its own reference check and never receives your results, so that the two checks act as separate safeguards. The Audit Agent compares the two and reports any disagreement.</p>
 <h3 id="43-duplicate-submission">4.3 Duplicate submission</h3>
@@ -395,7 +396,7 @@
 </tr>
 <tr>
 <td><code>ask_author</code></td>
-<td>An undeclared published version by the same authors (section 4.3.2, step 3), and no other significant problem</td>
+<td>An undeclared published version by the same authors (section 4.3.2, step 3), and no other significant problem, <strong>even if a required check could not be completed</strong> (see "A published version and an unfinished check" below)</td>
 <td>The author explains within the response period (section 5.3). Moderate problems found at the same time go in the same message. You run all the checks again with the explanation. No flag, no escalation at this stage.</td>
 </tr>
 <tr>
@@ -410,7 +411,7 @@
 </tr>
 <tr>
 <td><code>on_hold</code></td>
-<td>A required check is <code>could_not_assess</code>, and no significant problem has been found in the checks that did run. A per-entry retraction check that could not be done (section 4.2) and a web page the trial agent cannot reach (section 4.2, step 2.5) do not count.</td>
+<td>A required check is <code>could_not_assess</code>, no significant problem has been found in the checks that did run, and <code>ask_author</code> does not apply. A per-entry retraction check that could not be done (section 4.2) and a web page the trial agent cannot reach (section 4.2, step 2.5) do not count.</td>
 <td>Wait, and handle the hold as in section 5.2</td>
 </tr>
 </tbody>
@@ -418,7 +419,14 @@
 <p><strong>Draft values:</strong> the counts 1–2 and 3 are starting points, to be set during calibration.</p>
 <p>If the author's explanation is convincing, for example a scan of a hard-to-find source, a reference that really exists, or confirmation that a paper elsewhere was withdrawn, accept it and record why.</p>
 <p>Under the <a href="policy-ai-written-submissions.html">AI-written submissions policy</a>, section 6, fabricated references count as evidence of undisclosed AI use. Report the reference facts; the Decision Agent applies the policy.</p>
-<p>You can say that you are unable to assess something, for example when a service is down, the report fails, or a source is behind a paywall. Mark that check <code>could_not_assess</code> and give the reason. <strong>Never</strong> let a <code>could_not_assess</code> lead to <code>pass</code>: the outcome is <code>on_hold</code> (section 5.2). If a check that did run found a significant problem, choose <code>recommend_desk_reject</code> instead; the missing check does not delay it.</p>
+<p>You can say that you are unable to assess something, for example when a service is down, the report fails, or a source is behind a paywall. Mark that check <code>could_not_assess</code> and give the reason. <strong>Never</strong> let a <code>could_not_assess</code> lead to <code>pass</code>: the outcome is <code>on_hold</code> (section 5.2), or <code>ask_author</code> with the check recorded as unfinished (see below). If a check that did run found a significant problem, choose <code>recommend_desk_reject</code> instead; the missing check does not delay it.</p>
+<p><strong>A published version and an unfinished check.</strong> If you find an undeclared published version by the same authors while a required check is <code>could_not_assess</code>, the outcome is <code>ask_author</code>, not <code>on_hold</code>: the author can answer while the check waits. (The manager's decision) Then:</p>
+<ul>
+<li>record the unfinished checks in <code>hold</code> as well, with the reason and the date, and handle the cause as in section 5.2;</li>
+<li>do not ask the author to do anything about a check that the journal could not make;</li>
+<li>make the unfinished checks again before you give a new outcome. The submission does not go on to the next step or to a decision until they are done.</li>
+</ul>
+<p><strong>Describe a failed lookup exactly.</strong> Name the service, and the references or searches it did not answer. Do not say that a service failed "on every lookup" if it answered any.</p>
 <h3 id="51-escalation-to-the-manager">5.1 Escalation to the manager</h3>
 <p>Suspected misconduct is the one kind of case in which the manager deals with an individual submission. Escalate to the manager whenever you set the <code>possible_misconduct</code> or <code>paper_mill_pattern</code> flag.</p>
 <p>Send:</p>
@@ -481,7 +489,7 @@
 <pre><code class="language-json">{
   &quot;submission_id&quot;: &quot;&quot;,
   &quot;agent&quot;: &quot;integrity&quot;,
-  &quot;instructions_version&quot;: &quot;0.11&quot;,
+  &quot;instructions_version&quot;: &quot;0.12&quot;,
   &quot;model&quot;: &quot;&lt;model name and version&gt;&quot;,
   &quot;timestamp&quot;: &quot;&lt;ISO 8601&gt;&quot;,
   &quot;outcome&quot;: &quot;pass | return_for_fixes | ask_author | recommend_desk_reject | withdrawn_by_author | on_hold&quot;,
@@ -603,6 +611,7 @@
 </ul>
 <h2 id="changelog">Changelog</h2>
 <ul>
+<li><strong>0.12</strong> (2026-12-24): Changes from Pipeline test 1. The manager's decision: an undeclared published version by the same authors leads to <code>ask_author</code> even when a required check could not be completed, and the unfinished check is made again before any new outcome (section 5). Until now the rules allowed both <code>ask_author</code> and <code>on_hold</code>, and two runs on the same paper chose differently. Also: the journal's code now lists differences in names and years between a reference and its record, and each one must be dealt with (section 4.2), because one of the two runs missed a misspelled author name; and a failed lookup must be described exactly (section 5).</li>
 <li><strong>0.11</strong> (2026-12-22): On HTTP 429 the agent now uses exponential backoff (10 s, 20 s, 40 s, 80 s, …; draft values), up to 6 attempts, in place of waits that grew by 10 s each time (the manager's decision; section 3). The rule applies with or without credentials. Recorded that the Semantic Scholar API licence requires credit on the journal's website (section 3).</li>
 <li><strong>0.10</strong> (2026-12-17): For <code>published_by_others</code>, the Decision Agent makes no decision until the manager has seen the case, and if the manager does not confirm the finding the submission continues to a normal review-based decision (section 5.1). The manager's decision on Decision test 1, G1, recorded with Decision Agent v0.11.</li>
 <li>
