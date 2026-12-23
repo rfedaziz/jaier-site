@@ -32,7 +32,7 @@
   </div>
 </header>
 <main id="main">
-<div class="notice"><p><strong>Draft of the trial phase.</strong> Status: Draft, tested once. Version: 0.12. Not yet in force: it may change before the journal opens.</p><p>Published as written, except that references to the journal's internal test reports are shown as plain text (test reports and test materials are not published), and a few internal operational details are left out. <a href="../transparency.html">All documents</a></p></div><h1 id="decision-agent-instructions">Decision Agent: Instructions</h1>
+<div class="notice"><p><strong>Draft of the trial phase.</strong> Status: Draft, tested once. Version: 0.14. Not yet in force: it may change before the journal opens.</p><p>Published as written, except that references to the journal's internal test reports are shown as plain text (test reports and test materials are not published), and a few internal operational details are left out. <a href="../transparency.html">All documents</a></p></div><h1 id="decision-agent-instructions">Decision Agent: Instructions</h1>
 <div class="table-wrap"><table>
 <tbody>
 <tr>
@@ -41,7 +41,7 @@
 </tr>
 <tr>
 <td><strong>Version</strong></td>
-<td>0.12</td>
+<td>0.14</td>
 </tr>
 <tr>
 <td><strong>Department</strong></td>
@@ -105,13 +105,13 @@
 </tr>
 <tr>
 <td><code>D5</code></td>
-<td>Time after acceptance for the authors to submit their optional response to the AI review</td>
+<td>Time after acceptance for the authors to submit their response to the AI review (section 10.1)</td>
 <td>14 days</td>
 </tr>
 <tr>
 <td><code>D6</code></td>
 <td>Longest author response to the AI review (set in the AI Reviewer instructions, <code>D9</code>)</td>
-<td>500 words</td>
+<td>500 words, plus 150 words for each major issue and each error</td>
 </tr>
 <tr>
 <td><code>D7</code></td>
@@ -122,6 +122,21 @@
 <td><code>D8</code></td>
 <td>Deadline for the authors to submit the reproduction fix, in the extra round allowed only for that fix (section 7)</td>
 <td>30 days</td>
+</tr>
+<tr>
+<td><code>D9</code></td>
+<td>Waiting time after acceptance without a complete response to the AI review, after which the paper is flagged to the Audit Agent (section 10.1)</td>
+<td>30 days</td>
+</tr>
+<tr>
+<td><code>D10</code></td>
+<td>Time for the authors to correct or dispute the reported errors after acceptance, for each attempt (section 10.2)</td>
+<td>30 days</td>
+</tr>
+<tr>
+<td><code>D11</code></td>
+<td>Attempts the authors get to correct them (section 10.2)</td>
+<td>2</td>
 </tr>
 </tbody>
 </table></div>
@@ -150,7 +165,7 @@
 <tr>
 <td>AI review</td>
 <td>AI Reviewer</td>
-<td><strong>Not a vote.</strong> Sent to the authors and, for accepted papers, published (section 8).</td>
+<td><strong>Not a vote.</strong> Sent to the authors and, for accepted papers, published (section 8). The authors answer its major issues, and every error is settled, before publication (sections 10.1 and 10.2).</td>
 </tr>
 <tr>
 <td>Integrity report (internal)</td>
@@ -181,7 +196,7 @@
 </table></div>
 <h3 id="what-may-not-influence-the-decision">What may not influence the decision</h3>
 <ul>
-<li><strong>The AI review.</strong> It is not a vote. Its scores and issues never change the outcome, even when they disagree with the human reviewers.</li>
+<li><strong>The AI review.</strong> It is not a vote. Its scores and issues never change the outcome, even when they disagree with the human reviewers. An error that it reports does not change the decision either, but the paper is not published until the error is settled (section 10.2).</li>
 <li><strong>The reproduction report</strong>, except through the ceiling in section 5.</li>
 <li><strong>Who the authors are</strong>, and anything you know or believe about them.</li>
 <li><strong>The content of the paper</strong>, read directly. You do not review the paper.</li>
@@ -370,7 +385,7 @@
 </tr>
 <tr>
 <td>Minor revision</td>
-<td><strong>Accept</strong>, with the remaining minor points listed in the letter as <strong>required changes</strong>. The Production Agent checks that they have been made before publication. Required changes are the <strong>human reviewers'</strong> remaining minor points only; the AI review's issues are never required changes (section 3).</td>
+<td><strong>Accept</strong>, with the remaining minor points listed in the letter as <strong>required changes</strong>. The Production Agent checks that they have been made before publication. Required changes are the <strong>human reviewers'</strong> remaining minor points only. The AI review's issues are not required changes (section 3), except errors, which are settled under section 10.2 whatever the round.</td>
 </tr>
 <tr>
 <td>Major revision or reject</td>
@@ -401,8 +416,12 @@
 <li><strong>All valid human reviews</strong>, in full and anonymous. Label them Reviewer 1, 2, 3. Before sending, remove anything that could identify a reviewer, such as names, signatures or self-references. Do not change the reviews in any other way.</li>
 <li><strong>The AI review</strong> for this version, in full, with this explanation: "This review is independent and does not count towards the decision. It will be published with the paper if the paper is accepted." The human reviews are also published if the paper is accepted (section 10).</li>
 <li><strong>The reproduction report</strong>, in full.</li>
-<li><strong>Clear next steps</strong>, depending on the decision:</li>
+<li><strong>Open matters</strong>, if there are any: everything that the Intake or Integrity report still leaves open and that <strong>the authors</strong> must settle, for example an undeclared published version of the paper, missing licences or missing logs. (The manager's decision) For each one, say what the matter is, with the facts (such as the DOI of the published version), and what the authors must do. Write it out: the authors do not see the internal reports, so do not only refer to them. Say that these matters did not influence the decision. Leave out:
+   - checks that the journal itself could not make;
+   - internal flags, and anything that has been or must be escalated to the manager (section 9).</li>
 </ol>
+<p>If the decision is accept, say that production does not start until these matters are settled (section 10).
+7. <strong>Clear next steps</strong>, depending on the decision:</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -413,11 +432,11 @@
 <tbody>
 <tr>
 <td><strong>Accept</strong></td>
-<td>Production will follow. What will be published with the paper (section 10). You may submit a response to the AI review of at most <code>D6</code> words within <code>D5</code> days; it will be published next to the review. List any required changes (section 7); the Production Agent checks them before publication, and the authors have <code>D2</code> attempts (Production Agent instructions, section 4.3) to complete them, after which the acceptance lapses.</td>
+<td>Production will follow. What will be published with the paper (section 10). <strong>You must answer every major issue in the AI review</strong> within <code>D5</code> days, in at most <code>D6</code> words; the response will be published next to the review, and the paper is not published without it (section 10.1). List the major issues by their numbers. If there are none, a response is optional. <strong>List every reported error</strong> (section 10.2), with who reported it and where it is, and say that each one must be corrected or disputed with a reason within <code>D10</code> days, and that the paper is not published with a known error. List any required changes (section 7); the Production Agent checks them before publication, and the authors have <code>D2</code> attempts (Production Agent instructions, section 4.3) to complete them, after which the acceptance lapses.</td>
 </tr>
 <tr>
 <td><strong>Minor or major revision</strong></td>
-<td>The deadline (<code>D2</code> or <code>D3</code>). What to submit: the revised manuscript, an updated code and data archive, and a <strong>point-by-point response</strong> to every human reviewer's comment. Responding to the AI review is optional but recommended. If the ceiling in section 5.1 applied: what must be fixed for the reproduction to pass, and that this is the one chance. Which round this is, and how many rounds are allowed. <strong>For the reproduction-fix round (section 7)</strong>, instead: the deadline (<code>D8</code>); what must be fixed; that this is the one chance; that only the reproduction is checked and the reviewers are not invited again; what happens if it passes (the final-round outcome, with any required changes) and if it fails (reject).</td>
+<td>The deadline (<code>D2</code> or <code>D3</code>). What to submit: the revised manuscript, an updated code and data archive, and a <strong>point-by-point response</strong> to every human reviewer's comment. A response to the AI review is not required with the revision, but recommended: if the paper is accepted, every major issue in the most recent AI review must be answered before publication (section 10.1). <strong>List every reported error</strong> (section 10.2): each one must be corrected in the revision, or disputed with a reason in the response. If the ceiling in section 5.1 applied: what must be fixed for the reproduction to pass, and that this is the one chance. Which round this is, and how many rounds are allowed. <strong>For the reproduction-fix round (section 7)</strong>, instead: the deadline (<code>D8</code>); what must be fixed; that this is the one chance; that only the reproduction is checked and the reviewers are not invited again; what happens if it passes (the final-round outcome, with any required changes) and if it fails (reject).</td>
 </tr>
 <tr>
 <td><strong>Reject</strong></td>
@@ -434,7 +453,7 @@
 </ul>
 <h3 id="81-letters-that-do-not-resend-the-reports">8.1 Letters that do not resend the reports</h3>
 <ul>
-<li><strong>Lapsed acceptance</strong> (section 7): the reviews and reports were sent with the acceptance and are not sent again.</li>
+<li><strong>Lapsed acceptance</strong> (sections 7 and 10.2): the reviews and reports were sent with the acceptance and are not sent again.</li>
 <li><strong>Desk rejection</strong>, including of a revised version (section 6): no reviews are sent.</li>
 </ul>
 <h3 id="82-new-submission-after-a-rejection">8.2 New submission after a rejection</h3>
@@ -452,8 +471,8 @@
 <td><strong>Possible</strong>, once the reproduction problem is fixed</td>
 </tr>
 <tr>
-<td>Lapsed acceptance (section 7)</td>
-<td><strong>Possible</strong>, once the required changes are made</td>
+<td>Lapsed acceptance (sections 7 and 10.2)</td>
+<td><strong>Possible</strong>, once the required changes and corrections are made</td>
 </tr>
 <tr>
 <td>Desk rejection for scope (Intake Agent)</td>
@@ -508,11 +527,11 @@
 <h2 id="10-accepted-papers">10. Accepted papers</h2>
 <p>When the decision is accept:</p>
 <ol>
-<li>Wait <code>D5</code> days for the authors' optional response to the AI review. Check that it is at most <code>D6</code> words. If it is longer, ask the authors to shorten it. Do not edit it yourself.</li>
+<li>Get the authors' response to the AI review (section 10.1), settle every reported error (section 10.2), and check that the open matters named in the letter (section 8) are settled. Until all three are done, do not hand the paper to the Production Agent. The acceptance stands while you wait.</li>
 <li>Send the <strong>Production Agent</strong>:
-   - the accepted manuscript and the code and data archive;
+   - the accepted manuscript, with the corrections confirmed under section 10.2, and the code and data archive;
    - the reports to be published;
-   - the authors' response, if any;
+   - the authors' response (section 10.1);
    - any required changes from a final-round acceptance (section 7).</li>
 </ol>
 <p><strong>Every report and response you send is dated and names the version of the manuscript it refers to</strong>: the date each human review was submitted, the date of each AI review and reproduction report, the date of the Integrity summary, and the date the authors' response was received. Take them from OJS and from the agents' records. The Production Agent publishes no report undated (Production Agent instructions, sections 3 and 8).</p>
@@ -543,7 +562,7 @@
 </tr>
 <tr>
 <td><strong>Authors' response</strong></td>
-<td>Their response to the AI review, if they wrote one</td>
+<td>Their response to the AI review (section 10.1)</td>
 </tr>
 <tr>
 <td>3. Record the date of the hand-off.</td>
@@ -551,12 +570,73 @@
 </tr>
 </tbody>
 </table></div>
+<h3 id="101-the-authors-response-to-the-ai-review">10.1 The authors' response to the AI review</h3>
+<p><strong>An accepted paper is published only with the authors' answer to every major issue in the most recent AI review.</strong> (The manager's decision) The human reviewers' recommendations alone still decide whether the paper is accepted.</p>
+<ul>
+<li><strong>What counts as an answer.</strong> One answer for each major issue, under its number (M1, M2, …). The authors may agree, disagree and say why, or, for an issue that is not an error, accept the point as a limitation. Answering the minor issues is optional, except errors (section 10.2). If the review has no major issues, the whole response is optional.</li>
+<li><strong>What you check.</strong> Only that every major issue has an answer and that the response is at most <code>D6</code> words. <strong>Never judge whether an answer is right or convincing</strong>: readers do that, with the review and the response side by side. If an answer is missing or the response is too long, tell the authors which, and ask them to complete it. Do not edit it yourself.</li>
+<li><strong>If it does not arrive.</strong> Remind the authors on the last day of <code>D5</code>, then weekly. After <code>D9</code> days, record <code>held_no_response</code> for the Audit Agent and keep the paper waiting. Do not reject it and do not publish it.</li>
+<li><strong>An answer that admits an error</strong> makes it a reported error, whatever its type in the review. Settle it under section 10.2.</li>
+<li><strong>It is not a way to change the paper</strong> in any other respect. Apart from corrections under section 10.2 and required changes, the content is not changed after acceptance (Production Agent instructions, section 4.2).</li>
+</ul>
+<h3 id="102-no-paper-is-published-with-a-known-error">10.2 No paper is published with a known error</h3>
+<p><strong>A paper is never published while it contains a known error</strong>, whoever found it: an agent, a human reviewer or the authors themselves. (The manager's decision) An error is something that is wrong as written, such as a number, a table, a figure, a reference or a claim that the paper's own data contradict. A limit of the study is not an error.</p>
+<p><strong>1. Collect the reported errors</strong> from every report on the current version:</p>
+<ul>
+<li>issues of type <code>error</code> in the AI review, major or minor;</li>
+<li>errors named in a human review, also when the reviewer recommends acceptance;</li>
+<li>wrong details in references, from the Integrity report;</li>
+<li>results that the Reproduction Agent could not match;</li>
+<li>errors the authors admit, and errors the Production Agent finds later.</li>
+</ul>
+<p>You only collect them. You do not judge whether they are errors.</p>
+<p><strong>2. For each one, the authors choose</strong> within <code>D10</code> days:</p>
+<ul>
+<li><strong>correct it</strong>, and say where and how; or</li>
+<li><strong>dispute it</strong>, with a reason.</li>
+</ul>
+<p>They change nothing else in the paper.</p>
+<p><strong>3. Have it checked.</strong> An agent's report alone never settles a disputed point:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Who checks</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Corrected: a spelling or a detail in a reference</td>
+<td>Integrity Agent</td>
+<td>Correct: settled</td>
+</tr>
+<tr>
+<td>Corrected: anything else</td>
+<td>First the Reproduction Agent, if the corrected value comes from code. Then the <strong>human reviewers</strong> of the final round (Reviewer Assignment Agent instructions, section 11.2).</td>
+<td>Every reviewer confirms that the error is corrected and that the conclusions still hold: settled</td>
+</tr>
+<tr>
+<td>Disputed</td>
+<td>The <strong>human reviewers</strong> of the final round</td>
+<td>Every reviewer finds that it is not an error: settled, and the authors' reason is published with their response. <strong>Any</strong> reviewer finds that it is an error: the authors must correct it.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>4. If it is not settled:</strong></p>
+<ul>
+<li><strong>A correction is missing or wrong:</strong> return it to the authors. They get <code>D11</code> attempts in total. After that the acceptance lapses and the paper is rejected, as in section 7 (<em>Lapsed acceptance</em>).</li>
+<li><strong>A reviewer finds that the conclusions no longer hold:</strong> the acceptance does not stand. Ask the reviewers for new recommendations on the corrected version and decide again under section 4.</li>
+<li><strong>The authors do not answer:</strong> remind them and flag the paper as in section 10.1. It is not published.</li>
+</ul>
+<p><strong>5. Record</strong> every reported error in <code>reported_errors</code> (section 11), with how it was settled.</p>
+<p>The original AI review is published unchanged. The article page says which reported errors were corrected before publication. An error found after publication is handled by the Production Agent (its section 11).</p>
 <h2 id="11-decision-record">11. Decision record</h2>
 <p>Log <strong>every</strong> decision, including desk rejections, third-reviewer requests and withdrawals, with its reasons. The record is written to the audit log for the Audit Agent.</p>
 <pre><code class="language-json">{
   &quot;submission_id&quot;: &quot;&quot;,
   &quot;agent&quot;: &quot;decision&quot;,
-  &quot;instructions_version&quot;: &quot;0.12&quot;,
+  &quot;instructions_version&quot;: &quot;0.14&quot;,
   &quot;model&quot;: &quot;&lt;model name and version&gt;&quot;,
   &quot;timestamp&quot;: &quot;&lt;ISO 8601&gt;&quot;,
   &quot;stage&quot;: &quot;desk | review | final_round | reproduction_fix_round | post_acceptance&quot;,
@@ -570,6 +650,8 @@
   &quot;final_round_rule&quot;: null,
   &quot;decision&quot;: &quot;accept | minor_revision | major_revision | reject | third_reviewer_requested | withdrawn | held&quot;,
   &quot;reasons&quot;: &quot;&quot;,
+  &quot;open_matters&quot;: [ &quot;&lt;each open matter named in the letter&gt;&quot; ],
+  &quot;reported_errors&quot;: [ { &quot;source&quot;: &quot;ai_review | human_review | integrity | reproduction | authors | production&quot;, &quot;issue&quot;: &quot;M2&quot;, &quot;answer&quot;: &quot;corrected | disputed | none&quot;, &quot;checked_by&quot;: &quot;integrity | human_reviewers&quot;, &quot;status&quot;: &quot;open | settled_corrected | settled_not_an_error&quot; } ],
   &quot;letter_sent&quot;: &quot;&lt;ISO 8601&gt;&quot;,
   &quot;escalation&quot;: { &quot;type&quot;: &quot;confirmed_misconduct | reviewer_confidentiality_breach | appeal | null&quot;, &quot;case_id&quot;: &quot;&quot; },
   &quot;appeal&quot;: { &quot;received&quot;: null, &quot;handled_by&quot;: &quot;manager | appeals_agent&quot;, &quot;outcome&quot;: &quot;&quot; },
@@ -587,10 +669,13 @@
 </ul>
 <h2 id="13-open-questions-for-this-draft">13. Open questions for this draft</h2>
 <ul>
+<li><strong>No response at all.</strong> The paper waits without an end date (section 10.1). Should the acceptance lapse after some time?</li>
 <li><strong>New submission after a review-based rejection before the final round</strong> (a reject outcome in round 0 or 1): is a new submission of the same work possible? Section 8.2 does not yet cover it.</li>
 </ul>
 <h2 id="changelog">Changelog</h2>
 <ul>
+<li><strong>0.14</strong> (2026-12-24): The manager's decision: <strong>no paper is published with a known error</strong>, whoever found it. New section 10.2: every reported error is corrected or disputed by the authors, and checked by the human reviewers (reference details by the Integrity Agent), before the paper goes to production. An agent's report alone does not settle a disputed point, because agents can be wrong. The decision itself still rests on the human reviews. New draft values <code>D10</code> and <code>D11</code>; <code>D6</code> also counts 150 words for each error; new field <code>reported_errors</code>. This settles the open question on errors that the authors admit, which is removed. The steps of the procedure are a draft; the rule itself is the manager's.</li>
+<li><strong>0.13</strong> (2026-12-24): The manager's decisions after Pipeline test 1. (1) The authors of an accepted paper must answer every major issue in the most recent AI review before publication; the AI review is still not a vote (sections 8 and 10.1; new draft value <code>D9</code>; <code>D6</code> raised by 150 words for each major issue). In the test, a paper was accepted on two favourable human reviews although the AI review showed figures that cannot be right, and nobody had to answer. (2) The decision letter names every open matter that the authors must settle (section 8; <code>open_matters</code> in the record). In the test, the letters left out that the paper had already been published at a conference, although the record said so. Two new open questions (section 13).</li>
 <li>
 <p><strong>0.12</strong> (2026-12-17): The hand-off to the Production Agent carries the date of every report and of the authors' response, and the version each refers to (section 10). Production test 1 found that the hand-off had no dates, although every published report must be dated (proposed fix P13, applied as proposed: the manager's decision, recorded with Production Agent v0.7). Also updated <code>instructions_version</code> in the decision record to 0.12.</p>
 </li>

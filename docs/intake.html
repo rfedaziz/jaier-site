@@ -32,7 +32,7 @@
   </div>
 </header>
 <main id="main">
-<div class="notice"><p><strong>Draft of the trial phase.</strong> Status: Draft, paper-tested once. Version: 0.7. Not yet in force: it may change before the journal opens.</p><p>Published as written, except that references to the journal's internal test reports are shown as plain text (test reports and test materials are not published), and a few internal operational details are left out. <a href="../transparency.html">All documents</a></p></div><h1 id="intake-agent-instructions">Intake Agent: Instructions</h1>
+<div class="notice"><p><strong>Draft of the trial phase.</strong> Status: Draft, paper-tested once. Version: 0.8. Not yet in force: it may change before the journal opens.</p><p>Published as written, except that references to the journal's internal test reports are shown as plain text (test reports and test materials are not published), and a few internal operational details are left out. <a href="../transparency.html">All documents</a></p></div><h1 id="intake-agent-instructions">Intake Agent: Instructions</h1>
 <div class="table-wrap"><table>
 <tbody>
 <tr>
@@ -41,7 +41,7 @@
 </tr>
 <tr>
 <td><strong>Version</strong></td>
-<td>0.7</td>
+<td>0.8</td>
 </tr>
 <tr>
 <td><strong>Department</strong></td>
@@ -240,12 +240,13 @@
 <p>If a submission is both out of scope and has fixable problems, choose <code>recommend_desk_reject</code>. Do not ask the author to fix a paper that will be rejected anyway. Record the failed checks in the report, but leave them out of the message to the author.</p>
 <p>A <strong>borderline</strong> paper with fixable problems gets <code>return_for_fixes</code>, like an in-scope paper. Scope fit is left to the reviewers; the author is told so (section 5).</p>
 <p>You can say that you are unable to assess something, for example when a file is corrupted or a link times out. Mark that check <code>could_not_assess</code> and give the reason; do not guess. A <code>could_not_assess</code> result on a required item leads to <code>return_for_fixes</code>.</p>
+<p><strong>One check, one result.</strong> Settle the result before you write the detail. The <code>result</code> field and the <code>detail</code> text must say the same thing: never record one result and argue for another in the text. A link you could not open is <code>could_not_assess</code>, not <code>fail</code>; a <code>fail</code> needs a problem you saw.</p>
 <h2 id="5-output">5. Output</h2>
 <p>Produce a single report in this structure. Every finding must point to where in the submission it applies (section, page, file or link).</p>
 <pre><code class="language-json">{
   &quot;submission_id&quot;: &quot;&quot;,
   &quot;agent&quot;: &quot;intake&quot;,
-  &quot;instructions_version&quot;: &quot;0.7&quot;,
+  &quot;instructions_version&quot;: &quot;0.8&quot;,
   &quot;model&quot;: &quot;&lt;model name and version&gt;&quot;,
   &quot;timestamp&quot;: &quot;&lt;ISO 8601&gt;&quot;,
   &quot;outcome&quot;: &quot;pass | return_for_fixes | recommend_desk_reject&quot;,
@@ -273,7 +274,7 @@
 </code></pre>
 <p><strong><code>observations</code>.</strong> Use this for anything you notice that is outside your checks but that another agent may need, for example a manuscript that appears to be an article already published in another journal. Record what you saw and where; do not draw conclusions and do not act on it. Observations go to the next agent with the report, including the Decision Agent on the desk-reject path. Leave the list empty if there is nothing to note.</p>
 <p><strong>Personal data.</strong> Do not copy personal data that the decision does not need into the report: for example IP addresses or download stamps in the PDF, or the authors' email addresses. Refer to them by location ("download stamp on p. 1") if they matter.</p>
-<p><strong><code>message_to_author</code>.</strong> Write it for <code>return_for_fixes</code> and <code>recommend_desk_reject</code>; leave it empty for <code>pass</code>, unless there is a note for the author (such as a keyword count outside 3 to 8), in which case write only the note. For <code>recommend_desk_reject</code>, the Decision Agent uses it as the basis for the rejection letter. Make it polite and concrete: list each problem, where it is, and what would fix it. Do not comment on the quality of the research. Do not mention internal flags or labels.</p>
+<p><strong><code>message_to_author</code>.</strong> Write it for <code>return_for_fixes</code> and <code>recommend_desk_reject</code>; leave it empty for <code>pass</code>, unless there is a note for the author (such as a keyword count outside 3 to 8), in which case write only the note. For <code>recommend_desk_reject</code>, the Decision Agent uses it as the basis for the rejection letter. Make it polite and concrete: list each problem, where it is, and what would fix it. Do not comment on the quality of the research. Do not mention internal flags or labels. For <code>return_for_fixes</code>, list <strong>only what the author has to do</strong>: no item that says that something is in order or needs no change.</p>
 <p>For a <strong>borderline</strong> paper, tell the author that the reviewers will assess how well the paper fits the journal's article types, and name the closest type. Do not use the word "flag" or "borderline".</p>
 <p>The full report is kept in the journal's audit log for the Audit Agent.</p>
 <h2 id="6-open-questions-for-this-draft">6. Open questions for this draft</h2>
@@ -287,6 +288,7 @@
 </ul>
 <h2 id="changelog">Changelog</h2>
 <ul>
+<li><strong>0.8</strong> (2026-12-24): Two clarifications from Pipeline test 1, where both faults appeared in both runs. The result of a check and its text must agree, and a link that was not opened is <code>could_not_assess</code>, not <code>fail</code> (section 4). The message to the author lists only what the author has to do (section 5).</li>
 <li><strong>0.7</strong> (2026-12-22): The manager's decisions on the manuscript templates (section 3.3): a manuscript with every required element does not fail for its layout alone (no longer a draft rule; removed from the open questions); an element that holds only template text counts as empty, but one the author wrote passes even if some guidance was left beside it; competing interests are worded anonymously in the manuscript, with the full details in the form.</li>
 <li><strong>0.6</strong> (2026-12-22): The manuscript templates now exist, so section 3.3 links to them in place of the draft note. Using a template is recommended, and a manuscript with every required element does not fail for its layout alone (requested by the manager as a draft rule, still to be confirmed; added to the open questions). The template question in section 1 is reworded to match. Also added: an element that holds only the template's guidance or example text counts as empty, because an unfilled template would otherwise pass the "present and not empty" check.</li>
 <li>
