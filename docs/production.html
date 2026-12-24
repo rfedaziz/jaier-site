@@ -32,7 +32,7 @@
   </div>
 </header>
 <main id="main">
-<div class="notice"><p><strong>Draft of the trial phase.</strong> Status: Draft, tested once. Version: 0.12. Not yet in force: it may change before the journal opens.</p><p>Published as written, except that references to the journal's internal test reports are shown as plain text (test reports and test materials are not published), and a few internal operational details are left out. <a href="../transparency.html">All documents</a></p></div><h1 id="production-agent-instructions">Production Agent: Instructions</h1>
+<div class="notice"><p><strong>Draft of the trial phase.</strong> Status: Draft, tested once. Version: 0.13. Not yet in force: it may change before the journal opens.</p><p>Published as written, except that references to the journal's internal test reports are shown as plain text (test reports and test materials are not published), and a few internal operational details are left out. <a href="../transparency.html">All documents</a></p></div><h1 id="production-agent-instructions">Production Agent: Instructions</h1>
 <div class="table-wrap"><table>
 <tbody>
 <tr>
@@ -41,7 +41,7 @@
 </tr>
 <tr>
 <td><strong>Version</strong></td>
-<td>0.12</td>
+<td>0.13</td>
 </tr>
 <tr>
 <td><strong>Department</strong></td>
@@ -258,7 +258,8 @@
 <li>every figure file, unless only its resolution or format changed;</li>
 <li>every block of code.</li>
 </ul>
-<p>Any difference means an error by you. Undo it. The only exception is a respelled number the authors agreed to at the proof (section 5.1): the check lists it as an agreed exception. Then list <strong>every</strong> remaining edit as a tracked change, so that the authors see all of them in the proof. This includes spacing, punctuation, capital letters and the format of the reference list. Edits of the same kind may share one entry that names every place (for example "space removed before the bracket: C1, C2 and C3 in section 3.1"). <code>tracked_changes</code> in the record counts places, not entries. The journal's code also makes its own complete list of differences, and the authors get that list with the proof.</p>
+<p>Any difference means an error by you. Undo it. The only exception is a respelled number the authors agreed to at the proof (section 5.1): the check lists it as an agreed exception. Then list <strong>every</strong> remaining edit as a tracked change, so that the authors see all of them in the proof. This includes spacing, punctuation, capital letters and the format of the reference list. Edits of the same kind may share one entry that names every place (for example "space removed before the bracket: C1, C2 and C3 in section 3.1"). <code>tracked_changes</code> in the record counts places, not entries. The journal's code also makes its own complete list of differences. <strong>The authors get the code's list with the proof</strong>, because yours may miss something.</p>
+<p><strong>Leave the style of quotation marks and apostrophes as it is</strong> (curly or straight). Typesetting makes them uniform. Changing them by hand only adds edits that nobody needs to read.</p>
 <p>This check compares only your edits with the final files. Changes made by the authors after acceptance are found in section 4.2, against the accepted version.</p>
 <h2 id="6-code-and-data-archive">6. Code and data archive</h2>
 <p>Every published paper links to its code and data through a <strong>permanent identifier</strong>.</p>
@@ -417,7 +418,7 @@
 <pre><code class="language-json">{
   &quot;submission_id&quot;: &quot;&quot;,
   &quot;agent&quot;: &quot;production&quot;,
-  &quot;instructions_version&quot;: &quot;0.12&quot;,
+  &quot;instructions_version&quot;: &quot;0.13&quot;,
   &quot;model&quot;: &quot;&lt;model name and version&gt;&quot;,
   &quot;doi&quot;: &quot;&quot;,
   &quot;license&quot;: &quot;CC-BY-4.0&quot;,
@@ -454,6 +455,7 @@
 </ul>
 <h2 id="changelog">Changelog</h2>
 <ul>
+<li><strong>0.13</strong> (2026-12-24): From pipeline test 2: the code's list of edits is the one the authors get, because the agent again listed 3 changes and had made more; quotation marks and apostrophes are left as they are (section 5.3).</li>
 <li><strong>0.12</strong> (2026-12-24): The manager's decision: <strong>no paper is published with a known error</strong>, whoever found it. An error found at any point before publication goes to the Decision Agent and stops publication (section 4.2). A mistyped value that the Reproduction Agent does not confirm no longer simply stays as accepted: it is settled first (section 7).</li>
 <li><strong>0.11</strong> (2026-12-24): Changes from Pipeline test 1. The manager's decision: no publication without the authors' answer to every major issue in the AI review (sections 3 and 7). Also: every edit is listed, including spacing and capital letters, and the journal's code makes its own list (section 5.3), because the agent reported 2 changes and had made more; markers left from the anonymised version must be replaced or queried (section 5.1), because the text "removed for review" stayed in three places without a query; author-year citations are left for typesetting (section 5.1); and the "reproduction limited" note says nothing that could be read as a check of the numbers (section 5.1).</li>
 <li><strong>0.10</strong> (2026-12-22): The published article carries the logo and the publication details on its first page, and a manuscript that has not been accepted never carries the logo (the manager's decision; section 5.1). This answers the open question about front matter, which is removed.</li>

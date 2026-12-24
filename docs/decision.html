@@ -32,7 +32,7 @@
   </div>
 </header>
 <main id="main">
-<div class="notice"><p><strong>Draft of the trial phase.</strong> Status: Draft, tested once. Version: 0.15. Not yet in force: it may change before the journal opens.</p><p>Published as written, except that references to the journal's internal test reports are shown as plain text (test reports and test materials are not published), and a few internal operational details are left out. <a href="../transparency.html">All documents</a></p></div><h1 id="decision-agent-instructions">Decision Agent: Instructions</h1>
+<div class="notice"><p><strong>Draft of the trial phase.</strong> Status: Draft, tested once. Version: 0.18. Not yet in force: it may change before the journal opens.</p><p>Published as written, except that references to the journal's internal test reports are shown as plain text (test reports and test materials are not published), and a few internal operational details are left out. <a href="../transparency.html">All documents</a></p></div><h1 id="decision-agent-instructions">Decision Agent: Instructions</h1>
 <div class="table-wrap"><table>
 <tbody>
 <tr>
@@ -41,7 +41,7 @@
 </tr>
 <tr>
 <td><strong>Version</strong></td>
-<td>0.15</td>
+<td>0.18</td>
 </tr>
 <tr>
 <td><strong>Department</strong></td>
@@ -137,6 +137,11 @@
 <td><code>D11</code></td>
 <td>Attempts the authors get to correct them (section 10.2)</td>
 <td>2</td>
+</tr>
+<tr>
+<td><code>D12</code></td>
+<td>Time for the authors to answer on the open matters after acceptance (section 10.4)</td>
+<td>10 days (the manager's decision)</td>
 </tr>
 </tbody>
 </table></div>
@@ -432,7 +437,7 @@
 <tbody>
 <tr>
 <td><strong>Accept</strong></td>
-<td>Production will follow. What will be published with the paper (section 10). <strong>You must answer every major issue in the AI review</strong> within <code>D5</code> days, in at most <code>D6</code> words; the response will be published next to the review, and the paper is not published without it (section 10.1). List the major issues by their numbers. If there are none, a response is optional. <strong>List every reported error</strong> (section 10.2), with who reported it and where it is, and say that each one must be corrected or disputed with a reason within <code>D10</code> days, and that the paper is not published with a known error. List any required changes (section 7); the Production Agent checks them before publication, and the authors have <code>D2</code> attempts (Production Agent instructions, section 4.3) to complete them, after which the acceptance lapses.</td>
+<td>Production will follow. What will be published with the paper (section 10). <strong>You must answer every major issue in the AI review</strong> within <code>D5</code> days, in at most <code>D6</code> words; the response will be published next to the review, and the paper is not published without it (section 10.1). List the major issues by their numbers. If there are none, a response is optional. <strong>List every reported error</strong> (section 10.2), with who reported it and where it is, and say that each one must be corrected or disputed with a reason within <code>D10</code> days, and that the paper is not published with a known error. <strong>List every open matter</strong> (item 6 above), and say that each one must be answered within <code>D12</code> days, and what follows if no answer comes or if the paper was already published (section 10.4). List any required changes (section 7); the Production Agent checks them before publication, and the authors have <code>D2</code> attempts (Production Agent instructions, section 4.3) to complete them, after which the acceptance lapses.</td>
 </tr>
 <tr>
 <td><strong>Minor or major revision</strong></td>
@@ -453,7 +458,7 @@
 </ul>
 <h3 id="81-letters-that-do-not-resend-the-reports">8.1 Letters that do not resend the reports</h3>
 <ul>
-<li><strong>Lapsed acceptance</strong> (sections 7 and 10.2): the reviews and reports were sent with the acceptance and are not sent again.</li>
+<li><strong>Lapsed or withdrawn acceptance</strong> (sections 7, 10.2 and 10.4): the reviews and reports were sent with the acceptance and are not sent again.</li>
 <li><strong>Desk rejection</strong>, including of a revised version (section 6): no reviews are sent.</li>
 </ul>
 <h3 id="82-new-submission-after-a-rejection">8.2 New submission after a rejection</h3>
@@ -475,6 +480,10 @@
 <td><strong>Possible</strong>, once the required changes and corrections are made</td>
 </tr>
 <tr>
+<td>Withdrawn acceptance: the paper was already published (section 10.4)</td>
+<td><strong>Not possible</strong></td>
+</tr>
+<tr>
 <td>Desk rejection for scope (Intake Agent)</td>
 <td><strong>Not possible</strong></td>
 </tr>
@@ -488,7 +497,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>A withdrawal after a missed revision deadline is not a rejection: the authors may submit again (section 7).</p>
+<p>A withdrawal after a missed revision deadline (section 7), or because no answer came on the open matters (section 10.4), is not a rejection: the authors may submit again.</p>
 <h3 id="83-notice-that-a-third-reviewer-was-requested">8.3 Notice that a third reviewer was requested</h3>
 <p>When you request a third reviewer (section 4.2), send the authors a short notice through OJS: a third reviewer has been requested, so the decision will take longer. It contains <strong>no decision and no reviews</strong>, and does not say that the reviews disagree.</p>
 <h2 id="9-escalations-to-the-manager">9. Escalations to the manager</h2>
@@ -527,7 +536,7 @@
 <h2 id="10-accepted-papers">10. Accepted papers</h2>
 <p>When the decision is accept:</p>
 <ol>
-<li>Get the authors' response to the AI review (section 10.1), settle every reported error (section 10.2), and check that the open matters named in the letter (section 8) are settled. Until all three are done, do not hand the paper to the Production Agent. The acceptance stands while you wait.</li>
+<li>Get the authors' response to the AI review (section 10.1), settle every reported error (section 10.2), and check that the open matters named in the letter (section 8) are settled (section 10.4). Until all three are done, do not hand the paper to the Production Agent. The acceptance stands while you wait.</li>
 <li>Send the <strong>Production Agent</strong>:
    - the accepted manuscript, with the corrections confirmed under section 10.2, and the code and data archive;
    - the reports to be published;
@@ -629,14 +638,101 @@
 <li><strong>A reviewer finds that the conclusions no longer hold:</strong> the acceptance does not stand. Ask the reviewers for new recommendations on the corrected version and decide again under section 4.</li>
 <li><strong>The authors do not answer:</strong> remind them and flag the paper as in section 10.1. It is not published.</li>
 </ul>
-<p><strong>5. Record</strong> every reported error in <code>reported_errors</code> (section 11), with how it was settled.</p>
+<p><strong>5. Record</strong> every reported error in <code>reported_errors</code> (section 11), with how it was settled. Name each one the same way from the first letter to the last: "M2" or "m1" for an issue of the AI review, "Reference 26" for a reference, and otherwise who reported it and a few words. If a human reviewer and the AI review report the same error, give the AI review's number in both entries (for example "Reviewer 1: Table 1 count (same as m1)"); it is settled once.</p>
 <p>The original AI review is published unchanged. The article page says which reported errors were corrected before publication. An error found after publication is handled by the Production Agent (its section 11).</p>
+<h3 id="103-recording-an-attempt-to-settle-the-errors">10.3 Recording an attempt to settle the errors</h3>
+<p>When the authors' answers and the checks of one attempt are in, apply section 10.2 to each reported error. <strong>Do not judge the answers or the reviewers' reasons.</strong> The checks decide:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>The authors' answer</th>
+<th>The checks</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Corrected, a detail of a reference</td>
+<td>The Integrity Agent's result is <code>correct</code></td>
+<td><code>settled_corrected</code></td>
+</tr>
+<tr>
+<td>Corrected, anything else</td>
+<td><strong>Every</strong> reviewer answers yes to "Is the error corrected?"</td>
+<td><code>settled_corrected</code></td>
+</tr>
+<tr>
+<td>Disputed</td>
+<td><strong>Every</strong> reviewer answers no to "Is this an error in the paper?"</td>
+<td><code>settled_not_an_error</code></td>
+</tr>
+<tr>
+<td>Anything else, including no answer or a missing check</td>
+<td></td>
+<td><code>open</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Then give the result of the attempt. Take the first line that fits:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th><code>result</code></th>
+<th><code>decision</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A reviewer answers that the conclusions no longer hold</td>
+<td><code>new_recommendations_needed</code></td>
+<td><code>held</code></td>
+</tr>
+<tr>
+<td>An error is still <code>open</code>, and the authors have an attempt left (<code>D11</code>)</td>
+<td><code>returned_to_authors</code></td>
+<td><code>accept</code> (it stands while you wait)</td>
+</tr>
+<tr>
+<td>An error is still <code>open</code> after the last attempt</td>
+<td><code>acceptance_lapsed</code></td>
+<td><code>reject</code></td>
+</tr>
+<tr>
+<td>A major issue has no answer, or the answers are over <code>D6</code> words</td>
+<td><code>returned_to_authors</code></td>
+<td><code>accept</code></td>
+</tr>
+<tr>
+<td>Everything is settled and answered</td>
+<td><code>settled</code></td>
+<td><code>accept</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Use the decision record of section 11 with <code>stage: post_acceptance</code>, and add:</p>
+<pre><code class="language-json">&quot;settlement&quot;: { &quot;attempt&quot;: 1, &quot;result&quot;: &quot;settled | returned_to_authors | acceptance_lapsed | new_recommendations_needed&quot;, &quot;unanswered_major_issues&quot;: [] }
+</code></pre>
+<p><strong>The letter to the authors</strong> is short and factual. It gives the result; each reported error with its status; for each one still open, what the check found, in the reviewers' or the Integrity Agent's words, and what the authors must do by when (<code>D10</code>); and the number of attempts left. If the acceptance lapses, follow section 7 (<em>Lapsed acceptance</em>). Name a reviewer only as "Reviewer 1", never by name or <code>reviewer_id</code>.</p>
+<h3 id="104-open-matters-are-settled-before-production">10.4 Open matters are settled before production</h3>
+<p><strong>No paper goes to production with an open matter.</strong> An open matter is anything that the Intake or Integrity report still asks of the authors (section 8). The manager asked for this check because production once started on a test paper whose earlier publication and licences were still open.</p>
+<ol>
+<li><strong>Record each matter</strong> in <code>open_matters</code> (section 11), one by one, with the agent whose report raised it. Do not join matters of different agents in one entry.</li>
+<li><strong>When the authors have answered</strong>, the same agent rechecks its own matters (Intake Agent instructions, section 5.1; Integrity Agent instructions, section 6.5). You do not judge the answers.</li>
+<li><strong>Every matter <code>settled</code>:</strong> the paper may go to production, once the errors are settled too (section 10.2).</li>
+<li><strong>A matter still <code>open</code>:</strong> tell the authors what is missing. The paper waits. The acceptance stands.</li>
+<li><strong>The paper was already published</strong> (the Integrity Agent answers <code>not_acceptable</code> with the ground <code>already_published</code>): <strong>withdraw the acceptance and tell the authors.</strong> (The manager's decision) The decision becomes <code>reject</code>, with <code>rule_applied: acceptance_withdrawn</code>. Do not wait for the manager: the Integrity Agent informs the manager of the misconduct case, as for any redundant publication (its section 5.1).</li>
+<li><strong>Any other matter <code>not_acceptable</code>:</strong> hold the paper and escalate it to the manager. Do not hand it to production, and do not withdraw the acceptance yourself.</li>
+<li><strong>No answer within <code>D12</code> days</strong> of the letter: the submission is <strong>withdrawn by the authors</strong>, as when they do not answer before the decision (Integrity Agent instructions, section 5.3). Record <code>withdrawn</code>. It is not misconduct, and they may submit again (section 8.2). Remind them once, 3 days before the deadline (draft value).</li>
+</ol>
+<p><strong>The letter that withdraws an acceptance</strong> is short and neutral. It says that the acceptance is withdrawn and that the paper will not be published; the reason, naming the published version; that the same paper cannot be submitted again (section 8.2); and how to appeal, within <code>D7</code> days (section 9.1). It does not speak of misconduct or of the authors' intent, and it does not resend the reports.</p>
+<p>The journal's code enforces this: it lists the open matters from your record, adds the Intake or Integrity report itself if it did not end in <code>pass</code> and your record names nothing from it, and stops the paper before production.</p>
 <h2 id="11-decision-record">11. Decision record</h2>
 <p>Log <strong>every</strong> decision, including desk rejections, third-reviewer requests and withdrawals, with its reasons. The record is written to the audit log for the Audit Agent.</p>
 <pre><code class="language-json">{
   &quot;submission_id&quot;: &quot;&quot;,
   &quot;agent&quot;: &quot;decision&quot;,
-  &quot;instructions_version&quot;: &quot;0.15&quot;,
+  &quot;instructions_version&quot;: &quot;0.18&quot;,
   &quot;model&quot;: &quot;&lt;model name and version&gt;&quot;,
   &quot;timestamp&quot;: &quot;&lt;ISO 8601&gt;&quot;,
   &quot;stage&quot;: &quot;desk | review | final_round | reproduction_fix_round | post_acceptance&quot;,
@@ -644,13 +740,13 @@
   &quot;ai_written&quot;: false,
   &quot;valid_reviews&quot;: [ { &quot;reviewer_label&quot;: &quot;Reviewer 1&quot;, &quot;reviewer_id&quot;: &quot;&quot;, &quot;recommendation&quot;: &quot;&quot; } ],
   &quot;excluded_reviews&quot;: [ { &quot;reviewer_id&quot;: &quot;&quot;, &quot;reason&quot;: &quot;held_ai_breach | no_recommendation&quot; } ],
-  &quot;rule_applied&quot;: &quot;same | one_step_stricter | third_reviewer_requested | median_of_3 | stricter_middle_of_4plus | desk_reject | acceptance_lapsed | reproduction_not_reproduced_again | held_for_manager&quot;,
+  &quot;rule_applied&quot;: &quot;same | one_step_stricter | third_reviewer_requested | median_of_3 | stricter_middle_of_4plus | desk_reject | acceptance_lapsed | acceptance_withdrawn | reproduction_not_reproduced_again | held_for_manager&quot;,
   &quot;review_outcome&quot;: &quot;&quot;,
   &quot;reproduction&quot;: { &quot;result&quot;: &quot;pass | partial | fail | limited | not_applicable | pending&quot;, &quot;ceiling_applied&quot;: false, &quot;fix_chance_used&quot;: false, &quot;label&quot;: &quot;reproduction_limited | null&quot; },
   &quot;final_round_rule&quot;: null,
   &quot;decision&quot;: &quot;accept | minor_revision | major_revision | reject | third_reviewer_requested | withdrawn | held&quot;,
   &quot;reasons&quot;: &quot;&quot;,
-  &quot;open_matters&quot;: [ &quot;&lt;each open matter named in the letter&gt;&quot; ],
+  &quot;open_matters&quot;: [ { &quot;matter&quot;: &quot;&lt;an open matter named in the letter&gt;&quot;, &quot;source&quot;: &quot;intake | integrity&quot; } ],
   &quot;reported_errors&quot;: [ { &quot;source&quot;: &quot;ai_review | human_review | integrity | reproduction | authors | production&quot;, &quot;issue&quot;: &quot;M2&quot;, &quot;answer&quot;: &quot;corrected | disputed | none&quot;, &quot;checked_by&quot;: &quot;integrity | human_reviewers&quot;, &quot;status&quot;: &quot;open | settled_corrected | settled_not_an_error&quot; } ],
   &quot;letter_sent&quot;: &quot;&lt;ISO 8601&gt;&quot;,
   &quot;escalation&quot;: { &quot;type&quot;: &quot;confirmed_misconduct | reviewer_confidentiality_breach | appeal | null&quot;, &quot;case_id&quot;: &quot;&quot; },
@@ -669,11 +765,16 @@
 </ul>
 <h2 id="13-open-questions-for-this-draft">13. Open questions for this draft</h2>
 <ul>
+<li><strong>Other matters that are <code>not_acceptable</code> after acceptance</strong>, for example code that can never be shared. The paper is held and the manager is informed (section 10.4). Should the acceptance then be withdrawn as well?</li>
+<li><strong>Incomplete answers on the open matters.</strong> How many times may the authors answer, and do they get <code>D12</code> days again each time?</li>
 <li><strong>No response at all.</strong> The paper waits without an end date (section 10.1). Should the acceptance lapse after some time?</li>
 <li><strong>New submission after a review-based rejection before the final round</strong> (a reject outcome in round 0 or 1): is a new submission of the same work possible? Section 8.2 does not yet cover it.</li>
 </ul>
 <h2 id="changelog">Changelog</h2>
 <ul>
+<li><strong>0.18</strong> (2026-12-24): Two decisions by the manager on open matters after acceptance (section 10.4). (1) <strong>If the paper turns out to be already published, the acceptance is withdrawn and the authors are told</strong>; new <code>rule_applied</code> value <code>acceptance_withdrawn</code>, and the contents of the letter. (2) <strong>The authors have 10 days to answer</strong> on the open matters (new value <code>D12</code>). Applied from existing rules: without an answer the submission is withdrawn by the authors, as before the decision; the same paper cannot be submitted again after a withdrawn acceptance; a withdrawn acceptance can be appealed like any rejection. The two open questions are replaced by narrower ones.</li>
+<li><strong>0.17</strong> (2026-12-24): No paper goes to production with an open matter (new section 10.4; the manager asked for this check after pipeline test 2, finding 6). <code>open_matters</code> now names the agent whose report raised each matter (section 11). Two new open questions.</li>
+<li><strong>0.16</strong> (2026-12-24): How an attempt to settle the reported errors is recorded, and the letter that goes with it (new section 10.3), now that the pipeline can run this step. One name for each reported error (section 10.2, step 5). No rule of section 10.2 changed.</li>
 <li><strong>0.15</strong> (2026-12-24): References that cannot be found are a ground for a desk rejection only after the author was asked about them (section 6; the manager's decision, recorded with Integrity v0.14).</li>
 <li><strong>0.14</strong> (2026-12-24): The manager's decision: <strong>no paper is published with a known error</strong>, whoever found it. New section 10.2: every reported error is corrected or disputed by the authors, and checked by the human reviewers (reference details by the Integrity Agent), before the paper goes to production. An agent's report alone does not settle a disputed point, because agents can be wrong. The decision itself still rests on the human reviews. New draft values <code>D10</code> and <code>D11</code>; <code>D6</code> also counts 150 words for each error; new field <code>reported_errors</code>. This settles the open question on errors that the authors admit, which is removed. The steps of the procedure are a draft; the rule itself is the manager's.</li>
 <li><strong>0.13</strong> (2026-12-24): The manager's decisions after Pipeline test 1. (1) The authors of an accepted paper must answer every major issue in the most recent AI review before publication; the AI review is still not a vote (sections 8 and 10.1; new draft value <code>D9</code>; <code>D6</code> raised by 150 words for each major issue). In the test, a paper was accepted on two favourable human reviews although the AI review showed figures that cannot be right, and nobody had to answer. (2) The decision letter names every open matter that the authors must settle (section 8; <code>open_matters</code> in the record). In the test, the letters left out that the paper had already been published at a conference, although the record said so. Two new open questions (section 13).</li>
