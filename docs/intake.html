@@ -32,7 +32,7 @@
   </div>
 </header>
 <main id="main">
-<div class="notice"><p><strong>Draft of the trial phase.</strong> Status: Draft, paper-tested once. Version: 0.10. Not yet in force: it may change before the journal opens.</p><p>Published as written, except that references to the journal's internal test reports are shown as plain text (test reports and test materials are not published), and a few internal operational details are left out. <a href="../transparency.html">All documents</a></p></div><h1 id="intake-agent-instructions">Intake Agent: Instructions</h1>
+<div class="notice"><p><strong>Draft of the trial phase.</strong> Status: Draft, paper-tested once. Version: 0.11. Not yet in force: it may change before the journal opens.</p><p>Published as written, except that references to the journal's internal test reports are shown as plain text (test reports and test materials are not published), and a few internal operational details are left out. <a href="../transparency.html">All documents</a></p></div><h1 id="intake-agent-instructions">Intake Agent: Instructions</h1>
 <div class="table-wrap"><table>
 <tbody>
 <tr>
@@ -41,7 +41,7 @@
 </tr>
 <tr>
 <td><strong>Version</strong></td>
-<td>0.10</td>
+<td>0.11</td>
 </tr>
 <tr>
 <td><strong>Department</strong></td>
@@ -241,13 +241,13 @@
 <p>If a submission is both out of scope and has fixable problems, choose <code>recommend_desk_reject</code>. Do not ask the author to fix a paper that will be rejected anyway. Record the failed checks in the report, but leave them out of the message to the author.</p>
 <p>A <strong>borderline</strong> paper with fixable problems gets <code>return_for_fixes</code>, like an in-scope paper. Scope fit is left to the reviewers; the author is told so (section 5).</p>
 <p>You can say that you are unable to assess something, for example when a file is corrupted or a link times out. Mark that check <code>could_not_assess</code> and give the reason; do not guess. A <code>could_not_assess</code> result on a required item leads to <code>return_for_fixes</code>.</p>
-<p><strong>One check, one result.</strong> Settle the result before you write the detail. The <code>result</code> field and the <code>detail</code> text must say the same thing: never record one result and argue for another in the text. A link you could not open is <code>could_not_assess</code>, not <code>fail</code>; a <code>fail</code> needs a problem you saw.</p>
+<p><strong>One check, one result.</strong> Write the <code>detail</code> first: what you saw, in one or two sentences. Then give the <code>result</code> that follows from it, as the last field of the check. Do not discuss the result in the detail. The <code>result</code> field and the <code>detail</code> text must say the same thing: never record one result and argue for another in the text. A link you could not open is <code>could_not_assess</code>, not <code>fail</code>; a <code>fail</code> needs a problem you saw.</p>
 <h2 id="5-output">5. Output</h2>
 <p>Produce a single report in this structure. Every finding must point to where in the submission it applies (section, page, file or link).</p>
 <pre><code class="language-json">{
   &quot;submission_id&quot;: &quot;&quot;,
   &quot;agent&quot;: &quot;intake&quot;,
-  &quot;instructions_version&quot;: &quot;0.10&quot;,
+  &quot;instructions_version&quot;: &quot;0.11&quot;,
   &quot;model&quot;: &quot;&lt;model name and version&gt;&quot;,
   &quot;timestamp&quot;: &quot;&lt;ISO 8601&gt;&quot;,
   &quot;outcome&quot;: &quot;pass | return_for_fixes | recommend_desk_reject&quot;,
@@ -261,9 +261,9 @@
   &quot;checks&quot;: [
     {
       &quot;id&quot;: &quot;template.abstract&quot;,
-      &quot;result&quot;: &quot;pass | fail | could_not_assess | exception_requested | not_applicable&quot;,
       &quot;location&quot;: &quot;&quot;,
-      &quot;detail&quot;: &quot;&quot;
+      &quot;detail&quot;: &quot;&quot;,
+      &quot;result&quot;: &quot;pass | fail | could_not_assess | exception_requested | not_applicable&quot;
     }
   ],
   &quot;flags&quot;: [&quot;borderline_scope&quot;, &quot;exception_requested&quot;, &quot;hidden_instructions&quot;, &quot;commercial_software&quot;],
@@ -309,7 +309,7 @@
 <pre><code class="language-json">{
   &quot;submission_id&quot;: &quot;&quot;,
   &quot;agent&quot;: &quot;intake&quot;,
-  &quot;instructions_version&quot;: &quot;0.10&quot;,
+  &quot;instructions_version&quot;: &quot;0.11&quot;,
   &quot;model&quot;: &quot;&lt;model name and version&gt;&quot;,
   &quot;timestamp&quot;: &quot;&lt;ISO 8601&gt;&quot;,
   &quot;rechecked_matters&quot;: [ { &quot;id&quot;: &quot;OM1&quot;, &quot;result&quot;: &quot;settled | open | not_acceptable&quot;, &quot;reason&quot;: &quot;&quot; } ]
@@ -326,6 +326,7 @@
 </ul>
 <h2 id="changelog">Changelog</h2>
 <ul>
+<li><strong>0.11</strong> (2026-12-24): In each check, <code>detail</code> comes before <code>result</code> (sections 4 and 5). In the first run of stage 1, three of five reports had a check whose result disagreed with its own text (for example <code>pass</code>, with "so this check fails"), because the result was written before the reasoning. Earlier wording (versions 0.8 and 0.10) had not stopped this.</li>
 <li><strong>0.10</strong> (2026-12-24): Anonymisation is judged on the manuscript only, and a <code>fail</code> quotes what was seen (section 3.3). In Pipeline test 3, the check failed because the form declared a preprint, although nothing was found in the manuscript.</li>
 <li><strong>0.9</strong> (2026-12-24): Rechecking the open matters of an accepted paper after the authors have answered (new section 5.1; Decision Agent instructions, section 10.4).</li>
 <li><strong>0.8</strong> (2026-12-24): Two clarifications from Pipeline test 1, where both faults appeared in both runs. The result of a check and its text must agree, and a link that was not opened is <code>could_not_assess</code>, not <code>fail</code> (section 4). The message to the author lists only what the author has to do (section 5).</li>
