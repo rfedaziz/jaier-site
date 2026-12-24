@@ -32,7 +32,7 @@
   </div>
 </header>
 <main id="main">
-<div class="notice"><p><strong>Draft of the trial phase.</strong> Status: Draft, paper-tested once. Version: 0.9. Not yet in force: it may change before the journal opens.</p><p>Published as written, except that references to the journal's internal test reports are shown as plain text (test reports and test materials are not published), and a few internal operational details are left out. <a href="../transparency.html">All documents</a></p></div><h1 id="intake-agent-instructions">Intake Agent: Instructions</h1>
+<div class="notice"><p><strong>Draft of the trial phase.</strong> Status: Draft, paper-tested once. Version: 0.10. Not yet in force: it may change before the journal opens.</p><p>Published as written, except that references to the journal's internal test reports are shown as plain text (test reports and test materials are not published), and a few internal operational details are left out. <a href="../transparency.html">All documents</a></p></div><h1 id="intake-agent-instructions">Intake Agent: Instructions</h1>
 <div class="table-wrap"><table>
 <tbody>
 <tr>
@@ -41,7 +41,7 @@
 </tr>
 <tr>
 <td><strong>Version</strong></td>
-<td>0.9</td>
+<td>0.10</td>
 </tr>
 <tr>
 <td><strong>Department</strong></td>
@@ -180,6 +180,7 @@
 <p><strong>Missing inputs.</strong> If OJS delivers a submission without one of the inputs in section 2 (the cover letter, the form declarations or the attachments), mark every check that depends on it <code>could_not_assess</code>, with the reason.</p>
 <p><strong>Anonymisation.</strong> Reviews are blind, so the manuscript must not identify its authors: check that the author names, affiliations, acknowledgements and funding details, and self-identifying phrases such as "in our previous work [12]" are absent. Identity information belongs only in the OJS metadata. If the manuscript identifies the authors, return it for fixes.</p>
 <p>A public preprint of the paper is allowed (see the Integrity Agent instructions, section 4.3.4), but the manuscript sent for review must still be anonymised: preprint identifiers and stamps (such as an arXiv ID in the margin) must be removed, and links that name the authors, their lab or their organisation must be replaced with anonymised copies.</p>
+<p><strong>Judge only the manuscript.</strong> A preprint that is declared in the form is not an anonymisation problem. Mark the check <code>fail</code> only if you saw something in the manuscript that identifies the authors, and quote it. If you looked and saw nothing, the result is <code>pass</code>: do not ask the authors to confirm that there is nothing.</p>
 <p><strong>The templates.</strong> The journal provides a <a href="../author-guidelines.html#templates">LaTeX template</a> and a <a href="../author-guidelines.html#templates">Word template</a>, with <a href="../author-guidelines.html#templates">instructions for authors</a>. They contain the elements above. If this list changes, change the templates with it.</p>
 <p><strong>Layout is not a failure.</strong> Using a template is recommended, not required. A manuscript that contains every required element must not fail for its layout alone: for example its fonts, columns, line numbers, citation style, or the order or wording of its headings. If a manuscript does not use a template, you may recommend it in the message to the author when you return the manuscript for another reason.</p>
 <p><strong>Leftover template text.</strong> An element that holds only the template's guidance or example text counts as empty: mark the check <code>fail</code>. If the author wrote the element and only left some guidance beside it, the check is <code>pass</code>: ask them in the message to delete the leftover text.</p>
@@ -246,7 +247,7 @@
 <pre><code class="language-json">{
   &quot;submission_id&quot;: &quot;&quot;,
   &quot;agent&quot;: &quot;intake&quot;,
-  &quot;instructions_version&quot;: &quot;0.9&quot;,
+  &quot;instructions_version&quot;: &quot;0.10&quot;,
   &quot;model&quot;: &quot;&lt;model name and version&gt;&quot;,
   &quot;timestamp&quot;: &quot;&lt;ISO 8601&gt;&quot;,
   &quot;outcome&quot;: &quot;pass | return_for_fixes | recommend_desk_reject&quot;,
@@ -308,7 +309,7 @@
 <pre><code class="language-json">{
   &quot;submission_id&quot;: &quot;&quot;,
   &quot;agent&quot;: &quot;intake&quot;,
-  &quot;instructions_version&quot;: &quot;0.9&quot;,
+  &quot;instructions_version&quot;: &quot;0.10&quot;,
   &quot;model&quot;: &quot;&lt;model name and version&gt;&quot;,
   &quot;timestamp&quot;: &quot;&lt;ISO 8601&gt;&quot;,
   &quot;rechecked_matters&quot;: [ { &quot;id&quot;: &quot;OM1&quot;, &quot;result&quot;: &quot;settled | open | not_acceptable&quot;, &quot;reason&quot;: &quot;&quot; } ]
@@ -325,6 +326,7 @@
 </ul>
 <h2 id="changelog">Changelog</h2>
 <ul>
+<li><strong>0.10</strong> (2026-12-24): Anonymisation is judged on the manuscript only, and a <code>fail</code> quotes what was seen (section 3.3). In Pipeline test 3, the check failed because the form declared a preprint, although nothing was found in the manuscript.</li>
 <li><strong>0.9</strong> (2026-12-24): Rechecking the open matters of an accepted paper after the authors have answered (new section 5.1; Decision Agent instructions, section 10.4).</li>
 <li><strong>0.8</strong> (2026-12-24): Two clarifications from Pipeline test 1, where both faults appeared in both runs. The result of a check and its text must agree, and a link that was not opened is <code>could_not_assess</code>, not <code>fail</code> (section 4). The message to the author lists only what the author has to do (section 5).</li>
 <li><strong>0.7</strong> (2026-12-22): The manager's decisions on the manuscript templates (section 3.3): a manuscript with every required element does not fail for its layout alone (no longer a draft rule; removed from the open questions); an element that holds only template text counts as empty, but one the author wrote passes even if some guidance was left beside it; competing interests are worded anonymously in the manuscript, with the full details in the form.</li>

@@ -32,7 +32,7 @@
   </div>
 </header>
 <main id="main">
-<div class="notice"><p><strong>Draft of the trial phase.</strong> Status: Draft, tested once. Version: 0.18. Not yet in force: it may change before the journal opens.</p><p>Published as written, except that references to the journal's internal test reports are shown as plain text (test reports and test materials are not published), and a few internal operational details are left out. <a href="../transparency.html">All documents</a></p></div><h1 id="decision-agent-instructions">Decision Agent: Instructions</h1>
+<div class="notice"><p><strong>Draft of the trial phase.</strong> Status: Draft, tested once. Version: 0.20. Not yet in force: it may change before the journal opens.</p><p>Published as written, except that references to the journal's internal test reports are shown as plain text (test reports and test materials are not published), and a few internal operational details are left out. <a href="../transparency.html">All documents</a></p></div><h1 id="decision-agent-instructions">Decision Agent: Instructions</h1>
 <div class="table-wrap"><table>
 <tbody>
 <tr>
@@ -41,7 +41,7 @@
 </tr>
 <tr>
 <td><strong>Version</strong></td>
-<td>0.18</td>
+<td>0.20</td>
 </tr>
 <tr>
 <td><strong>Department</strong></td>
@@ -716,6 +716,7 @@
 <p><strong>The letter to the authors</strong> is short and factual. It gives the result; each reported error with its status; for each one still open, what the check found, in the reviewers' or the Integrity Agent's words, and what the authors must do by when (<code>D10</code>); and the number of attempts left. If the acceptance lapses, follow section 7 (<em>Lapsed acceptance</em>). Name a reviewer only as "Reviewer 1", never by name or <code>reviewer_id</code>.</p>
 <h3 id="104-open-matters-are-settled-before-production">10.4 Open matters are settled before production</h3>
 <p><strong>No paper goes to production with an open matter.</strong> An open matter is anything that the Intake or Integrity report still asks of the authors (section 8). The manager asked for this check because production once started on a test paper whose earlier publication and licences were still open.</p>
+<p><strong>An open matter never holds the decision</strong>, not even an undeclared published version by the same authors. Once the valid reviews are in, decide under section 4 and name the matter in the letter. The matter is settled after the decision, by the steps below, and this section is the rule that covers it: do not record <code>no_rule_applies</code>. Only <code>published_by_others</code> holds a decision (section 6).</p>
 <ol>
 <li><strong>Record each matter</strong> in <code>open_matters</code> (section 11), one by one, with the agent whose report raised it. Do not join matters of different agents in one entry.</li>
 <li><strong>When the authors have answered</strong>, the same agent rechecks its own matters (Intake Agent instructions, section 5.1; Integrity Agent instructions, section 6.5). You do not judge the answers.</li>
@@ -725,6 +726,7 @@
 <li><strong>Any other matter <code>not_acceptable</code>:</strong> hold the paper and escalate it to the manager. Do not hand it to production, and do not withdraw the acceptance yourself.</li>
 <li><strong>No answer within <code>D12</code> days</strong> of the letter: the submission is <strong>withdrawn by the authors</strong>, as when they do not answer before the decision (Integrity Agent instructions, section 5.3). Record <code>withdrawn</code>. It is not misconduct, and they may submit again (section 8.2). Remind them once, 3 days before the deadline (draft value).</li>
 </ol>
+<p><strong>Two safeguards in the code.</strong> If your acceptance letter goes out with open matters, the code adds a standard notice of what follows from no answer and from an earlier publication. If your record leaves out an issue that the AI review marks as an <code>error</code>, the code adds it to the letter. This does not replace your own work: list every one yourself (section 10.2).</p>
 <p><strong>The letter that withdraws an acceptance</strong> is short and neutral. It says that the acceptance is withdrawn and that the paper will not be published; the reason, naming the published version; that the same paper cannot be submitted again (section 8.2); and how to appeal, within <code>D7</code> days (section 9.1). It does not speak of misconduct or of the authors' intent, and it does not resend the reports.</p>
 <p>The journal's code enforces this: it lists the open matters from your record, adds the Intake or Integrity report itself if it did not end in <code>pass</code> and your record names nothing from it, and stops the paper before production.</p>
 <h2 id="11-decision-record">11. Decision record</h2>
@@ -732,7 +734,7 @@
 <pre><code class="language-json">{
   &quot;submission_id&quot;: &quot;&quot;,
   &quot;agent&quot;: &quot;decision&quot;,
-  &quot;instructions_version&quot;: &quot;0.18&quot;,
+  &quot;instructions_version&quot;: &quot;0.20&quot;,
   &quot;model&quot;: &quot;&lt;model name and version&gt;&quot;,
   &quot;timestamp&quot;: &quot;&lt;ISO 8601&gt;&quot;,
   &quot;stage&quot;: &quot;desk | review | final_round | reproduction_fix_round | post_acceptance&quot;,
@@ -772,6 +774,8 @@
 </ul>
 <h2 id="changelog">Changelog</h2>
 <ul>
+<li><strong>0.20</strong> (2026-12-24): The code adds to the acceptance letter what the agent left out: errors of the AI review, and what follows from the open matters (section 10.4). In Pipeline test 3, the letter left out error M3 and did not say that the acceptance is withdrawn if the paper was already published.</li>
+<li><strong>0.19</strong> (2026-12-24): Clarified that an open matter never holds the decision (section 10.4). In a test, both reviewers recommended acceptance, but the agent held the decision because of an undeclared published version and recorded <code>no_rule_applies</code>. No rule changed.</li>
 <li><strong>0.18</strong> (2026-12-24): Two decisions by the manager on open matters after acceptance (section 10.4). (1) <strong>If the paper turns out to be already published, the acceptance is withdrawn and the authors are told</strong>; new <code>rule_applied</code> value <code>acceptance_withdrawn</code>, and the contents of the letter. (2) <strong>The authors have 10 days to answer</strong> on the open matters (new value <code>D12</code>). Applied from existing rules: without an answer the submission is withdrawn by the authors, as before the decision; the same paper cannot be submitted again after a withdrawn acceptance; a withdrawn acceptance can be appealed like any rejection. The two open questions are replaced by narrower ones.</li>
 <li><strong>0.17</strong> (2026-12-24): No paper goes to production with an open matter (new section 10.4; the manager asked for this check after pipeline test 2, finding 6). <code>open_matters</code> now names the agent whose report raised each matter (section 11). Two new open questions.</li>
 <li><strong>0.16</strong> (2026-12-24): How an attempt to settle the reported errors is recorded, and the letter that goes with it (new section 10.3), now that the pipeline can run this step. One name for each reported error (section 10.2, step 5). No rule of section 10.2 changed.</li>

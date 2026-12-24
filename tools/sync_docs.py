@@ -61,6 +61,8 @@ ALLOWED_EMAIL = {"editor@jaier.org"}
 # Each text must occur exactly once; if a source file changes, the script stops so
 # that the cut can be checked again by hand.
 REDACT = [
+    ("agents/decision/instructions.md",
+     "In the test of `JAIER-T-0004`, both reviewers", "In a test, both reviewers"),
     ("agents/intake/instructions.md",
      " During the trial, paid runs follow the [trial budget](../../policies/budget.md).", ""),
     ("agents/decision/instructions.md",
