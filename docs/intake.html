@@ -32,7 +32,7 @@
   </div>
 </header>
 <main id="main">
-<div class="notice"><p><strong>Draft of the trial phase.</strong> Status: Draft, paper-tested once. Version: 0.8. Not yet in force: it may change before the journal opens.</p><p>Published as written, except that references to the journal's internal test reports are shown as plain text (test reports and test materials are not published), and a few internal operational details are left out. <a href="../transparency.html">All documents</a></p></div><h1 id="intake-agent-instructions">Intake Agent: Instructions</h1>
+<div class="notice"><p><strong>Draft of the trial phase.</strong> Status: Draft, paper-tested once. Version: 0.9. Not yet in force: it may change before the journal opens.</p><p>Published as written, except that references to the journal's internal test reports are shown as plain text (test reports and test materials are not published), and a few internal operational details are left out. <a href="../transparency.html">All documents</a></p></div><h1 id="intake-agent-instructions">Intake Agent: Instructions</h1>
 <div class="table-wrap"><table>
 <tbody>
 <tr>
@@ -41,7 +41,7 @@
 </tr>
 <tr>
 <td><strong>Version</strong></td>
-<td>0.8</td>
+<td>0.9</td>
 </tr>
 <tr>
 <td><strong>Department</strong></td>
@@ -246,7 +246,7 @@
 <pre><code class="language-json">{
   &quot;submission_id&quot;: &quot;&quot;,
   &quot;agent&quot;: &quot;intake&quot;,
-  &quot;instructions_version&quot;: &quot;0.8&quot;,
+  &quot;instructions_version&quot;: &quot;0.9&quot;,
   &quot;model&quot;: &quot;&lt;model name and version&gt;&quot;,
   &quot;timestamp&quot;: &quot;&lt;ISO 8601&gt;&quot;,
   &quot;outcome&quot;: &quot;pass | return_for_fixes | recommend_desk_reject&quot;,
@@ -277,6 +277,43 @@
 <p><strong><code>message_to_author</code>.</strong> Write it for <code>return_for_fixes</code> and <code>recommend_desk_reject</code>; leave it empty for <code>pass</code>, unless there is a note for the author (such as a keyword count outside 3 to 8), in which case write only the note. For <code>recommend_desk_reject</code>, the Decision Agent uses it as the basis for the rejection letter. Make it polite and concrete: list each problem, where it is, and what would fix it. Do not comment on the quality of the research. Do not mention internal flags or labels. For <code>return_for_fixes</code>, list <strong>only what the author has to do</strong>: no item that says that something is in order or needs no change.</p>
 <p>For a <strong>borderline</strong> paper, tell the author that the reviewers will assess how well the paper fits the journal's article types, and name the closest type. Do not use the word "flag" or "borderline".</p>
 <p>The full report is kept in the journal's audit log for the Audit Agent.</p>
+<h3 id="51-rechecking-open-matters-after-acceptance">5.1 Rechecking open matters after acceptance</h3>
+<p>After an acceptance, the Decision Agent's letter may name matters from your report that the authors must still settle (Decision Agent instructions, section 10.4). When the authors have answered, you recheck <strong>only those matters</strong>. Do not repeat your other checks.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><code>result</code></th>
+<th>Use it when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>settled</code></td>
+<td>What you asked for is there, and you can see it in the answer or in the results you were given.</td>
+</tr>
+<tr>
+<td><code>open</code></td>
+<td>Something is missing, unclear, or only promised ("we will add it later"), or you cannot check it. Say exactly what the authors still have to do.</td>
+</tr>
+<tr>
+<td><code>not_acceptable</code></td>
+<td>The answer shows a problem that asking again cannot solve. For example, the authors say that the code or the data can never be shared and no exception applies.</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>A statement is not evidence.</strong> If you asked for a file, an archive or a link, "we have added it" does not settle the matter unless the answer gives the place and a version, or you can see it.</li>
+<li>Give every matter one result and a short reason. Never leave one out, and never add one.</li>
+</ul>
+<pre><code class="language-json">{
+  &quot;submission_id&quot;: &quot;&quot;,
+  &quot;agent&quot;: &quot;intake&quot;,
+  &quot;instructions_version&quot;: &quot;0.9&quot;,
+  &quot;model&quot;: &quot;&lt;model name and version&gt;&quot;,
+  &quot;timestamp&quot;: &quot;&lt;ISO 8601&gt;&quot;,
+  &quot;rechecked_matters&quot;: [ { &quot;id&quot;: &quot;OM1&quot;, &quot;result&quot;: &quot;settled | open | not_acceptable&quot;, &quot;reason&quot;: &quot;&quot; } ]
+}
+</code></pre>
 <h2 id="6-open-questions-for-this-draft">6. Open questions for this draft</h2>
 <ul>
 <li>Is the line for applications of AI to other fields (section 3.1) drawn where the journal wants it? For example, a benchmark for medical AI is in scope, but a study that uses AI to make medical predictions is not.</li>
@@ -288,6 +325,7 @@
 </ul>
 <h2 id="changelog">Changelog</h2>
 <ul>
+<li><strong>0.9</strong> (2026-12-24): Rechecking the open matters of an accepted paper after the authors have answered (new section 5.1; Decision Agent instructions, section 10.4).</li>
 <li><strong>0.8</strong> (2026-12-24): Two clarifications from Pipeline test 1, where both faults appeared in both runs. The result of a check and its text must agree, and a link that was not opened is <code>could_not_assess</code>, not <code>fail</code> (section 4). The message to the author lists only what the author has to do (section 5).</li>
 <li><strong>0.7</strong> (2026-12-22): The manager's decisions on the manuscript templates (section 3.3): a manuscript with every required element does not fail for its layout alone (no longer a draft rule; removed from the open questions); an element that holds only template text counts as empty, but one the author wrote passes even if some guidance was left beside it; competing interests are worded anonymously in the manuscript, with the full details in the form.</li>
 <li><strong>0.6</strong> (2026-12-22): The manuscript templates now exist, so section 3.3 links to them in place of the draft note. Using a template is recommended, and a manuscript with every required element does not fail for its layout alone (requested by the manager as a draft rule, still to be confirmed; added to the open questions). The template question in section 1 is reworded to match. Also added: an element that holds only the template's guidance or example text counts as empty, because an unfilled template would otherwise pass the "present and not empty" check.</li>
