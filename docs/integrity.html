@@ -32,7 +32,7 @@
   </div>
 </header>
 <main id="main">
-<div class="notice"><p><strong>Draft of the trial phase.</strong> Status: Draft, tested twice. Version: 0.19. Not yet in force: it may change before the journal opens.</p><p>Published as written, except that references to the journal's internal test reports are shown as plain text (test reports and test materials are not published), and a few internal operational details are left out. <a href="../transparency.html">All documents</a></p></div><h1 id="integrity-agent-instructions">Integrity Agent: Instructions</h1>
+<div class="notice"><p><strong>Draft of the trial phase.</strong> Status: Draft, tested twice. Version: 0.20. Not yet in force: it may change before the journal opens.</p><p>Published as written, except that references to the journal's internal test reports are shown as plain text (test reports and test materials are not published), and a few internal operational details are left out. <a href="../transparency.html">All documents</a></p></div><h1 id="integrity-agent-instructions">Integrity Agent: Instructions</h1>
 <div class="table-wrap"><table>
 <tbody>
 <tr>
@@ -41,7 +41,7 @@
 </tr>
 <tr>
 <td><strong>Version</strong></td>
-<td>0.19</td>
+<td>0.20</td>
 </tr>
 <tr>
 <td><strong>Department</strong></td>
@@ -333,6 +333,7 @@
 <p><strong>Retractions:</strong> for each verified reference <strong>registered with Crossref</strong>, check Crossref's retraction and correction notices, which include the Retraction Watch database. Record for each verified entry whether the retraction check was <code>done</code>, <code>could_not_assess</code> (Crossref was unreachable), or <code>not_applicable</code>. Use <code>not_applicable</code> for records not registered with Crossref: arXiv papers, DataCite records such as Zenodo, and web pages. <strong>For arXiv records, check instead whether the cited version has been withdrawn</strong> (the arXiv API shows this in the comment and abstract fields), and record a withdrawn version as you would a retraction. A retraction check that could not be done is a note in the report; it does <strong>not</strong> put the submission on hold. Citing a retracted paper is not misconduct. Papers sometimes cite retracted work on purpose, for example to critique it. But the reviewers must know about it, especially if the paper relies on the retracted results.</p>
 <p><strong>Corrections:</strong> a correction notice on a cited work is a <strong>note</strong> for the reviewers, listed with the reference (section 6.2). It is not a status and not a problem with the paper.</p>
 <p><strong>Checking with code.</strong> If you compare references with code, confirm by hand, record by record, every entry that the code marks <code>not_found</code> or <code>doi_mismatch</code> before it counts toward an outcome. Record the reason for each confirmation or correction. In test 2, a first automatic pass marked three real references as <code>doi_mismatch</code> (a retitled arXiv paper, an organisation as author, and typographic punctuation).</p>
+<p><strong>Clean references.</strong> In the lookup results, <code>code_found_no_difference</code> lists the references whose title and first author match a record, where the code found no other difference and no retraction or correction notice, and where every lookup was finished. The details are left out to keep long lists readable. Their status is <code>verified</code>.</p>
 <p><strong>Differences found by code.</strong> The lookup results may list <code>differences_found_by_code</code> for a reference: an author's name spelled differently from the matched record, or a different year. Look at each one. If it is a real error in the citation, the status is <code>verified_with_discrepancies</code>, with the error recorded. If it is not (for example another way of writing the same name), say so in <code>notes</code>. Never leave one out. The code compares only the first authors of each record, so still read the rest yourself.</p>
 <p><strong>What the reference check does not cover:</strong> whether a cited work actually supports the claim it is cited for. The AI Reviewer checks that.</p>
 <p><strong>The AI Reviewer checks references independently.</strong> It runs its own reference check and never receives your results, so that the two checks act as separate safeguards. The Audit Agent compares the two and reports any disagreement.</p>
@@ -526,7 +527,7 @@
 <pre><code class="language-json">{
   &quot;submission_id&quot;: &quot;&quot;,
   &quot;agent&quot;: &quot;integrity&quot;,
-  &quot;instructions_version&quot;: &quot;0.19&quot;,
+  &quot;instructions_version&quot;: &quot;0.20&quot;,
   &quot;model&quot;: &quot;&lt;model name and version&gt;&quot;,
   &quot;timestamp&quot;: &quot;&lt;ISO 8601&gt;&quot;,
   &quot;outcome&quot;: &quot;pass | return_for_fixes | ask_author | recommend_desk_reject | withdrawn_by_author | on_hold&quot;,
@@ -555,6 +556,7 @@
     &quot;counts&quot;: { &quot;verified&quot;: 0, &quot;verified_with_discrepancies&quot;: 0, &quot;doi_mismatch&quot;: 0,
                 &quot;retracted&quot;: 0, &quot;not_found&quot;: 0, &quot;unverifiable_web&quot;: 0, &quot;unparseable&quot;: 0,
                 &quot;could_not_assess&quot;: 0 },
+    &quot;verified&quot;: [ 2, 3 ],
     &quot;entries&quot;: [
       {
         &quot;number&quot;: 1,
@@ -577,6 +579,7 @@
   &quot;publisher_notice&quot;: { &quot;draft_letter&quot;: &quot;&quot;, &quot;evidence&quot;: [ { &quot;item&quot;: &quot;&quot;, &quot;location&quot;: &quot;&quot; } ], &quot;sent_by_manager&quot;: null }
 }
 </code></pre>
+<p><strong><code>references</code>: a number for each clean reference, an entry for every other.</strong> Put the number of a reference in <code>verified</code> if its status is <code>verified</code> and there is nothing to say about it. Give an entry in <code>entries</code> to every other reference. Every reference appears exactly once, in one of the two places: the journal's code checks this. The journal keeps every query and every matched record in its lookup log, so do not copy them here.</p>
 <h3 id="62-reviewer-report">6.2 Reviewer report</h3>
 <p>This goes to the human reviewers <strong>only</strong>, and each reviewer sees it <strong>only after submitting their own review</strong>, so that their opinion is formed independently (the manager's decision). It does <strong>not</strong> go to the AI Reviewer, which checks references independently (section 4.2). It must contain <strong>no author identities</strong>: write "the authors' preprint" or "a previous paper by the authors" rather than giving names or links that reveal them. It contains only:</p>
 <ul>
@@ -627,7 +630,7 @@
 <pre><code class="language-json">{
   &quot;submission_id&quot;: &quot;&quot;,
   &quot;agent&quot;: &quot;integrity&quot;,
-  &quot;instructions_version&quot;: &quot;0.19&quot;,
+  &quot;instructions_version&quot;: &quot;0.20&quot;,
   &quot;model&quot;: &quot;&lt;model name and version&gt;&quot;,
   &quot;timestamp&quot;: &quot;&lt;ISO 8601&gt;&quot;,
   &quot;corrected_references&quot;: [ { &quot;reference&quot;: 26, &quot;result&quot;: &quot;correct | not_correct | could_not_assess&quot;, &quot;evidence&quot;: &quot;&quot; } ]
@@ -669,7 +672,7 @@
 <pre><code class="language-json">{
   &quot;submission_id&quot;: &quot;&quot;,
   &quot;agent&quot;: &quot;integrity&quot;,
-  &quot;instructions_version&quot;: &quot;0.19&quot;,
+  &quot;instructions_version&quot;: &quot;0.20&quot;,
   &quot;model&quot;: &quot;&lt;model name and version&gt;&quot;,
   &quot;timestamp&quot;: &quot;&lt;ISO 8601&gt;&quot;,
   &quot;rechecked_matters&quot;: [ { &quot;id&quot;: &quot;OM1&quot;, &quot;result&quot;: &quot;settled | open | not_acceptable&quot;, &quot;ground&quot;: &quot;already_published | other | null&quot;, &quot;reason&quot;: &quot;&quot; } ]
@@ -706,6 +709,7 @@
 </ul>
 <h2 id="changelog">Changelog</h2>
 <ul>
+<li><strong>0.20</strong> (2026-12-24): Clean references are listed by number only, in the new field <code>verified</code>; only the others get an entry (section 6.1). Clean references also share one short list in the lookup results (section 4.2). With one entry for each reference, 32 references took up to 29,000 of the 32,000 output tokens, so a paper with 40 or more would have been cut off. No rule for judging a reference changed.</li>
 <li><strong>0.19</strong> (2026-12-24): The <code>reason</code> for <code>already_published</code> is written for the authors, because the letter quotes it (section 6.5). In Pipeline test 3, it named an internal section and the lookup results.</li>
 <li><strong>0.18</strong> (2026-12-24): The recheck after acceptance gives a <code>ground</code> for <code>not_acceptable</code>, because an acceptance is withdrawn when the paper was already published (the manager's decision; section 6.5; Decision Agent instructions, section 10.4).</li>
 <li><strong>0.17</strong> (2026-12-24): Rechecking the open matters of an accepted paper after the authors have answered (new section 6.5; Decision Agent instructions, section 10.4).</li>
