@@ -32,7 +32,7 @@
   </div>
 </header>
 <main id="main">
-<div class="notice"><p><strong>Draft of the trial phase.</strong> Status: Draft, tested once. Version: 0.14. Not yet in force: it may change before the journal opens.</p><p>Published as written, except that references to the journal's internal test reports are shown as plain text (test reports and test materials are not published), and a few internal operational details are left out. <a href="../transparency.html">All documents</a></p></div><h1 id="decision-agent-instructions">Decision Agent: Instructions</h1>
+<div class="notice"><p><strong>Draft of the trial phase.</strong> Status: Draft, tested once. Version: 0.15. Not yet in force: it may change before the journal opens.</p><p>Published as written, except that references to the journal's internal test reports are shown as plain text (test reports and test materials are not published), and a few internal operational details are left out. <a href="../transparency.html">All documents</a></p></div><h1 id="decision-agent-instructions">Decision Agent: Instructions</h1>
 <div class="table-wrap"><table>
 <tbody>
 <tr>
@@ -41,7 +41,7 @@
 </tr>
 <tr>
 <td><strong>Version</strong></td>
-<td>0.14</td>
+<td>0.15</td>
 </tr>
 <tr>
 <td><strong>Department</strong></td>
@@ -331,7 +331,7 @@
 </tr>
 <tr>
 <td>Integrity Agent</td>
-<td><code>recommend_desk_reject</code>: significant overlap, references that cannot be found, duplicate submission, redundant publication (after the author's explanation did not resolve it), published work by other authors (<code>published_by_others</code>), or a paper-mill pattern. For <code>published_by_others</code>, see "Waiting for the manager" below.</td>
+<td><code>recommend_desk_reject</code>: significant overlap, references that still cannot be found after the author was asked, duplicate submission, redundant publication (after the author's explanation did not resolve it), published work by other authors (<code>published_by_others</code>), or a paper-mill pattern. For <code>published_by_others</code>, see "Waiting for the manager" below.</td>
 </tr>
 <tr>
 <td>Reproduction Agent, for AI-written submissions</td>
@@ -636,7 +636,7 @@
 <pre><code class="language-json">{
   &quot;submission_id&quot;: &quot;&quot;,
   &quot;agent&quot;: &quot;decision&quot;,
-  &quot;instructions_version&quot;: &quot;0.14&quot;,
+  &quot;instructions_version&quot;: &quot;0.15&quot;,
   &quot;model&quot;: &quot;&lt;model name and version&gt;&quot;,
   &quot;timestamp&quot;: &quot;&lt;ISO 8601&gt;&quot;,
   &quot;stage&quot;: &quot;desk | review | final_round | reproduction_fix_round | post_acceptance&quot;,
@@ -674,6 +674,7 @@
 </ul>
 <h2 id="changelog">Changelog</h2>
 <ul>
+<li><strong>0.15</strong> (2026-12-24): References that cannot be found are a ground for a desk rejection only after the author was asked about them (section 6; the manager's decision, recorded with Integrity v0.14).</li>
 <li><strong>0.14</strong> (2026-12-24): The manager's decision: <strong>no paper is published with a known error</strong>, whoever found it. New section 10.2: every reported error is corrected or disputed by the authors, and checked by the human reviewers (reference details by the Integrity Agent), before the paper goes to production. An agent's report alone does not settle a disputed point, because agents can be wrong. The decision itself still rests on the human reviews. New draft values <code>D10</code> and <code>D11</code>; <code>D6</code> also counts 150 words for each error; new field <code>reported_errors</code>. This settles the open question on errors that the authors admit, which is removed. The steps of the procedure are a draft; the rule itself is the manager's.</li>
 <li><strong>0.13</strong> (2026-12-24): The manager's decisions after Pipeline test 1. (1) The authors of an accepted paper must answer every major issue in the most recent AI review before publication; the AI review is still not a vote (sections 8 and 10.1; new draft value <code>D9</code>; <code>D6</code> raised by 150 words for each major issue). In the test, a paper was accepted on two favourable human reviews although the AI review showed figures that cannot be right, and nobody had to answer. (2) The decision letter names every open matter that the authors must settle (section 8; <code>open_matters</code> in the record). In the test, the letters left out that the paper had already been published at a conference, although the record said so. Two new open questions (section 13).</li>
 <li>
