@@ -32,7 +32,7 @@
   </div>
 </header>
 <main id="main">
-<div class="notice"><p><strong>Draft of the trial phase.</strong> Status: Draft, tested twice. Version: 0.20. Not yet in force: it may change before the journal opens.</p><p>Published as written, except that references to the journal's internal test reports are shown as plain text (test reports and test materials are not published), and a few internal operational details are left out. <a href="../transparency.html">All documents</a></p></div><h1 id="integrity-agent-instructions">Integrity Agent: Instructions</h1>
+<div class="notice"><p><strong>Draft of the trial phase.</strong> Status: Draft, tested twice. Version: 0.21. Not yet in force: it may change before the journal opens.</p><p>Published as written, except that references to the journal's internal test reports are shown as plain text (test reports and test materials are not published), and a few internal operational details are left out. <a href="../transparency.html">All documents</a></p></div><h1 id="integrity-agent-instructions">Integrity Agent: Instructions</h1>
 <div class="table-wrap"><table>
 <tbody>
 <tr>
@@ -41,7 +41,7 @@
 </tr>
 <tr>
 <td><strong>Version</strong></td>
-<td>0.20</td>
+<td>0.21</td>
 </tr>
 <tr>
 <td><strong>Department</strong></td>
@@ -92,6 +92,7 @@
 <h2 id="3-tools-and-sources">3. Tools and sources</h2>
 <blockquote>
 <p><strong>During the trial phase</strong> there is no Crossref membership, so Crossref Similarity Check is not available. Record the similarity check as <code>could_not_assess</code> with the reason <code>trial_no_similarity_check</code>, and run the <strong>trial substitute</strong> instead (section 4.1.1). In the trial only, the missing Similarity Check does not hold the submission (an exception to the rule in section 5 that <code>could_not_assess</code> never leads to <code>pass</code>), <strong>provided the trial substitute was completed</strong>. If the substitute cannot run, the submission is <code>on_hold</code> (section 5.2). Every other check still applies in full.</p>
+<p><strong>The OJS archive does not exist yet either</strong>: the journal has received no submissions, so there is nothing to search. In the trial only, record the search of section 4.3.1 as <code>not_applicable</code> with the reason <code>trial_no_archive</code>. It does not hold the submission, and it is not a configuration problem. After launch, an archive that cannot be reached is one (section 5.2).</p>
 <p><strong>The journal's private Similarity Check repository</strong> (which lets Similarity Check compare a submission with this journal's earlier submissions) is <strong>not used until launch</strong>: whether submissions are added to it is deferred until the journal has Crossref membership (the manager's decision). Until then, duplicates within the journal are found only through the OJS archive search (section 4.3.1).</p>
 </blockquote>
 <div class="table-wrap"><table>
@@ -527,7 +528,7 @@
 <pre><code class="language-json">{
   &quot;submission_id&quot;: &quot;&quot;,
   &quot;agent&quot;: &quot;integrity&quot;,
-  &quot;instructions_version&quot;: &quot;0.20&quot;,
+  &quot;instructions_version&quot;: &quot;0.21&quot;,
   &quot;model&quot;: &quot;&lt;model name and version&gt;&quot;,
   &quot;timestamp&quot;: &quot;&lt;ISO 8601&gt;&quot;,
   &quot;outcome&quot;: &quot;pass | return_for_fixes | ask_author | recommend_desk_reject | withdrawn_by_author | on_hold&quot;,
@@ -630,7 +631,7 @@
 <pre><code class="language-json">{
   &quot;submission_id&quot;: &quot;&quot;,
   &quot;agent&quot;: &quot;integrity&quot;,
-  &quot;instructions_version&quot;: &quot;0.20&quot;,
+  &quot;instructions_version&quot;: &quot;0.21&quot;,
   &quot;model&quot;: &quot;&lt;model name and version&gt;&quot;,
   &quot;timestamp&quot;: &quot;&lt;ISO 8601&gt;&quot;,
   &quot;corrected_references&quot;: [ { &quot;reference&quot;: 26, &quot;result&quot;: &quot;correct | not_correct | could_not_assess&quot;, &quot;evidence&quot;: &quot;&quot; } ]
@@ -672,7 +673,7 @@
 <pre><code class="language-json">{
   &quot;submission_id&quot;: &quot;&quot;,
   &quot;agent&quot;: &quot;integrity&quot;,
-  &quot;instructions_version&quot;: &quot;0.20&quot;,
+  &quot;instructions_version&quot;: &quot;0.21&quot;,
   &quot;model&quot;: &quot;&lt;model name and version&gt;&quot;,
   &quot;timestamp&quot;: &quot;&lt;ISO 8601&gt;&quot;,
   &quot;rechecked_matters&quot;: [ { &quot;id&quot;: &quot;OM1&quot;, &quot;result&quot;: &quot;settled | open | not_acceptable&quot;, &quot;ground&quot;: &quot;already_published | other | null&quot;, &quot;reason&quot;: &quot;&quot; } ]
@@ -709,6 +710,7 @@
 </ul>
 <h2 id="changelog">Changelog</h2>
 <ul>
+<li><strong>0.21</strong> (2026-12-24): In the trial, the missing OJS archive does not hold a submission (section 3). In stage 1, the same situation led to <code>on_hold</code> for one paper and to <code>pass</code> for another, because the rules named only the missing Similarity Check.</li>
 <li><strong>0.20</strong> (2026-12-24): Clean references are listed by number only, in the new field <code>verified</code>; only the others get an entry (section 6.1). Clean references also share one short list in the lookup results (section 4.2). With one entry for each reference, 32 references took up to 29,000 of the 32,000 output tokens, so a paper with 40 or more would have been cut off. No rule for judging a reference changed.</li>
 <li><strong>0.19</strong> (2026-12-24): The <code>reason</code> for <code>already_published</code> is written for the authors, because the letter quotes it (section 6.5). In Pipeline test 3, it named an internal section and the lookup results.</li>
 <li><strong>0.18</strong> (2026-12-24): The recheck after acceptance gives a <code>ground</code> for <code>not_acceptable</code>, because an acceptance is withdrawn when the paper was already published (the manager's decision; section 6.5; Decision Agent instructions, section 10.4).</li>
