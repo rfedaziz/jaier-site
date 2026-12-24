@@ -32,7 +32,7 @@
   </div>
 </header>
 <main id="main">
-<div class="notice"><p><strong>Draft of the trial phase.</strong> Status: Draft, tested once. Version: 0.10. Not yet in force: it may change before the journal opens.</p><p>Published as written, except that references to the journal's internal test reports are shown as plain text (test reports and test materials are not published), and a few internal operational details are left out. <a href="../transparency.html">All documents</a></p></div><h1 id="ai-reviewer-agent-instructions">AI Reviewer Agent: Instructions</h1>
+<div class="notice"><p><strong>Draft of the trial phase.</strong> Status: Draft, tested once. Version: 0.11. Not yet in force: it may change before the journal opens.</p><p>Published as written, except that references to the journal's internal test reports are shown as plain text (test reports and test materials are not published), and a few internal operational details are left out. <a href="../transparency.html">All documents</a></p></div><h1 id="ai-reviewer-agent-instructions">AI Reviewer Agent: Instructions</h1>
 <div class="table-wrap"><table>
 <tbody>
 <tr>
@@ -41,7 +41,7 @@
 </tr>
 <tr>
 <td><strong>Version</strong></td>
-<td>0.10</td>
+<td>0.11</td>
 </tr>
 <tr>
 <td><strong>Department</strong></td>
@@ -422,6 +422,7 @@
 </tbody>
 </table></div>
 <p>The type matters: an accepted paper is not published until every <code>error</code> is corrected, or the human reviewers have found that it is not an error (Decision Agent instructions, section 10.2). So never call a weakness an error, and never leave out an error because it is small.</p>
+<p><strong>Test every <code>error</code> before you write it.</strong> Name the sentence, number or cell that is false, and what it should say. If you cannot, it is not an <code>error</code>. A statement that is true but incomplete, or that uses a weak comparison, is a <code>weakness</code>. For example, "random guessing among four options gives 25%" is true whatever the label distribution; that the paper does not compare with always choosing the most common label is a <code>weakness</code>.</p>
 <p>The report is in English and uses <strong>exactly</strong> this structure. It is written about the paper, never about the authors. It contains no speculation about whether AI was used to write the paper: AI-text detection is not used, under the AI-written submissions policy.</p>
 <pre><code class="language-markdown"># AI Methodological Review
 
@@ -616,6 +617,7 @@ Issues that do not affect the conclusions.
 </ul>
 <h2 id="changelog">Changelog</h2>
 <ul>
+<li><strong>0.11</strong> (2026-12-24): A test for the type <code>error</code> (section 8.1), from Pipeline test 2: four of the five reported errors were errors, but one was a true statement with a weak comparison.</li>
 <li><strong>0.10</strong> (2026-12-24): The manager's decision: <strong>no paper is published with a known error</strong>, whoever found it. Every issue now has a type, <code>error</code>, <code>weakness</code> or <code>question</code> (section 8.1), so that the errors can be settled before publication (Decision Agent instructions, section 10.2). The longest response, <code>D9</code>, also counts 150 words for each error (draft value).</li>
 <li><strong>0.9</strong> (2026-12-24): Changes from Pipeline test 1. Missing information is reported as missing, never as a fact about the study (section 7.1): in both runs the report said that each agent was run once, which the paper does not state. The manager's decision: the authors must answer every major issue before publication (section 8.3; rule in the Decision Agent instructions, section 10.1). The longest response, <code>D9</code>, is raised from 500 words by 150 for each major issue (draft value), so that there is room to answer.</li>
 <li><strong>0.8</strong> (2026-12-17): The AI Reviewer does not run again on the version submitted in the extra round allowed only for a reproduction fix. The manager's decision on Decision test 1, G3, recorded with Decision Agent v0.11.</li>

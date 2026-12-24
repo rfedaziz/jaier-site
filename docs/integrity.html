@@ -32,7 +32,7 @@
   </div>
 </header>
 <main id="main">
-<div class="notice"><p><strong>Draft of the trial phase.</strong> Status: Draft, tested twice. Version: 0.12. Not yet in force: it may change before the journal opens.</p><p>Published as written, except that references to the journal's internal test reports are shown as plain text (test reports and test materials are not published), and a few internal operational details are left out. <a href="../transparency.html">All documents</a></p></div><h1 id="integrity-agent-instructions">Integrity Agent: Instructions</h1>
+<div class="notice"><p><strong>Draft of the trial phase.</strong> Status: Draft, tested twice. Version: 0.15. Not yet in force: it may change before the journal opens.</p><p>Published as written, except that references to the journal's internal test reports are shown as plain text (test reports and test materials are not published), and a few internal operational details are left out. <a href="../transparency.html">All documents</a></p></div><h1 id="integrity-agent-instructions">Integrity Agent: Instructions</h1>
 <div class="table-wrap"><table>
 <tbody>
 <tr>
@@ -41,7 +41,7 @@
 </tr>
 <tr>
 <td><strong>Version</strong></td>
-<td>0.12</td>
+<td>0.15</td>
 </tr>
 <tr>
 <td><strong>Department</strong></td>
@@ -132,7 +132,7 @@
 </tr>
 <tr>
 <td><strong>Direct URL fetch</strong></td>
-<td>References to non-scholarly sources: code repositories, model cards, leaderboards, documentation, blog posts. <strong>At launch</strong> the agent can fetch any public web page, through its own code. <strong>During the trial</strong> it may not reach every host; see section 4.2, step 2.5.</td>
+<td>The web address given in a reference, when no other source matches it (section 4.2, step 2.5). The journal's code opens public web pages only, and passes on the page's title and whether it names the cited work.</td>
 </tr>
 </tbody>
 </table></div>
@@ -237,11 +237,47 @@
 <li><strong>arXiv ID given:</strong> look it up in Semantic Scholar (<code>arXiv:&lt;id&gt;</code>) or the arXiv API. If the ID resolves to a work with a different title in <strong>every</strong> version (step 3), record <code>doi_mismatch</code>: this status covers arXiv IDs as well as DOIs.</li>
 <li><strong>Title:</strong> use Semantic Scholar's title match (<code>/paper/search/match</code>) and Crossref's <code>query.bibliographic</code> search with the full reference text.</li>
 <li><strong>Still not found:</strong> try OpenReview, and for a conference paper, the proceedings site of the venue named in the reference.</li>
-<li><strong>Non-scholarly references</strong> (a code repository, model card, leaderboard, documentation, blog post): fetch the URL. Check that it resolves and that the page matches the title given. <strong>A redirect to another address is fine if the target page matches the title</strong>, for example when a site has moved to a new domain; record the new address. Many such pages change over time, so if the page is gone or changed, record the reference as <code>unverifiable_web</code> and say whether an archived copy exists. This alone is never a problem with the paper.
-   - <strong>During the trial</strong>, the agent may not be able to reach every host. If a page cannot be fetched for that reason, record it as <code>unverifiable_web</code> with the reason <code>host_not_reachable_in_trial</code>. It never puts the submission on hold. <strong>At launch</strong> the agent fetches any public web page (section 3), and this exception ends.</li>
+<li><strong>The reference's own link.</strong> If steps 1 to 4 give no match and the reference has a web address, open it, for <strong>every</strong> kind of reference: a report or working paper as well as a code repository, model card, documentation or blog post. The journal's code does this and gives you the result as <code>cited_link</code>:</li>
 </ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><code>cited_link</code></th>
+<th>A paper, report or other scholarly work</th>
+<th>A web page (repository, documentation, news, blog post)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>opened</code>, and the page shows the cited title and the first author or issuing organisation</td>
+<td><code>verified</code>. Name the page as the source.</td>
+<td><code>verified</code>. A page without a named author needs only the title.</td>
+</tr>
+<tr>
+<td><code>opened</code>, but the title differs or was not read (for example a PDF)</td>
+<td>Judge from the page title. If it is clearly another work, <code>not_found</code>. If you cannot tell, <code>unverifiable_web</code>.</td>
+<td>If it is plainly the page cited (for example the repository named in the reference), <code>verified</code>, with the difference in <code>notes</code>. Otherwise <code>unverifiable_web</code>.</td>
+</tr>
+<tr>
+<td><code>gone</code> (the page no longer exists)</td>
+<td><code>unverifiable_web</code>. Ask the author for a working link or a copy.</td>
+<td><code>unverifiable_web</code>, a note only</td>
+</tr>
+<tr>
+<td><code>not_opened</code> (blocked, or no answer)</td>
+<td><code>unverifiable_web</code>. Ask the author for a copy or another link, without suggesting that anything is wrong.</td>
+<td><code>unverifiable_web</code>, a note only</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>A reference whose own link could not be opened is never <code>not_found</code>.</strong> (The manager's decision) The journal has not looked at the place the author named.</li>
+<li>A redirect to another address is fine if the target page matches; record the new address.</li>
+<li><code>unverifiable_web</code> never puts the submission on hold and never counts toward the number of references that cannot be found.</li>
+</ul>
 <h4 id="step-3-decide-if-it-matches">Step 3: Decide if it matches</h4>
-<p><strong>Found by identifier.</strong> If a DOI or arXiv ID resolves to a record whose title and first author match the reference, it is a match <strong>whatever the year</strong>. Record any year difference as a discrepancy (status <code>verified_with_discrepancies</code>).</p>
+<p><strong>Found by identifier.</strong> If a DOI or arXiv ID resolves to a record whose title and first author match the reference, it is a match <strong>whatever the year</strong>. Record a year difference as a discrepancy (status <code>verified_with_discrepancies</code>), except as described next.</p>
+<p><strong>Online year and issue year.</strong> Many articles appear online one year and in a printed issue the next, and either year is a correct citation. If the reference gives the year of its volume or issue, or the online year, that is <strong>not</strong> a discrepancy. The Crossref results list both years in <code>years</code> when both are known. If only one is known and the other could explain a difference of one year, mention it in <code>notes</code> only.</p>
 <p><strong>arXiv versions.</strong> For an arXiv ID, compare the cited title with the title of <strong>every</strong> version (<code>&lt;id&gt;v1</code>, <code>&lt;id&gt;v2</code>, …): papers are often retitled. A match with any version is a match. A year that matches the date of any version is not a discrepancy.</p>
 <p><strong>Organisations as authors.</strong> If the reference names an organisation as author, compare the organisation instead of a surname, allowing for a committee, division or other part of it (for example "National Academies of Sciences, Engineering, and Medicine" and a committee of the Academies).</p>
 <p><strong>Found by title search.</strong> A record <strong>matches</strong> a reference when:</p>
@@ -278,11 +314,11 @@
 </tr>
 <tr>
 <td><code>not_found</code></td>
-<td>No source has a matching record. List every source and query you tried.</td>
+<td>No source has a matching record, and the reference gives no link, or its link opens a page that is clearly another work (step 2.5). List every source and query you tried.</td>
 </tr>
 <tr>
 <td><code>unverifiable_web</code></td>
-<td>A non-scholarly page that no longer resolves or no longer matches the reference</td>
+<td>The reference's own link could not be opened, is gone, or does not settle the matter (step 2.5)</td>
 </tr>
 <tr>
 <td><code>unparseable</code></td>
@@ -290,7 +326,7 @@
 </tr>
 <tr>
 <td><code>could_not_assess</code></td>
-<td>The lookups could not be made, for example because a service was unreachable. Give the reason. Never record an unreachable reference as <code>not_found</code>. (A web page the trial agent cannot reach is <code>unverifiable_web</code> instead; see step 2.5.)</td>
+<td>The lookups could not be made, for example because a service was unreachable. Give the reason. Never record an unreachable reference as <code>not_found</code>. (A link that could not be opened is <code>unverifiable_web</code> instead; see step 2.5.)</td>
 </tr>
 </tbody>
 </table></div>
@@ -391,7 +427,7 @@
 </tr>
 <tr>
 <td><code>return_for_fixes</code></td>
-<td><strong>Moderate</strong> problems the author can fix: <code>cited_but_copied</code> passages; <code>uncited_overlap</code> of less than a paragraph in the background or related-work sections; <code>own_prior_work</code> overlap that is uncited or covers results; 1 or 2 references that are <code>not_found</code> or <code>doi_mismatch</code> (ask the author for a link or a copy of each source); <code>unparseable</code> references; an undeclared resubmission or a public sign of review elsewhere that needs an explanation; an extended conference paper with too little new content</td>
+<td><strong>Moderate</strong> problems the author can fix: <code>cited_but_copied</code> passages; <code>uncited_overlap</code> of less than a paragraph in the background or related-work sections; <code>own_prior_work</code> overlap that is uncited or covers results; references that are <code>not_found</code> or <code>doi_mismatch</code>, <strong>however many</strong>, that the author has not yet been asked about (ask for a link, a copy, a correction or the removal of each one); <code>unparseable</code> references; an undeclared resubmission or a public sign of review elsewhere that needs an explanation; an extended conference paper with too little new content</td>
 <td>The author fixes the problems or explains within the response period (section 5.3); you run all the checks again</td>
 </tr>
 <tr>
@@ -401,7 +437,7 @@
 </tr>
 <tr>
 <td><code>recommend_desk_reject</code></td>
-<td><strong>Significant</strong> problems: <code>uncited_overlap</code> covering results, methods or more than one paragraph; 3 or more references that are <code>not_found</code> or <code>doi_mismatch</code>; redundant publication after the author's explanation under <code>ask_author</code> does not resolve it; <code>published_by_others</code>; near-identical papers from unrelated authors; the author's explanation after <code>return_for_fixes</code> or <code>ask_author</code> does not resolve the problem</td>
+<td><strong>Significant</strong> problems: <code>uncited_overlap</code> covering results, methods or more than one paragraph; 3 or more references that are still <code>not_found</code> or <code>doi_mismatch</code> <strong>after the author was asked</strong> and answered; redundant publication after the author's explanation under <code>ask_author</code> does not resolve it; <code>published_by_others</code>; near-identical papers from unrelated authors; the author's explanation after <code>return_for_fixes</code> or <code>ask_author</code> does not resolve the problem</td>
 <td>Send to the Decision Agent with the evidence. Set the <code>possible_misconduct</code> flag and escalate to the manager (section 5.1).</td>
 </tr>
 <tr>
@@ -416,9 +452,10 @@
 </tr>
 </tbody>
 </table></div>
-<p><strong>Draft values:</strong> the counts 1–2 and 3 are starting points, to be set during calibration.</p>
+<p><strong>Draft value:</strong> the count of 3 is a starting point, to be set during calibration.</p>
+<p><strong>References alone never lead straight to a rejection.</strong> (The manager's decision) Real reports and working papers are often missing from Crossref and Semantic Scholar. So a reference that cannot be found is first a question to the author, and it sets no flag. Only what is left after the author's answer can count as a sign of invented references.</p>
 <p>If the author's explanation is convincing, for example a scan of a hard-to-find source, a reference that really exists, or confirmation that a paper elsewhere was withdrawn, accept it and record why.</p>
-<p>Under the <a href="policy-ai-written-submissions.html">AI-written submissions policy</a>, section 6, fabricated references count as evidence of undisclosed AI use. Report the reference facts; the Decision Agent applies the policy.</p>
+<p>Under the <a href="policy-ai-written-submissions.html">AI-written submissions policy</a>, section 6, fabricated references count as evidence of undisclosed AI use. A reference is not treated as fabricated before the author has been asked about it. Report the reference facts; the Decision Agent applies the policy.</p>
 <p>You can say that you are unable to assess something, for example when a service is down, the report fails, or a source is behind a paywall. Mark that check <code>could_not_assess</code> and give the reason. <strong>Never</strong> let a <code>could_not_assess</code> lead to <code>pass</code>: the outcome is <code>on_hold</code> (section 5.2), or <code>ask_author</code> with the check recorded as unfinished (see below). If a check that did run found a significant problem, choose <code>recommend_desk_reject</code> instead; the missing check does not delay it.</p>
 <p><strong>A published version and an unfinished check.</strong> If you find an undeclared published version by the same authors while a required check is <code>could_not_assess</code>, the outcome is <code>ask_author</code>, not <code>on_hold</code>: the author can answer while the check waits. (The manager's decision) Then:</p>
 <ul>
@@ -489,7 +526,7 @@
 <pre><code class="language-json">{
   &quot;submission_id&quot;: &quot;&quot;,
   &quot;agent&quot;: &quot;integrity&quot;,
-  &quot;instructions_version&quot;: &quot;0.12&quot;,
+  &quot;instructions_version&quot;: &quot;0.15&quot;,
   &quot;model&quot;: &quot;&lt;model name and version&gt;&quot;,
   &quot;timestamp&quot;: &quot;&lt;ISO 8601&gt;&quot;,
   &quot;outcome&quot;: &quot;pass | return_for_fixes | ask_author | recommend_desk_reject | withdrawn_by_author | on_hold&quot;,
@@ -611,6 +648,9 @@
 </ul>
 <h2 id="changelog">Changelog</h2>
 <ul>
+<li><strong>0.15</strong> (2026-12-24): The online year and the issue year of an article are both correct and are no longer a discrepancy (section 4.2), from Pipeline test 2: two correct references were listed as errors that the authors would have had to settle.</li>
+<li><strong>0.14</strong> (2026-12-24): The manager's decisions after the Integrity step of a test submission. (1) The journal's code opens a reference's own link when no database has it (section 4.2, step 2.5). (2) A reference whose link could not be opened is never <code>not_found</code>. (3) References that cannot be found, however many, are first a question to the author; a rejection can be recommended only for those still not found after the answer (section 5). The reason: three real reports of one series were missing from every database. Two had links, and the agent treated one as an unread web page and the other as not found. With one more, the rules would have led to a recommended rejection and a misconduct flag against authors who had done nothing wrong.</li>
+<li><strong>0.13</strong> (2026-12-24): Administrative note. No rule changed.</li>
 <li><strong>0.12</strong> (2026-12-24): Changes from Pipeline test 1. The manager's decision: an undeclared published version by the same authors leads to <code>ask_author</code> even when a required check could not be completed, and the unfinished check is made again before any new outcome (section 5). Until now the rules allowed both <code>ask_author</code> and <code>on_hold</code>, and two runs on the same paper chose differently. Also: the journal's code now lists differences in names and years between a reference and its record, and each one must be dealt with (section 4.2), because one of the two runs missed a misspelled author name; and a failed lookup must be described exactly (section 5).</li>
 <li><strong>0.11</strong> (2026-12-22): On HTTP 429 the agent now uses exponential backoff (10 s, 20 s, 40 s, 80 s, …; draft values), up to 6 attempts, in place of waits that grew by 10 s each time (the manager's decision; section 3). The rule applies with or without credentials. Recorded that the Semantic Scholar API licence requires credit on the journal's website (section 3).</li>
 <li><strong>0.10</strong> (2026-12-17): For <code>published_by_others</code>, the Decision Agent makes no decision until the manager has seen the case, and if the manager does not confirm the finding the submission continues to a normal review-based decision (section 5.1). The manager's decision on Decision test 1, G1, recorded with Decision Agent v0.11.</li>
