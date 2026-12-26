@@ -32,7 +32,7 @@
   </div>
 </header>
 <main id="main">
-<div class="notice"><p><strong>Draft of the trial phase.</strong> Status: Draft, tested once. Version: 0.20. Not yet in force: it may change before the journal opens.</p><p>Published as written, except that references to the journal's internal test reports are shown as plain text (test reports and test materials are not published), and a few internal operational details are left out. <a href="../transparency.html">All documents</a></p></div><h1 id="decision-agent-instructions">Decision Agent: Instructions</h1>
+<div class="notice"><p><strong>Draft of the trial phase.</strong> Status: Draft, tested once. Version: 0.21. Not yet in force: it may change before the journal opens.</p><p>Published as written, except that references to the journal's internal test reports are shown as plain text (test reports and test materials are not published), and a few internal operational details are left out. <a href="../transparency.html">All documents</a></p></div><h1 id="decision-agent-instructions">Decision Agent: Instructions</h1>
 <div class="table-wrap"><table>
 <tbody>
 <tr>
@@ -41,7 +41,7 @@
 </tr>
 <tr>
 <td><strong>Version</strong></td>
-<td>0.20</td>
+<td>0.21</td>
 </tr>
 <tr>
 <td><strong>Department</strong></td>
@@ -454,7 +454,8 @@
 <li>interpret, summarise or soften the reviews;</li>
 <li>add your own comments on the paper;</li>
 <li>reveal reviewer identities, reviewers' institutions or held reviews;</li>
-<li>mention the internal flags.</li>
+<li>mention the internal flags;</li>
+<li>offer an appeal, unless the decision is a rejection or a withdrawn acceptance (section 9.1).</li>
 </ul>
 <h3 id="81-letters-that-do-not-resend-the-reports">8.1 Letters that do not resend the reports</h3>
 <ul>
@@ -734,7 +735,7 @@
 <pre><code class="language-json">{
   &quot;submission_id&quot;: &quot;&quot;,
   &quot;agent&quot;: &quot;decision&quot;,
-  &quot;instructions_version&quot;: &quot;0.20&quot;,
+  &quot;instructions_version&quot;: &quot;0.21&quot;,
   &quot;model&quot;: &quot;&lt;model name and version&gt;&quot;,
   &quot;timestamp&quot;: &quot;&lt;ISO 8601&gt;&quot;,
   &quot;stage&quot;: &quot;desk | review | final_round | reproduction_fix_round | post_acceptance&quot;,
@@ -774,6 +775,7 @@
 </ul>
 <h2 id="changelog">Changelog</h2>
 <ul>
+<li><strong>0.21</strong> (2026-12-26): The letter offers an appeal only for a rejection or a withdrawn acceptance (section 8). In stage 1, one letter with a major revision offered an appeal that the rules do not allow. No rule changed.</li>
 <li><strong>0.20</strong> (2026-12-24): The code adds to the acceptance letter what the agent left out: errors of the AI review, and what follows from the open matters (section 10.4). In Pipeline test 3, the letter left out error M3 and did not say that the acceptance is withdrawn if the paper was already published.</li>
 <li><strong>0.19</strong> (2026-12-24): Clarified that an open matter never holds the decision (section 10.4). In a test, both reviewers recommended acceptance, but the agent held the decision because of an undeclared published version and recorded <code>no_rule_applies</code>. No rule changed.</li>
 <li><strong>0.18</strong> (2026-12-24): Two decisions by the manager on open matters after acceptance (section 10.4). (1) <strong>If the paper turns out to be already published, the acceptance is withdrawn and the authors are told</strong>; new <code>rule_applied</code> value <code>acceptance_withdrawn</code>, and the contents of the letter. (2) <strong>The authors have 10 days to answer</strong> on the open matters (new value <code>D12</code>). Applied from existing rules: without an answer the submission is withdrawn by the authors, as before the decision; the same paper cannot be submitted again after a withdrawn acceptance; a withdrawn acceptance can be appealed like any rejection. The two open questions are replaced by narrower ones.</li>
