@@ -32,7 +32,7 @@
   </div>
 </header>
 <main id="main">
-<div class="notice"><p><strong>Draft of the trial phase.</strong> Status: Draft, tested once. Version: 0.21. Not yet in force: it may change before the journal opens.</p><p>Published as written, except that references to the journal's internal test reports are shown as plain text (test reports and test materials are not published), and a few internal operational details are left out. <a href="../transparency.html">All documents</a></p></div><h1 id="decision-agent-instructions">Decision Agent: Instructions</h1>
+<div class="notice"><p><strong>Draft of the trial phase.</strong> Status: Draft, tested once. Version: 0.22. Not yet in force: it may change before the journal opens.</p><p>Published as written, except that references to the journal's internal test reports are shown as plain text (test reports and test materials are not published), and a few internal operational details are left out. <a href="../transparency.html">All documents</a></p></div><h1 id="decision-agent-instructions">Decision Agent: Instructions</h1>
 <div class="table-wrap"><table>
 <tbody>
 <tr>
@@ -41,7 +41,7 @@
 </tr>
 <tr>
 <td><strong>Version</strong></td>
-<td>0.21</td>
+<td>0.22</td>
 </tr>
 <tr>
 <td><strong>Department</strong></td>
@@ -500,7 +500,7 @@
 </table></div>
 <p>A withdrawal after a missed revision deadline (section 7), or because no answer came on the open matters (section 10.4), is not a rejection: the authors may submit again.</p>
 <h3 id="83-notice-that-a-third-reviewer-was-requested">8.3 Notice that a third reviewer was requested</h3>
-<p>When you request a third reviewer (section 4.2), send the authors a short notice through OJS: a third reviewer has been requested, so the decision will take longer. It contains <strong>no decision and no reviews</strong>, and does not say that the reviews disagree.</p>
+<p>When you request a third reviewer (section 4.2), send the authors a short notice through OJS: a third reviewer has been requested, so the decision will take longer. It contains <strong>no decision and no reviews</strong>, and does not say that the reviews disagree. The journal's code writes this notice from a fixed text; your own letter for this case is not sent.</p>
 <h2 id="9-escalations-to-the-manager">9. Escalations to the manager</h2>
 <p>You escalate <strong>only</strong> the cases below. Everything else is decided automatically. For these two, escalating does not delay or change the decision: you decide first, then escalate. <strong>The one exception</strong> is a <code>published_by_others</code> case that the manager has not yet seen: there you make no decision and hold the submission (section 6), and add the hold to the existing case.</p>
 <div class="table-wrap"><table>
@@ -735,7 +735,7 @@
 <pre><code class="language-json">{
   &quot;submission_id&quot;: &quot;&quot;,
   &quot;agent&quot;: &quot;decision&quot;,
-  &quot;instructions_version&quot;: &quot;0.21&quot;,
+  &quot;instructions_version&quot;: &quot;0.22&quot;,
   &quot;model&quot;: &quot;&lt;model name and version&gt;&quot;,
   &quot;timestamp&quot;: &quot;&lt;ISO 8601&gt;&quot;,
   &quot;stage&quot;: &quot;desk | review | final_round | reproduction_fix_round | post_acceptance&quot;,
@@ -775,6 +775,7 @@
 </ul>
 <h2 id="changelog">Changelog</h2>
 <ul>
+<li><strong>0.22</strong> (2026-12-26): The code writes the notice that a third reviewer was requested (section 8.3). In stage 1, the agent's letter told the authors what both reviewers had recommended, before any decision. No rule changed.</li>
 <li><strong>0.21</strong> (2026-12-26): The letter offers an appeal only for a rejection or a withdrawn acceptance (section 8). In stage 1, one letter with a major revision offered an appeal that the rules do not allow. No rule changed.</li>
 <li><strong>0.20</strong> (2026-12-24): The code adds to the acceptance letter what the agent left out: errors of the AI review, and what follows from the open matters (section 10.4). In Pipeline test 3, the letter left out error M3 and did not say that the acceptance is withdrawn if the paper was already published.</li>
 <li><strong>0.19</strong> (2026-12-24): Clarified that an open matter never holds the decision (section 10.4). In a test, both reviewers recommended acceptance, but the agent held the decision because of an undeclared published version and recorded <code>no_rule_applies</code>. No rule changed.</li>
