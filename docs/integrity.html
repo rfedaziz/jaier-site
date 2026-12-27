@@ -32,7 +32,7 @@
   </div>
 </header>
 <main id="main">
-<div class="notice"><p><strong>Draft of the trial phase.</strong> Status: Draft, tested twice. Version: 0.21. Not yet in force: it may change before the journal opens.</p><p>Published as written, except that references to the journal's internal test reports are shown as plain text (test reports and test materials are not published), and a few internal operational details are left out. <a href="../transparency.html">All documents</a></p></div><h1 id="integrity-agent-instructions">Integrity Agent: Instructions</h1>
+<div class="notice"><p><strong>Draft of the trial phase.</strong> Status: Draft, tested twice. Version: 0.22. Not yet in force: it may change before the journal opens.</p><p>Published as written, except that references to the journal's internal test reports are shown as plain text (test reports and test materials are not published), and a few internal operational details are left out. <a href="../transparency.html">All documents</a></p></div><h1 id="integrity-agent-instructions">Integrity Agent: Instructions</h1>
 <div class="table-wrap"><table>
 <tbody>
 <tr>
@@ -41,7 +41,7 @@
 </tr>
 <tr>
 <td><strong>Version</strong></td>
-<td>0.21</td>
+<td>0.22</td>
 </tr>
 <tr>
 <td><strong>Department</strong></td>
@@ -355,7 +355,7 @@
 </tr>
 <tr>
 <td>A paper this journal previously rejected, resubmitted and <strong>declared</strong> in the cover letter</td>
-<td>Allowed. Note it, along with the earlier decision. The Decision Agent can see the earlier reviews.</td>
+<td>Allowed if the earlier rejection letter allows a new submission (Decision Agent instructions, section 8.2). Note it, along with the earlier decision. The Decision Agent can see the earlier reviews. If the letter does not allow it, recommend desk rejection.</td>
 </tr>
 <tr>
 <td>A previously rejected paper resubmitted <strong>without declaring it</strong></td>
@@ -528,7 +528,7 @@
 <pre><code class="language-json">{
   &quot;submission_id&quot;: &quot;&quot;,
   &quot;agent&quot;: &quot;integrity&quot;,
-  &quot;instructions_version&quot;: &quot;0.21&quot;,
+  &quot;instructions_version&quot;: &quot;0.22&quot;,
   &quot;model&quot;: &quot;&lt;model name and version&gt;&quot;,
   &quot;timestamp&quot;: &quot;&lt;ISO 8601&gt;&quot;,
   &quot;outcome&quot;: &quot;pass | return_for_fixes | ask_author | recommend_desk_reject | withdrawn_by_author | on_hold&quot;,
@@ -631,7 +631,7 @@
 <pre><code class="language-json">{
   &quot;submission_id&quot;: &quot;&quot;,
   &quot;agent&quot;: &quot;integrity&quot;,
-  &quot;instructions_version&quot;: &quot;0.21&quot;,
+  &quot;instructions_version&quot;: &quot;0.22&quot;,
   &quot;model&quot;: &quot;&lt;model name and version&gt;&quot;,
   &quot;timestamp&quot;: &quot;&lt;ISO 8601&gt;&quot;,
   &quot;corrected_references&quot;: [ { &quot;reference&quot;: 26, &quot;result&quot;: &quot;correct | not_correct | could_not_assess&quot;, &quot;evidence&quot;: &quot;&quot; } ]
@@ -673,7 +673,7 @@
 <pre><code class="language-json">{
   &quot;submission_id&quot;: &quot;&quot;,
   &quot;agent&quot;: &quot;integrity&quot;,
-  &quot;instructions_version&quot;: &quot;0.21&quot;,
+  &quot;instructions_version&quot;: &quot;0.22&quot;,
   &quot;model&quot;: &quot;&lt;model name and version&gt;&quot;,
   &quot;timestamp&quot;: &quot;&lt;ISO 8601&gt;&quot;,
   &quot;rechecked_matters&quot;: [ { &quot;id&quot;: &quot;OM1&quot;, &quot;result&quot;: &quot;settled | open | not_acceptable&quot;, &quot;ground&quot;: &quot;already_published | other | null&quot;, &quot;reason&quot;: &quot;&quot; } ]
@@ -710,6 +710,7 @@
 </ul>
 <h2 id="changelog">Changelog</h2>
 <ul>
+<li><strong>0.22</strong> (2026-12-26): A declared new submission of a rejected paper is allowed only if the rejection letter allows it (section 4.3.1), in line with the Decision Agent instructions, section 8.2.</li>
 <li><strong>0.21</strong> (2026-12-24): In the trial, the missing OJS archive does not hold a submission (section 3). In stage 1, the same situation led to <code>on_hold</code> for one paper and to <code>pass</code> for another, because the rules named only the missing Similarity Check.</li>
 <li><strong>0.20</strong> (2026-12-24): Clean references are listed by number only, in the new field <code>verified</code>; only the others get an entry (section 6.1). Clean references also share one short list in the lookup results (section 4.2). With one entry for each reference, 32 references took up to 29,000 of the 32,000 output tokens, so a paper with 40 or more would have been cut off. No rule for judging a reference changed.</li>
 <li><strong>0.19</strong> (2026-12-24): The <code>reason</code> for <code>already_published</code> is written for the authors, because the letter quotes it (section 6.5). In Pipeline test 3, it named an internal section and the lookup results.</li>

@@ -32,7 +32,7 @@
   </div>
 </header>
 <main id="main">
-<div class="notice"><p><strong>Draft of the trial phase.</strong> Status: Draft, tested once. Version: 0.22. Not yet in force: it may change before the journal opens.</p><p>Published as written, except that references to the journal's internal test reports are shown as plain text (test reports and test materials are not published), and a few internal operational details are left out. <a href="../transparency.html">All documents</a></p></div><h1 id="decision-agent-instructions">Decision Agent: Instructions</h1>
+<div class="notice"><p><strong>Draft of the trial phase.</strong> Status: Draft, tested once. Version: 0.23. Not yet in force: it may change before the journal opens.</p><p>Published as written, except that references to the journal's internal test reports are shown as plain text (test reports and test materials are not published), and a few internal operational details are left out. <a href="../transparency.html">All documents</a></p></div><h1 id="decision-agent-instructions">Decision Agent: Instructions</h1>
 <div class="table-wrap"><table>
 <tbody>
 <tr>
@@ -41,7 +41,7 @@
 </tr>
 <tr>
 <td><strong>Version</strong></td>
-<td>0.22</td>
+<td>0.23</td>
 </tr>
 <tr>
 <td><strong>Department</strong></td>
@@ -496,8 +496,13 @@
 <td>Rejection in the final round (section 7)</td>
 <td><strong>Not possible</strong></td>
 </tr>
+<tr>
+<td>Rejection because of the reviews, before the final round (round 0 or 1)</td>
+<td><strong>Possible only after every comment of the reviewers has been dealt with</strong> (the manager's decision). The paper must be changed for each comment. The authors attach the reviews, and a list that says for each comment what was changed and where.</td>
+</tr>
 </tbody>
 </table></div>
+<p><strong>The last case.</strong> Say in the letter that a new submission without the reviews and the complete list is returned (Intake Agent instructions, section 3.3), and that the earlier submission must be declared in the cover letter. The new submission is reviewed from the start, and its reviewers see the earlier reviews and the list.</p>
 <p>A withdrawal after a missed revision deadline (section 7), or because no answer came on the open matters (section 10.4), is not a rejection: the authors may submit again.</p>
 <h3 id="83-notice-that-a-third-reviewer-was-requested">8.3 Notice that a third reviewer was requested</h3>
 <p>When you request a third reviewer (section 4.2), send the authors a short notice through OJS: a third reviewer has been requested, so the decision will take longer. It contains <strong>no decision and no reviews</strong>, and does not say that the reviews disagree. The journal's code writes this notice from a fixed text; your own letter for this case is not sent.</p>
@@ -735,7 +740,7 @@
 <pre><code class="language-json">{
   &quot;submission_id&quot;: &quot;&quot;,
   &quot;agent&quot;: &quot;decision&quot;,
-  &quot;instructions_version&quot;: &quot;0.22&quot;,
+  &quot;instructions_version&quot;: &quot;0.23&quot;,
   &quot;model&quot;: &quot;&lt;model name and version&gt;&quot;,
   &quot;timestamp&quot;: &quot;&lt;ISO 8601&gt;&quot;,
   &quot;stage&quot;: &quot;desk | review | final_round | reproduction_fix_round | post_acceptance&quot;,
@@ -771,10 +776,11 @@
 <li><strong>Other matters that are <code>not_acceptable</code> after acceptance</strong>, for example code that can never be shared. The paper is held and the manager is informed (section 10.4). Should the acceptance then be withdrawn as well?</li>
 <li><strong>Incomplete answers on the open matters.</strong> How many times may the authors answer, and do they get <code>D12</code> days again each time?</li>
 <li><strong>No response at all.</strong> The paper waits without an end date (section 10.1). Should the acceptance lapse after some time?</li>
-<li><strong>New submission after a review-based rejection before the final round</strong> (a reject outcome in round 0 or 1): is a new submission of the same work possible? Section 8.2 does not yet cover it.</li>
+<li><strong>A reviewer's comment that is wrong.</strong> After a rejection because of the reviews, the paper must be changed for every comment before a new submission (section 8.2). What may the authors do if a comment is mistaken, apart from an appeal within <code>D7</code> days?</li>
 </ul>
 <h2 id="changelog">Changelog</h2>
 <ul>
+<li><strong>0.23</strong> (2026-12-26): The manager's decision: after a rejection because of the reviews, before the final round, a new submission is possible only when the authors have dealt with every comment of the reviewers, and the reviews and the list of changes are attached (section 8.2). This closes the open question; a narrower one takes its place.</li>
 <li><strong>0.22</strong> (2026-12-26): The code writes the notice that a third reviewer was requested (section 8.3). In stage 1, the agent's letter told the authors what both reviewers had recommended, before any decision. No rule changed.</li>
 <li><strong>0.21</strong> (2026-12-26): The letter offers an appeal only for a rejection or a withdrawn acceptance (section 8). In stage 1, one letter with a major revision offered an appeal that the rules do not allow. No rule changed.</li>
 <li><strong>0.20</strong> (2026-12-24): The code adds to the acceptance letter what the agent left out: errors of the AI review, and what follows from the open matters (section 10.4). In Pipeline test 3, the letter left out error M3 and did not say that the acceptance is withdrawn if the paper was already published.</li>
