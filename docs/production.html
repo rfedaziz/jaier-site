@@ -32,7 +32,7 @@
   </div>
 </header>
 <main id="main">
-<div class="notice"><p><strong>Draft of the trial phase.</strong> Status: Draft, tested once. Version: 0.13. Not yet in force: it may change before the journal opens.</p><p>Published as written, except that references to the journal's internal test reports are shown as plain text (test reports and test materials are not published), and a few internal operational details are left out. <a href="../transparency.html">All documents</a></p></div><h1 id="production-agent-instructions">Production Agent: Instructions</h1>
+<div class="notice"><p><strong>Draft of the trial phase.</strong> Status: Draft, tested once. Version: 0.14. Not yet in force: it may change before the journal opens.</p><p>Published as written, except that references to the journal's internal test reports are shown as plain text (test reports and test materials are not published), and a few internal operational details are left out. <a href="../transparency.html">All documents</a></p></div><h1 id="production-agent-instructions">Production Agent: Instructions</h1>
 <div class="table-wrap"><table>
 <tbody>
 <tr>
@@ -41,7 +41,7 @@
 </tr>
 <tr>
 <td><strong>Version</strong></td>
-<td>0.13</td>
+<td>0.14</td>
 </tr>
 <tr>
 <td><strong>Department</strong></td>
@@ -235,7 +235,7 @@
 </ul>
 <p><strong>Citations.</strong> The template prints numbered citations. They become numbers when the article is typeset from its <code>.bib</code> file. If you copyedit a text with author-year citations, leave them as they are: this is not a question for the authors or the manager.</p>
 <p><strong>Text removed for review.</strong> The accepted version may contain markers such as "[link removed for review]", and anonymised copies of links. In the final article each one is replaced with what the authors give in the final files (for code and data, with the archive DOI, section 6). If the final files do not give it, add an <strong>author query for each place</strong>. Never publish an article with such a marker in it.</p>
-<p><strong>The "reproduction limited" note.</strong> Say only that the journal could not reproduce the results, and why, and point to the report. Do not add anything that could be read as a check of the numbers, such as "no error was found".</p>
+<p><strong>The "reproduction limited" note.</strong> Say only which results the journal could not rerun, and why, and point to the report. If the numbers of a large experiment were recomputed from the authors' saved outputs, say that, and say that the experiment itself was not rerun. Do not add anything that could be read as a check of the numbers, such as "no error was found".</p>
 <p><strong>Logo and publication details.</strong> The published article carries the journal's logo on its first page, with the dates, article number, DOI, ISSN and licence under the authors. The template prints them from the commands in section 4 of the templates README. Never fill in a value that does not exist: during the trial there is no DOI and no ISSN, so leave those commands out. Never put the logo on a manuscript that has not been accepted.</p>
 <h3 id="52-what-you-may-never-change">5.2 What you may never change</h3>
 <ul>
@@ -418,7 +418,7 @@
 <pre><code class="language-json">{
   &quot;submission_id&quot;: &quot;&quot;,
   &quot;agent&quot;: &quot;production&quot;,
-  &quot;instructions_version&quot;: &quot;0.13&quot;,
+  &quot;instructions_version&quot;: &quot;0.14&quot;,
   &quot;model&quot;: &quot;&lt;model name and version&gt;&quot;,
   &quot;doi&quot;: &quot;&quot;,
   &quot;license&quot;: &quot;CC-BY-4.0&quot;,
@@ -455,6 +455,7 @@
 </ul>
 <h2 id="changelog">Changelog</h2>
 <ul>
+<li><strong>0.14</strong> (2026-12-27): The "reproduction limited" note also covers experiments that are too large to rerun (section 5; the manager's decision, Reproduction Agent v0.2).</li>
 <li><strong>0.13</strong> (2026-12-24): From pipeline test 2: the code's list of edits is the one the authors get, because the agent again listed 3 changes and had made more; quotation marks and apostrophes are left as they are (section 5.3).</li>
 <li><strong>0.12</strong> (2026-12-24): The manager's decision: <strong>no paper is published with a known error</strong>, whoever found it. An error found at any point before publication goes to the Decision Agent and stops publication (section 4.2). A mistyped value that the Reproduction Agent does not confirm no longer simply stays as accepted: it is settled first (section 7).</li>
 <li><strong>0.11</strong> (2026-12-24): Changes from Pipeline test 1. The manager's decision: no publication without the authors' answer to every major issue in the AI review (sections 3 and 7). Also: every edit is listed, including spacing and capital letters, and the journal's code makes its own list (section 5.3), because the agent reported 2 changes and had made more; markers left from the anonymised version must be replaced or queried (section 5.1), because the text "removed for review" stayed in three places without a query; author-year citations are left for typesetting (section 5.1); and the "reproduction limited" note says nothing that could be read as a check of the numbers (section 5.1).</li>
