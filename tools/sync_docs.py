@@ -254,7 +254,7 @@ def main(repo):
 {table("launch")}
 
 <h2>Agents being built</h2>
-<p>These agents are not yet drafted. Their pages record their role and the decisions already taken about them.</p>
+<p>These agents do not work yet. The Reproduction Agent has a first draft of its instructions. The other pages record each agent's role and the decisions already taken about it.</p>
 {table("later")}
 
 <h2>Policies</h2>

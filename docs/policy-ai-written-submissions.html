@@ -32,7 +32,7 @@
   </div>
 </header>
 <main id="main">
-<div class="notice"><p><strong>Draft of the trial phase.</strong> Status: Draft. Version: 0.5. Not yet in force: it may change before the journal opens.</p><p>Published as written, except that references to the journal's internal test reports are shown as plain text (test reports and test materials are not published), and a few internal operational details are left out. <a href="../transparency.html">All documents</a></p></div><h1 id="policy-ai-written-submissions">Policy: AI-Written Submissions</h1>
+<div class="notice"><p><strong>Draft of the trial phase.</strong> Status: Draft. Version: 0.6. Not yet in force: it may change before the journal opens.</p><p>Published as written, except that references to the journal's internal test reports are shown as plain text (test reports and test materials are not published), and a few internal operational details are left out. <a href="../transparency.html">All documents</a></p></div><h1 id="policy-ai-written-submissions">Policy: AI-Written Submissions</h1>
 <p><em>Journal of AI Evaluation and Reproducibility (JAIER)</em></p>
 <div class="table-wrap"><table>
 <tbody>
@@ -42,7 +42,7 @@
 </tr>
 <tr>
 <td><strong>Version</strong></td>
-<td>0.5</td>
+<td>0.6</td>
 </tr>
 <tr>
 <td><strong>Applies to</strong></td>
@@ -96,13 +96,14 @@
 <p><strong>Every</strong> submission is reproduced, not only AI-written ones, except a submission with no code or data (for example article type 7, systematic review of evaluation methods), which gets the result <code>not_applicable</code>. Commercial software (for example Stata or MATLAB) is allowed in the environment; if reproduction cannot run because it is not available, the result is <code>limited</code> and, if accepted, the paper is published with the label "reproduction limited". For submissions that are not AI-written, a failed reproduction does not stop peer review; it limits the decision to at most major revision, with one chance to fix it (see the <a href="decision.html">Decision Agent instructions</a>, section 5.1). AI-written submissions follow the stricter rule in this section, where reproduction is checked <strong>before</strong> peer review.</p>
 <ul>
 <li><strong>Main results</strong> are the numbers that the abstract and conclusions rely on. The authors identify them in the README; if they do not, the Reproduction Agent takes them from the abstract.</li>
-<li><strong>Tolerance:</strong> the authors state the expected variation and how they measured it (for example, the standard deviation over N seeds). A reproduced result passes if it falls within that range. If the authors state no tolerance, the default applies: <em>[TBD]</em>.</li>
+<li><strong>Tolerance:</strong> the authors state the expected variation and how they measured it (for example, the standard deviation over N seeds). A reproduced result passes if it falls within that range. If the authors state no tolerance, the default applies (draft value): 2 percentage points for percentages and scores, 5% for other numbers. A calculation that always gives the same number must match exactly. In every case, the paper's claim must still hold with the reproduced numbers.</li>
 <li><strong>Results that depend on closed models</strong> are reproduced in two steps:
   1. All reported metrics are recomputed from the logs provided. They must match exactly.
   2. The tasks are rerun live, under the computing limit below: in full if they fit within it, otherwise on a stated subset. The reproduction report says which. The live rerun checks that the logs are consistent with the live models; it is not a pass/fail condition on its own, because closed models change over time.</li>
 <li><strong>Computing limit:</strong> reproduction runs within a fixed limit of computing time per submission, stated in GPU hours and CPU hours. The exact computing limits will be published before the journal opens for submissions.</li>
 <li>Experiments that fit within the limit are rerun <strong>in full</strong>.</li>
 <li>Larger experiments are rerun on a <strong>stated subset</strong>: the authors provide a reduced configuration (for example fewer tasks, seeds or training steps) that still reproduces the main results.</li>
+<li>If there is no reduced configuration, the authors provide the <strong>saved outputs</strong> of the experiment, and the numbers are recomputed from them. The result is then <code>limited</code>, because the experiment itself was not rerun.</li>
 <li>The reproduction report says which experiments were rerun in full and which on a subset, and what the subset was.</li>
 </ul>
 <h3 id="outcomes">Outcomes</h3>
@@ -132,7 +133,7 @@
 </tr>
 <tr>
 <td><strong>Limited</strong></td>
-<td>Reproduction could not run because commercial software was not available</td>
+<td>At least one main result could not be rerun, because commercial software was not available or the experiment is too large</td>
 <td>Not yet decided for AI-written submissions (section 7). The submission is held until the manager decides.</td>
 </tr>
 <tr>
@@ -154,12 +155,13 @@
 <h2 id="7-open-questions-for-this-draft">7. Open questions for this draft</h2>
 <ul>
 <li><strong>Effective date.</strong> Reproduction runs on the Reproduction Agent, which is built in Phase 3 (month 3). Until then this policy cannot be fully enforced. Options: (a) accept no AI-written submissions until the Reproduction Agent exists; (b) accept them, but hold them after review until reproduction is available; (c) launch only after month 3, in which case the problem does not arise, since the plan already places launch after the pilot.</li>
-<li>The value of the default tolerance, and the computing limits in GPU hours and CPU hours (to be published before the journal opens for submissions).</li>
+<li>The computing limits in GPU hours and CPU hours (to be published before the journal opens for submissions).</li>
 <li>Should the full logs of an autonomous research agent's run be required, rather than only encouraged?</li>
-<li><strong>AI-written submissions that cannot be reproduced in the usual way.</strong> This policy depends on reproduction, which is not possible for (a) a type 7 systematic review, which has no code, and (b) work that needs commercial software the Reproduction Agent does not have (<code>limited</code>). Options include: (a) not accepting AI-written submissions in these cases; (b) accepting them with a substitute check, such as a full reference verification by the Integrity Agent for type 7 and logs of the commercial-software runs for <code>limited</code>; (c) treating them like other submissions. Until decided, such submissions are held before review.</li>
+<li><strong>AI-written submissions that cannot be reproduced in the usual way.</strong> This policy depends on reproduction, which is not possible for (a) a type 7 systematic review, which has no code, and (b) work with the result <code>limited</code>: it needs commercial software the Reproduction Agent does not have, or an experiment is too large to rerun. Options include: (a) not accepting AI-written submissions in these cases; (b) accepting them with a substitute check, such as a full reference verification by the Integrity Agent for type 7 and logs of the commercial-software runs for <code>limited</code>; (c) treating them like other submissions. Until decided, such submissions are held before review.</li>
 </ul>
 <h2 id="changelog">Changelog</h2>
 <ul>
+<li><strong>0.6</strong> (2026-12-27): The manager's decisions on the Reproduction Agent: the default tolerance is set as a draft value, and an experiment that is too large to rerun is checked from the authors' saved outputs, with the result <code>limited</code> (section 5).</li>
 <li>
 <p><strong>0.5</strong> (2026-12-18): The computing limit for reproduction is a condition for authors, stated only as computing time (GPU hours and CPU hours), with no reference to money; it replaces the earlier "compute budget". Live reruns and larger experiments now follow a stated rule: experiments that fit within the limit are rerun in full, larger ones on a stated subset, and the reproduction report says which; this also applies to the live rerun of results that depend on closed models. The exact limits will be published before the journal opens for submissions. The manager's decision, made while preparing the public website.</p>
 </li>
