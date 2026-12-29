@@ -32,7 +32,7 @@
   </div>
 </header>
 <main id="main">
-<div class="notice"><p><strong>Draft of the trial phase.</strong> Status: Draft. Version: 0.6. Not yet in force: it may change before the journal opens.</p><p>Published as written, except that references to the journal's internal test reports are shown as plain text (test reports and test materials are not published), and a few internal operational details are left out. <a href="../transparency.html">All documents</a></p></div><h1 id="policy-ai-written-submissions">Policy: AI-Written Submissions</h1>
+<div class="notice"><p><strong>Draft of the trial phase.</strong> Status: Draft. Version: 0.7. Not yet in force: it may change before the journal opens.</p><p>Published as written, except that references to the journal's internal test reports are shown as plain text (test reports and test materials are not published), and a few internal operational details are left out. <a href="../transparency.html">All documents</a></p></div><h1 id="policy-ai-written-submissions">Policy: AI-Written Submissions</h1>
 <p><em>Journal of AI Evaluation and Reproducibility (JAIER)</em></p>
 <div class="table-wrap"><table>
 <tbody>
@@ -42,7 +42,7 @@
 </tr>
 <tr>
 <td><strong>Version</strong></td>
-<td>0.6</td>
+<td>0.7</td>
 </tr>
 <tr>
 <td><strong>Applies to</strong></td>
@@ -103,7 +103,7 @@
 <li><strong>Computing limit:</strong> reproduction runs within a fixed limit of computing time per submission, stated in GPU hours and CPU hours. The exact computing limits will be published before the journal opens for submissions.</li>
 <li>Experiments that fit within the limit are rerun <strong>in full</strong>.</li>
 <li>Larger experiments are rerun on a <strong>stated subset</strong>: the authors provide a reduced configuration (for example fewer tasks, seeds or training steps) that still reproduces the main results.</li>
-<li>If there is no reduced configuration, the authors provide the <strong>saved outputs</strong> of the experiment, and the numbers are recomputed from them. The result is then <code>limited</code>, because the experiment itself was not rerun.</li>
+<li>If there is no reduced configuration, the authors provide the <strong>saved outputs</strong> of the experiment, and the numbers are recomputed from them. The result is then <code>limited</code>, because the experiment itself was not rerun. The code that produced the outputs is still required.</li>
 <li>The reproduction report says which experiments were rerun in full and which on a subset, and what the subset was.</li>
 </ul>
 <h3 id="outcomes">Outcomes</h3>
@@ -161,6 +161,7 @@
 </ul>
 <h2 id="changelog">Changelog</h2>
 <ul>
+<li><strong>0.7</strong> (2026-12-29): Saved outputs do not replace the code that produced them (section 5; the manager's decision).</li>
 <li><strong>0.6</strong> (2026-12-27): The manager's decisions on the Reproduction Agent: the default tolerance is set as a draft value, and an experiment that is too large to rerun is checked from the authors' saved outputs, with the result <code>limited</code> (section 5).</li>
 <li>
 <p><strong>0.5</strong> (2026-12-18): The computing limit for reproduction is a condition for authors, stated only as computing time (GPU hours and CPU hours), with no reference to money; it replaces the earlier "compute budget". Live reruns and larger experiments now follow a stated rule: experiments that fit within the limit are rerun in full, larger ones on a stated subset, and the reproduction report says which; this also applies to the live rerun of results that depend on closed models. The exact limits will be published before the journal opens for submissions. The manager's decision, made while preparing the public website.</p>
