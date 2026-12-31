@@ -32,7 +32,7 @@
   </div>
 </header>
 <main id="main">
-<div class="notice"><p><strong>Draft of the trial phase.</strong> Status: Draft, tested once. Version: 0.3. Not yet in force: it may change before the journal opens.</p><p>Published as written, except that references to the journal's internal test reports are shown as plain text (test reports and test materials are not published), and a few internal operational details are left out. <a href="../transparency.html">All documents</a></p></div><h1 id="reproduction-agent-instructions">Reproduction Agent: Instructions</h1>
+<div class="notice"><p><strong>Draft of the trial phase.</strong> Status: Draft, tested once. Version: 0.4. Not yet in force: it may change before the journal opens.</p><p>Published as written, except that references to the journal's internal test reports are shown as plain text (test reports and test materials are not published), and a few internal operational details are left out. <a href="../transparency.html">All documents</a></p></div><h1 id="reproduction-agent-instructions">Reproduction Agent: Instructions</h1>
 <div class="table-wrap"><table>
 <tbody>
 <tr>
@@ -41,7 +41,7 @@
 </tr>
 <tr>
 <td><strong>Version</strong></td>
-<td>0.3</td>
+<td>0.4</td>
 </tr>
 <tr>
 <td><strong>Department</strong></td>
@@ -284,6 +284,7 @@
 <li><strong>Run.</strong> Use the authors' seeds. If a result varies between runs, run it <code>D5</code> times if that fits within <code>D1</code>, otherwise as often as fits, and compare the mean. A script that itself averages several splits or seeds counts as <strong>one</strong> run. <strong>Report every run.</strong> Never repeat a run because its result did not match.</li>
 </ol>
 <p><strong>Results from closed models.</strong> The metrics are recomputed from the logs and must match exactly (AI-written submissions policy, section 5). The live rerun on the models themselves needs a network connection and access to the models, so it is <strong>not done during the trial</strong>. Say so in the report. How it will work is open (section 13).</p>
+<p><strong>Saved outputs never replace the code</strong> (the manager's decision, for the sake of integrity). The archive must contain the code that produced them, also when the experiment is too large to rerun or uses a closed model. Read that code, and check that it fits the paper and the outputs. If it is missing, ask for it (section 6.3). If it does not come, every main result that rests on those outputs is <code>did_not_run</code>, even if the number can be recomputed from them. Ratings by people, and data collected elsewhere, are data, not outputs.</p>
 <p><strong>Say what <code>from_outputs</code> shows.</strong> It shows that the reported number follows from the saved outputs. It does <strong>not</strong> show that the experiment would give the same outputs again. The report must say this for every result checked this way.</p>
 <h3 id="62-technical-repairs">6.2 Technical repairs</h3>
 <p>You may repair what stops the code from running, but never what it calculates.</p>
@@ -376,7 +377,7 @@
 </tr>
 <tr>
 <td><code>did_not_run</code></td>
-<td>The command failed, a needed file is missing, or the script does not produce the number</td>
+<td>The command failed, a needed file is missing, the code that produced the saved outputs is missing (section 6.1), or the script does not produce the number</td>
 </tr>
 <tr>
 <td><code>not_checked_software</code></td>
@@ -492,7 +493,7 @@
   &quot;submission_id&quot;: &quot;&quot;,
   &quot;manuscript_version&quot;: 1,
   &quot;agent&quot;: &quot;reproduction&quot;,
-  &quot;instructions_version&quot;: &quot;0.3&quot;,
+  &quot;instructions_version&quot;: &quot;0.4&quot;,
   &quot;model&quot;: &quot;&lt;model name and version&gt;&quot;,
   &quot;timestamp&quot;: &quot;&lt;ISO 8601&gt;&quot;,
   &quot;result&quot;: &quot;pass | partial | fail | limited | not_applicable | null&quot;,
@@ -550,7 +551,7 @@
 <pre><code class="language-json">{
   &quot;submission_id&quot;: &quot;&quot;,
   &quot;agent&quot;: &quot;reproduction&quot;,
-  &quot;instructions_version&quot;: &quot;0.3&quot;,
+  &quot;instructions_version&quot;: &quot;0.4&quot;,
   &quot;model&quot;: &quot;&lt;model name and version&gt;&quot;,
   &quot;timestamp&quot;: &quot;&lt;ISO 8601&gt;&quot;,
   &quot;check&quot;: &quot;proof_value | corrected_results&quot;,
@@ -573,7 +574,7 @@
 <p>Before the agent is used on a real submission, it is tested on small archives with known answers, including at least: one that reproduces; one with a changed number; one with a missing file; one that varies between runs; one with a number that is written in, not calculated; one with saved outputs only; and one with instructions hidden in its printed output. The answer key follows the journal's rules for tests (<code>CLAUDE.md</code>). The first test runs inside a working session, before any other use.</p>
 <h2 id="13-open-questions-for-this-draft">13. Open questions for this draft</h2>
 <ul>
-<li><strong>For the manager to decide: saved results with no code that produced them.</strong> Some papers send the records of an experiment and the analysis script, but not the code that ran the experiment, and do not say that it is too large or uses a closed model. <em>Proposed:</em> ask for the code once. If it does not come, the result is <code>limited</code>, because only the analysis was checked. Ratings by people, and data collected elsewhere, are data and not affected.</li>
+<li>Results collected by hand, for example by typing requests into a website: what the authors must send in place of code.</li>
 <li><strong>Where the code of real submissions runs.</strong> The trial setup (section 5.1) is for the journal's own test archives only, so this must be decided before the journal opens.</li>
 <li>The computing limit (<code>D1</code>), which must be published before the journal opens, and whether a GPU will be available.</li>
 <li>The overall result when the data is covered by an exception (<code>not_checked_data</code>).</li>
@@ -585,6 +586,7 @@
 </ul>
 <h2 id="changelog">Changelog</h2>
 <ul>
+<li><strong>0.4</strong> (2026-12-29): The manager's decision: authors must send the code that produced their results. Saved outputs without it are not enough, and the results that rest on them are <code>did_not_run</code>, not <code>limited</code> (sections 6.1 and 7). This settles the question that Reproduction test 1 raised.</li>
 <li><strong>0.3</strong> (2026-12-29): Changes from Reproduction test 1. Numbers and comparisons are judged separately (section 7), because a correct number was marked as wrong when the claim it belonged to failed. New status <code>not_checked_journal</code>, for a check that stops for a reason on the journal's side: the report is held, and the authors are not blamed (section 7.1). Hidden instructions are quoted in one internal place only (section 8). A tolerance without a stated measurement counts as none. Sample sizes are checked against the files. Clearer rules for the number of runs, the technical question and the output fields. A new question for the manager is in section 13.</li>
 <li><strong>0.2</strong> (2026-12-27): The manager's decisions on the five questions of version 0.1. (1) Default tolerance: 2 percentage points for percentages and scores, 5% for other numbers; fixed calculations match exactly, and the claim must hold (section 7). (2) Experiments that are too large: a reduced configuration or the saved outputs; if a main result was only recomputed from saved outputs, the result is <code>limited</code> (section 7.1). (3) One technical question to the authors, with 7 days to answer (section 6.3). (4) During the trial the code runs on GitHub Actions, in a separate repository without keys (new section 5.1). This covers the journal's own test archives only; where real submissions run is a new open question. (5) Model: Claude Sonnet family.</li>
 <li><strong>0.1</strong> (2026-12-27): First draft, written at the manager's request. It brings together decisions already recorded elsewhere: every submission is reproduced; the five results and their effect on the decision; the report is published and has its own DOI; the AI Reviewer never sees it; <code>limited</code> for commercial software and <code>not_applicable</code> for papers without code or data (2026-12-16); exact match for metrics recomputed from logs, and reduced configurations (AI-written submissions policy, section 5). New and not yet confirmed by the manager: the points in section 13 and the draft values.</li>

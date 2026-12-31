@@ -32,7 +32,7 @@
   </div>
 </header>
 <main id="main">
-<div class="notice"><p><strong>Draft of the trial phase.</strong> Status: Draft, paper-tested once. Version: 0.12. Not yet in force: it may change before the journal opens.</p><p>Published as written, except that references to the journal's internal test reports are shown as plain text (test reports and test materials are not published), and a few internal operational details are left out. <a href="../transparency.html">All documents</a></p></div><h1 id="intake-agent-instructions">Intake Agent: Instructions</h1>
+<div class="notice"><p><strong>Draft of the trial phase.</strong> Status: Draft, paper-tested once. Version: 0.13. Not yet in force: it may change before the journal opens.</p><p>Published as written, except that references to the journal's internal test reports are shown as plain text (test reports and test materials are not published), and a few internal operational details are left out. <a href="../transparency.html">All documents</a></p></div><h1 id="intake-agent-instructions">Intake Agent: Instructions</h1>
 <div class="table-wrap"><table>
 <tbody>
 <tr>
@@ -41,7 +41,7 @@
 </tr>
 <tr>
 <td><strong>Version</strong></td>
-<td>0.12</td>
+<td>0.13</td>
 </tr>
 <tr>
 <td><strong>Department</strong></td>
@@ -199,7 +199,7 @@
 </blockquote>
 <p>Check that:</p>
 <ul>
-<li>[ ] <strong>Code is provided</strong>, either as an attached archive or as a link to a public repository or archive. Links must resolve. A repository must be pinned to a specific version (a commit hash, tag or archived DOI), not just a branch.</li>
+<li>[ ] <strong>Code is provided</strong>, either as an attached archive or as a link to a public repository or archive. Links must resolve. A repository must be pinned to a specific version (a commit hash, tag or archived DOI), not just a branch. The code must include <strong>the code that produced the results</strong>, not only the analysis of saved results (the manager's decision). This also applies to experiments that are large or use a closed model. If the README or the list of files shows that it is missing, return the submission for fixes; you do not judge whether the code is right.</li>
 <li>[ ] <strong>Data is provided</strong> in one of these ways: attached; deposited in a persistent archive (such as Zenodo, Hugging Face or OSF); or, for a public benchmark, downloadable by a script included in the code. "Available on request" is <strong>not</strong> acceptable.</li>
 <li>[ ] <strong>A README</strong> explains how to run the code and which script or command produces which table or figure in the paper.</li>
 <li>[ ] <strong>The software environment is specified:</strong> a dependency file (<code>requirements.txt</code>, <code>environment.yml</code>, <code>pyproject.toml</code>, a lock file, etc.) or a <code>Dockerfile</code>. <strong>Commercial software</strong> (for example Stata or MATLAB) is allowed. If the environment needs it, the README must say which software and which version. Record each item in the check's <code>detail</code> and set the <code>commercial_software</code> flag, so that the Reproduction Agent can plan for it. Do not treat commercial software as a failure.</li>
@@ -253,7 +253,7 @@
 <pre><code class="language-json">{
   &quot;submission_id&quot;: &quot;&quot;,
   &quot;agent&quot;: &quot;intake&quot;,
-  &quot;instructions_version&quot;: &quot;0.12&quot;,
+  &quot;instructions_version&quot;: &quot;0.13&quot;,
   &quot;model&quot;: &quot;&lt;model name and version&gt;&quot;,
   &quot;timestamp&quot;: &quot;&lt;ISO 8601&gt;&quot;,
   &quot;outcome&quot;: &quot;pass | return_for_fixes | recommend_desk_reject&quot;,
@@ -315,7 +315,7 @@
 <pre><code class="language-json">{
   &quot;submission_id&quot;: &quot;&quot;,
   &quot;agent&quot;: &quot;intake&quot;,
-  &quot;instructions_version&quot;: &quot;0.12&quot;,
+  &quot;instructions_version&quot;: &quot;0.13&quot;,
   &quot;model&quot;: &quot;&lt;model name and version&gt;&quot;,
   &quot;timestamp&quot;: &quot;&lt;ISO 8601&gt;&quot;,
   &quot;rechecked_matters&quot;: [ { &quot;id&quot;: &quot;OM1&quot;, &quot;result&quot;: &quot;settled | open | not_acceptable&quot;, &quot;reason&quot;: &quot;&quot; } ]
@@ -332,6 +332,7 @@
 </ul>
 <h2 id="changelog">Changelog</h2>
 <ul>
+<li><strong>0.13</strong> (2026-12-29): The manager's decision: the submitted code must include the code that produced the results, not only the analysis of saved results (section 3.4).</li>
 <li><strong>0.12</strong> (2026-12-26): The manager's decision: a paper that was rejected because of the reviews comes back only with the earlier reviews and a complete list of changes (section 3.3, check <code>template.earlier_reviews</code>).</li>
 <li><strong>0.11</strong> (2026-12-24): In each check, <code>detail</code> comes before <code>result</code> (sections 4 and 5). In the first run of stage 1, three of five reports had a check whose result disagreed with its own text (for example <code>pass</code>, with "so this check fails"), because the result was written before the reasoning. Earlier wording (versions 0.8 and 0.10) had not stopped this.</li>
 <li><strong>0.10</strong> (2026-12-24): Anonymisation is judged on the manuscript only, and a <code>fail</code> quotes what was seen (section 3.3). In Pipeline test 3, the check failed because the form declared a preprint, although nothing was found in the manuscript.</li>
